@@ -1,6 +1,8 @@
 """Import the paired offline snapshots produced by build_ipo_tracker_claude.py."""
 import json
+import random
 import re
+from statistics import mean, median, quantiles
 import sys
 from pathlib import Path
 
@@ -20,6 +22,47 @@ successful = {row["t"] for row in eligible if row["r6"] > 0}
 if (tracker["cutoff"] != winners["cutoff"] or len(eligible) != winners["kpi"]["n"]
         or successful != {row["t"] for row in winners["table"]}):
     raise ValueError("The two reports have different comparison cohorts or cutoff dates")
+# A symbol can be reused. Require an explicit listing match before publishing.
+gics = json.loads((root / "data/gics.json").read_text())
+for row in tracker["rows"] + winners["table"]:
+    key = f"{row['t']}@{row['d']}"
+    if key not in gics["listings"]:
+        raise ValueError(f"Add an issuer classification for {key} in data/gics.json")
+    listing = gics["listings"][key]
+    code = listing["code"]
+    row["c"] = listing["issuer"]
+    row["classification"] = listing["source"]
+    if listing["source"] == "Shell" and code is None:
+        row.update(sec="Ineligible (shell)", group="", industry="", subIndustry="", gics="")
+        continue
+    if not code or not re.fullmatch(r"[0-9]{8}", code):
+        raise ValueError(f"Invalid GICS code for {key}")
+    row["gics"] = code
+    for size, level in [(2, "sec"), (4, "group"), (6, "industry"), (8, "subIndustry")]:
+        row[level] = gics["labels"][code[:size]]
+
+# Rebuild both sector panels from exactly the same classified comparisons.
+sectors = {}
+for row in eligible:
+    if row["gics"]:
+        sectors.setdefault(row["sec"], []).append(row["r6"])
+summaries = []
+rates = []
+rng = random.Random(42)
+for sector, returns in sorted(sectors.items(), key=lambda pair: -len(pair[1])):
+    n = len(returns)
+    wins = sum(value > 0 for value in returns)
+    rates.append(dict(b=sector, n=n, w=wins, rate=wins/n, lift=wins/n/winners["kpi"]["base"]))
+    if n >= 5:
+        samples = [median(rng.choices(returns, k=n)) for _ in range(2000)]
+        bounds = quantiles(samples, n=20)
+        summaries.append(dict(b=sector, n=n, med=median(returns), lo=bounds[0],
+                              hi=bounds[-1], above=wins/n, mean=mean(returns)))
+panel = next(group for group in tracker["splits"] if group["id"] == "sector")
+panel.update(title="GICS sector", sub="Six-month change by GICS sector (5+ comparisons, including inferred classifications)", rows=summaries)
+profile = next(group for group in winners["profile"] if group["title"] == "Sector")
+profile.update(title="GICS sector", rows=rates)
+
 prices = {}
 for row in eligible:
     price = row["of"]

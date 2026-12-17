@@ -1,3 +1,4 @@
+import { sectorCell, listingFilter } from "./gics";
 import { drawOfferPrices } from "./offer-prices";
 import { $, css, pct, share, esc, el, niceTicks, tipFor, sw } from "./charts";
 import snapshotUrl from "../data/winners.json?url";
@@ -466,8 +467,9 @@ function drawPersist() {
 const cols = [
   ["t", "Ticker"],
   ["c", "Company"],
+  ["sec", "GICS sector"],
   ["d", "IPO date"],
-  ["sec", "Sector"],
+
   ["of", "Offer"],
   ["d1", "Day-1 move"],
   ["r1", "1M"],
@@ -505,12 +507,10 @@ function spark(p: (number | null)[]) {
   });
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true"><line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink3)" stroke-dasharray="2 2"/><path d="${d}" fill="none" stroke="var(--s1)" stroke-width="1.5"/></svg>`;
 }
+const matchesListing = listingFilter(D.table, render);
 function render() {
   const q = $("#q").value.trim().toLowerCase(),
-    list = D.table.filter(
-      (r) =>
-        !q || r.t.toLowerCase().includes(q) || r.c.toLowerCase().includes(q),
-    );
+    list = D.table.filter((r) => matchesListing(r, q));
   const pc = (v: number | null) =>
     typeof v !== "number"
       ? `<td class="na">–</td>`
@@ -518,7 +518,7 @@ function render() {
   $("#tbl tbody").innerHTML = list
     .map(
       (r) =>
-        `<tr><td class="l"><b>${esc(r.t)}</b></td><td class="co l" title="${esc(r.c)}">${esc(r.c)}</td><td>${r.d}</td><td class="l">${esc(r.sec)}</td><td>${r.of == null ? "–" : r.of.toFixed(2)}</td>${pc(r.d1)}${pc(r.r1)}${pc(r.r6)}${pc(r.r12)}${pc(r.si)}<td class="spark">${spark(r.p)}</td></tr>`,
+        `<tr><td class="l"><b>${esc(r.t)}</b></td><td class="co l" title="${esc(r.c)}">${esc(r.c)}</td>${sectorCell(r)}<td>${r.d}</td><td>${r.of == null ? "–" : r.of.toFixed(2)}</td>${pc(r.d1)}${pc(r.r1)}${pc(r.r6)}${pc(r.r12)}${pc(r.si)}<td class="spark">${spark(r.p)}</td></tr>`,
     )
     .join("");
   $("#count").textContent = `${list.length} IPOs`;

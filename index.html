@@ -98,11 +98,15 @@
           </div>
           <span class="count" id="count"></span>
         </div>
+        <p class="sub">
+          Expand a GICS sector to see all four levels, codes and source. Shell
+          companies are ineligible.
+        </p>
         <div class="filters">
           <input
             type="search"
             id="q"
-            placeholder="Search ticker or company"
+            placeholder="Ticker, company or GICS"
             aria-label="Search"
           />
           <select id="fYear" aria-label="Year">
@@ -110,9 +114,6 @@
           </select>
           <select id="fTier" aria-label="Offer price">
             <option value="">All offer prices</option>
-          </select>
-          <select id="fSec" aria-label="Sector">
-            <option value="">All sectors</option>
           </select>
         </div>
         <div class="scroll">

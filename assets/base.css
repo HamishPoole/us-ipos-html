@@ -453,3 +453,32 @@ td.co {
     grid-template-columns: 1fr;
   }
 }
+.gics summary {
+  color: var(--s1);
+  cursor: pointer;
+  padding-block: 3px;
+}
+.gics details[open] {
+  width: 250px;
+  white-space: normal;
+  padding-block: 5px;
+  cursor: default;
+}
+.gics dl {
+  padding-left: 12px;
+  border-left: 2px solid var(--s1);
+  margin: 10px 0 8px 4px;
+}
+.gics dt {
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink2);
+  font-size: 11px;
+}
+.gics dd {
+  font-weight: 600;
+  margin: 2px 0 10px;
+}
+.gics small {
+  color: var(--ink2);
+}

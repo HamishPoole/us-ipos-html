@@ -1,0 +1,4401 @@
+{
+  "labels": {
+    "10": "Energy",
+    "1010": "Energy",
+    "101010": "Energy Equipment & Services",
+    "10101020": "Oil & Gas Equipment & Services",
+    "101020": "Oil, Gas & Consumable Fuels",
+    "10102010": "Integrated Oil & Gas",
+    "10102020": "Oil & Gas Exploration & Production",
+    "10102030": "Oil & Gas Refining & Marketing",
+    "10102040": "Oil & Gas Storage & Transportation",
+    "10102050": "Coal & Consumable Fuels",
+    "15": "Materials",
+    "1510": "Materials",
+    "151010": "Chemicals",
+    "15101030": "Fertilizers & Agricultural Chemicals",
+    "15101050": "Specialty Chemicals",
+    "151020": "Construction Materials",
+    "15102010": "Construction Materials",
+    "151040": "Metals & Mining",
+    "15104020": "Diversified Metals & Mining",
+    "15104025": "Copper",
+    "15104030": "Gold",
+    "15104040": "Precious Metals & Minerals",
+    "15104045": "Silver",
+    "15104050": "Steel",
+    "151050": "Paper & Forest Products",
+    "15105010": "Forest Products",
+    "20": "Industrials",
+    "2010": "Capital Goods",
+    "201010": "Aerospace & Defense",
+    "20101010": "Aerospace & Defense",
+    "201020": "Building Products",
+    "20102010": "Building Products",
+    "201030": "Construction & Engineering",
+    "20103010": "Construction & Engineering",
+    "201040": "Electrical Equipment",
+    "20104010": "Electrical Components & Equipment",
+    "20104020": "Heavy Electrical Equipment",
+    "201050": "Industrial Conglomerates",
+    "20105010": "Industrial Conglomerates",
+    "201060": "Machinery",
+    "20106010": "Construction Machinery & Heavy Transportation Equipment",
+    "20106015": "Agricultural & Farm Machinery",
+    "20106020": "Industrial Machinery & Supplies & Components",
+    "201070": "Trading Companies & Distributors",
+    "20107010": "Trading Companies & Distributors",
+    "2020": "Commercial & Professional Services",
+    "202010": "Commercial Services & Supplies",
+    "20201010": "Commercial Printing",
+    "20201050": "Environmental & Facilities Services",
+    "20201060": "Office Services & Supplies",
+    "20201070": "Diversified Support Services",
+    "20201080": "Security & Alarm Services",
+    "202020": "Professional Services",
+    "20202010": "Human Resource & Employment Services",
+    "20202020": "Research & Consulting Services",
+    "20202030": "Data Processing & Outsourced Services",
+    "2030": "Transportation",
+    "203010": "Air Freight & Logistics",
+    "20301010": "Air Freight & Logistics",
+    "203020": "Passenger Airlines",
+    "20302010": "Passenger Airlines",
+    "203030": "Marine Transportation",
+    "20303010": "Marine Transportation",
+    "203040": "Ground Transportation",
+    "20304010": "Rail Transportation",
+    "20304030": "Cargo Ground Transportation",
+    "20304040": "Passenger Ground Transportation",
+    "25": "Consumer Discretionary",
+    "2510": "Automobiles & Components",
+    "251010": "Automobile Components",
+    "25101010": "Automotive Parts & Equipment",
+    "251020": "Automobiles",
+    "25102010": "Automobile Manufacturers",
+    "25102020": "Motorcycle Manufacturers",
+    "2520": "Consumer Durables & Apparel",
+    "252010": "Household Durables",
+    "25201010": "Consumer Electronics",
+    "25201030": "Homebuilding",
+    "25201040": "Household Appliances",
+    "252020": "Leisure Products",
+    "25202010": "Leisure Products",
+    "252030": "Textiles, Apparel & Luxury Goods",
+    "25203010": "Apparel, Accessories & Luxury Goods",
+    "25203020": "Footwear",
+    "25203030": "Textiles",
+    "2530": "Consumer Services",
+    "253010": "Hotels, Restaurants & Leisure",
+    "25301010": "Casinos & Gaming",
+    "25301020": "Hotels, Resorts & Cruise Lines",
+    "25301030": "Leisure Facilities",
+    "25301040": "Restaurants",
+    "253020": "Diversified Consumer Services",
+    "25302010": "Education Services",
+    "25302020": "Specialized Consumer Services",
+    "2550": "Consumer Discretionary Distribution & Retail",
+    "255010": "Distributors",
+    "25501010": "Distributors",
+    "255030": "Broadline Retail",
+    "25503030": "Broadline Retail",
+    "255040": "Specialty Retail",
+    "25504010": "Apparel Retail",
+    "25504040": "Other Specialty Retail",
+    "25504050": "Automotive Retail",
+    "25504060": "Homefurnishing Retail",
+    "30": "Consumer Staples",
+    "3010": "Consumer Staples Distribution & Retail",
+    "301010": "Consumer Staples Distribution & Retail",
+    "30101010": "Drug Retail",
+    "30101020": "Food Distributors",
+    "30101030": "Food Retail",
+    "30101040": "Consumer Staples Merchandise Retail",
+    "3020": "Food, Beverage & Tobacco",
+    "302010": "Beverages",
+    "30201010": "Brewers",
+    "30201020": "Distillers & Vintners",
+    "30201030": "Soft Drinks & Non-alcoholic Beverages",
+    "302020": "Food Products",
+    "30202010": "Agricultural Products & Services",
+    "30202030": "Packaged Foods & Meats",
+    "302030": "Tobacco",
+    "30203010": "Tobacco",
+    "3030": "Household & Personal Products",
+    "303020": "Personal Care Products",
+    "30302010": "Personal Care Products",
+    "35": "Health Care",
+    "3510": "Health Care Equipment & Services",
+    "351010": "Health Care Equipment & Supplies",
+    "35101010": "Health Care Equipment",
+    "35101020": "Health Care Supplies",
+    "351020": "Health Care Providers & Services",
+    "35102010": "Health Care Distributors",
+    "35102015": "Health Care Services",
+    "35102020": "Health Care Facilities",
+    "351030": "Health Care Technology",
+    "35103010": "Health Care Technology",
+    "3520": "Pharmaceuticals, Biotechnology & Life Sciences",
+    "352010": "Biotechnology",
+    "35201010": "Biotechnology",
+    "352020": "Pharmaceuticals",
+    "35202010": "Pharmaceuticals",
+    "352030": "Life Sciences Tools & Services",
+    "35203010": "Life Sciences Tools & Services",
+    "40": "Financials",
+    "4010": "Banks",
+    "401010": "Banks",
+    "40101010": "Diversified Banks",
+    "40101015": "Regional Banks",
+    "4020": "Financial Services",
+    "402010": "Financial Services",
+    "40201020": "Diversified Financial Services",
+    "40201050": "Commercial & Residential Mortgage Finance",
+    "40201060": "Transaction & Payment Processing Services",
+    "402020": "Consumer Finance",
+    "40202010": "Consumer Finance",
+    "402030": "Capital Markets",
+    "40203010": "Asset Management & Custody Banks",
+    "40203020": "Investment Banking & Brokerage",
+    "40203030": "Diversified Capital Markets",
+    "40203040": "Financial Exchanges & Data",
+    "4030": "Insurance",
+    "403010": "Insurance",
+    "40301010": "Insurance Brokers",
+    "40301020": "Life & Health Insurance",
+    "40301030": "Multi-line Insurance",
+    "40301040": "Property & Casualty Insurance",
+    "40301050": "Reinsurance",
+    "45": "Information Technology",
+    "4510": "Software & Services",
+    "451020": "IT Services",
+    "45102010": "IT Consulting & Other Services",
+    "45102030": "Internet Services & Infrastructure",
+    "451030": "Software",
+    "45103010": "Application Software",
+    "45103020": "Systems Software",
+    "4520": "Technology Hardware & Equipment",
+    "452010": "Communications Equipment",
+    "45201020": "Communications Equipment",
+    "452020": "Technology Hardware, Storage & Peripherals",
+    "45202030": "Technology Hardware, Storage & Peripherals",
+    "452030": "Electronic Equipment, Instruments & Components",
+    "45203010": "Electronic Equipment & Instruments",
+    "45203015": "Electronic Components",
+    "45203020": "Electronic Manufacturing Services",
+    "45203030": "Technology Distributors",
+    "4530": "Semiconductors & Semiconductor Equipment",
+    "453010": "Semiconductors & Semiconductor Equipment",
+    "45301010": "Semiconductor Materials & Equipment",
+    "45301020": "Semiconductors",
+    "50": "Communication Services",
+    "5010": "Telecommunication Services",
+    "501010": "Diversified Telecommunication Services",
+    "50101010": "Alternative Carriers",
+    "50101020": "Integrated Telecommunication Services",
+    "5020": "Media & Entertainment",
+    "502010": "Media",
+    "50201010": "Advertising",
+    "50201020": "Broadcasting",
+    "502020": "Entertainment",
+    "50202010": "Movies & Entertainment",
+    "50202020": "Interactive Home Entertainment",
+    "502030": "Interactive Media & Services",
+    "50203010": "Interactive Media & Services",
+    "55": "Utilities",
+    "5510": "Utilities",
+    "551050": "Independent Power and Renewable Electricity Producers",
+    "55105010": "Independent Power Producers & Energy Traders",
+    "55105020": "Renewable Electricity",
+    "60": "Real Estate",
+    "6010": "Equity Real Estate Investment Trusts (REITs)",
+    "601025": "Industrial REITs",
+    "60102510": "Industrial REITs",
+    "601050": "Health Care REITs",
+    "60105010": "Health Care REITs",
+    "601060": "Residential REITs",
+    "60106010": "Multi-Family Residential REITs",
+    "601070": "Retail REITs",
+    "60107010": "Retail REITs",
+    "601080": "Specialized REITs",
+    "60108020": "Self-Storage REITs",
+    "60108050": "Data Center REITs",
+    "6020": "Real Estate Management & Development",
+    "602010": "Real Estate Management & Development",
+    "60201020": "Real Estate Operating Companies",
+    "60201030": "Real Estate Development",
+    "60201040": "Real Estate Services"
+  },
+  "listings": {
+    "RNXT@2021-08-26": {
+      "issuer": "RenovoRx, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "DDI@2021-08-31": {
+      "issuer": "DoubleDown Interactive Co., Ltd.",
+      "code": "50202010",
+      "source": "EODHD"
+    },
+    "GIPR@2021-09-02": {
+      "issuer": "Generation Income Properties, Inc.",
+      "code": "60201030",
+      "source": "EODHD"
+    },
+    "FHLT@2021-09-10": {
+      "issuer": "Future Health ESG Corp.",
+      "code": null,
+      "source": "Shell"
+    },
+    "SRAD@2021-09-14": {
+      "issuer": "Sportradar Group AG",
+      "code": "25301010",
+      "source": "EODHD"
+    },
+    "BROS@2021-09-15": {
+      "issuer": "Dutch Bros Inc.",
+      "code": "25301040",
+      "source": "EODHD"
+    },
+    "DH@2021-09-15": {
+      "issuer": "Definitive Healthcare Corp.",
+      "code": "35103010",
+      "source": "EODHD"
+    },
+    "DICE@2021-09-15": {
+      "issuer": "DICE Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "EZFL@2021-09-15": {
+      "issuer": "EzFill Holdings, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "KTTA@2021-09-15": {
+      "issuer": "Pasithea Therapeutics Corp.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "ONON@2021-09-15": {
+      "issuer": "On Holding AG",
+      "code": "25203020",
+      "source": "EODHD"
+    },
+    "PRCT@2021-09-15": {
+      "issuer": "PROCEPT BioRobotics Corporation",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "TWKS@2021-09-15": {
+      "issuer": "Thoughtworks Holding, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "TYRA@2021-09-15": {
+      "issuer": "Tyra Biosciences, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "ACT@2021-09-16": {
+      "issuer": "Enact Holdings, Inc.",
+      "code": "40301040",
+      "source": "EODHD"
+    },
+    "FORG@2021-09-16": {
+      "issuer": "ForgeRock, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "AKA@2021-09-22": {
+      "issuer": "a.k.a. Brands Holding Corp.",
+      "code": "25504010",
+      "source": "EODHD"
+    },
+    "FRSH@2021-09-22": {
+      "issuer": "Freshworks Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "TOST@2021-09-22": {
+      "issuer": "Toast, Inc.",
+      "code": "40201060",
+      "source": "EODHD"
+    },
+    "VBNK@2021-09-22": {
+      "issuer": "VersaBank",
+      "code": "40101015",
+      "source": "Inferred"
+    },
+    "ARBK@2021-09-23": {
+      "issuer": "Argo Blockchain plc",
+      "code": "40203010",
+      "source": "EODHD"
+    },
+    "BRLT@2021-09-23": {
+      "issuer": "Brilliant Earth Group, Inc.",
+      "code": "25203010",
+      "source": "EODHD"
+    },
+    "ESMT@2021-09-23": {
+      "issuer": "EngageSmart, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "RELY@2021-09-23": {
+      "issuer": "Remitly Global, Inc.",
+      "code": "40201060",
+      "source": "EODHD"
+    },
+    "SOVO@2021-09-23": {
+      "issuer": "Sovos Brands, Inc.",
+      "code": "30202030",
+      "source": "EODHD"
+    },
+    "STER@2021-09-23": {
+      "issuer": "Sterling Check Corp.",
+      "code": "20202010",
+      "source": "EODHD"
+    },
+    "THRN@2021-09-23": {
+      "issuer": "Thorne HealthTech, Inc.",
+      "code": "30202030",
+      "source": "EODHD"
+    },
+    "CWAN@2021-09-24": {
+      "issuer": "Clearwater Analytics Holdings, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "AMPL@2021-09-28": {
+      "issuer": "Amplitude, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "MEKA@2021-09-29": {
+      "issuer": "MELI Kaszek Pioneer Corp.",
+      "code": null,
+      "source": "Shell"
+    },
+    "WRBY@2021-09-29": {
+      "issuer": "Warby Parker Inc.",
+      "code": "25504040",
+      "source": "EODHD"
+    },
+    "OLPX@2021-09-30": {
+      "issuer": "Olaplex Holdings, Inc.",
+      "code": "30302010",
+      "source": "EODHD"
+    },
+    "EXAI@2021-10-01": {
+      "issuer": "Exscientia plc",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "FWRG@2021-10-01": {
+      "issuer": "First Watch Restaurant Group, Inc.",
+      "code": "25301040",
+      "source": "EODHD"
+    },
+    "PYXS@2021-10-01": {
+      "issuer": "Pyxis Oncology, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "TDCX@2021-10-01": {
+      "issuer": "TDCX, Inc.",
+      "code": "20201050",
+      "source": "EODHD"
+    },
+    "NVEI@2021-10-06": {
+      "issuer": "Nuvei Corporation",
+      "code": "40201060",
+      "source": "Inferred"
+    },
+    "LTH@2021-10-07": {
+      "issuer": "Life Time Group Holdings, Inc.",
+      "code": "25301030",
+      "source": "EODHD"
+    },
+    "TCN@2021-10-07": {
+      "issuer": "Tricon Residential Inc.",
+      "code": "60201030",
+      "source": "EODHD"
+    },
+    "THRX@2021-10-07": {
+      "issuer": "Theseus Pharmaceuticals, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "CGTX@2021-10-08": {
+      "issuer": "Cognition Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "ISO@2021-10-08": {
+      "issuer": "IsoPlexis Corporation",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "AVDX@2021-10-13": {
+      "issuer": "AvidXchange Holdings, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "HCTI@2021-10-13": {
+      "issuer": "Healthcare Triangle, Inc.",
+      "code": "35103010",
+      "source": "Inferred"
+    },
+    "GTLB@2021-10-14": {
+      "issuer": "GitLab Inc.",
+      "code": "45103020",
+      "source": "EODHD"
+    },
+    "IHS@2021-10-14": {
+      "issuer": "IHS Holding Limited",
+      "code": "50101020",
+      "source": "EODHD"
+    },
+    "LUCD@2021-10-14": {
+      "issuer": "Lucid Diagnostics Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "FNA@2021-10-15": {
+      "issuer": "Paragon 28, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "INKT@2021-10-15": {
+      "issuer": "MiNK Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "FEXD@2021-10-19": {
+      "issuer": "Fintech Ecosystem Development Corp.",
+      "code": null,
+      "source": "Shell"
+    },
+    "AXH@2021-10-20": {
+      "issuer": "Industrial Human Capital, Inc.",
+      "code": null,
+      "source": "Shell"
+    },
+    "CNTX@2021-10-20": {
+      "issuer": "Context Therapeutics Inc.",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "CYN@2021-10-20": {
+      "issuer": "Cyngn Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "SDIG@2021-10-20": {
+      "issuer": "Stronghold Digital Mining, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "COCO@2021-10-21": {
+      "issuer": "The Vita Coco Company, Inc.",
+      "code": "30201030",
+      "source": "EODHD"
+    },
+    "ENFN@2021-10-21": {
+      "issuer": "Enfusion, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "GOGN@2021-10-21": {
+      "issuer": "GoGreen Investments Corporation",
+      "code": null,
+      "source": "Shell"
+    },
+    "PTLO@2021-10-21": {
+      "issuer": "Portillo's Inc.",
+      "code": "25301040",
+      "source": "EODHD"
+    },
+    "RWAY@2021-10-21": {
+      "issuer": "Runway Growth Finance Corp.",
+      "code": "40203010",
+      "source": "EODHD"
+    },
+    "VTYX@2021-10-21": {
+      "issuer": "Ventyx Biosciences, Inc.",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "ARIS@2021-10-22": {
+      "issuer": "Aris Water Solutions, Inc.",
+      "code": "10101020",
+      "source": "Inferred"
+    },
+    "UTRS@2021-10-22": {
+      "issuer": "Minerva Surgical, Inc.",
+      "code": "35101010",
+      "source": "Inferred"
+    },
+    "XLO@2021-10-22": {
+      "issuer": "Xilio Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "AIP@2021-10-27": {
+      "issuer": "Arteris, Inc.",
+      "code": "45301020",
+      "source": "EODHD"
+    },
+    "INFA@2021-10-27": {
+      "issuer": "Informatica Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "MRAI@2021-10-27": {
+      "issuer": "Marpai, Inc.",
+      "code": "35102015",
+      "source": "Inferred"
+    },
+    "RENT@2021-10-27": {
+      "issuer": "Rent the Runway, Inc.",
+      "code": "25504040",
+      "source": "EODHD"
+    },
+    "DTC@2021-10-28": {
+      "issuer": "Solo Brands, Inc.",
+      "code": "25202010",
+      "source": "EODHD"
+    },
+    "FLNC@2021-10-28": {
+      "issuer": "Fluence Energy, Inc.",
+      "code": "20104010",
+      "source": "EODHD"
+    },
+    "GFS@2021-10-28": {
+      "issuer": "GLOBALFOUNDRIES Inc.",
+      "code": "45301020",
+      "source": "EODHD"
+    },
+    "AIRS@2021-10-29": {
+      "issuer": "AirSculpt Technologies, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "AURA@2021-10-29": {
+      "issuer": "Aura Biosciences, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "BFRI@2021-10-29": {
+      "issuer": "Biofrontera Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "HRT@2021-10-29": {
+      "issuer": "HireRight Holdings Corporation",
+      "code": "20201050",
+      "source": "EODHD"
+    },
+    "SONX@2021-10-29": {
+      "issuer": "Sonendo, Inc.",
+      "code": "35101010",
+      "source": "Inferred"
+    },
+    "TRDA@2021-10-29": {
+      "issuer": "Entrada Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "UDMY@2021-10-29": {
+      "issuer": "Udemy, Inc.",
+      "code": "25302010",
+      "source": "EODHD"
+    },
+    "LIANY@2021-11-01": {
+      "issuer": "LianBio",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "BIRD@2021-11-03": {
+      "issuer": "Smartbird, Inc",
+      "code": "25203020",
+      "source": "EODHD"
+    },
+    "CMTG@2021-11-03": {
+      "issuer": "Claros Mortgage Trust, Inc.",
+      "code": "40203010",
+      "source": "EODHD"
+    },
+    "ARHS@2021-11-04": {
+      "issuer": "Arhaus, Inc.",
+      "code": "25504060",
+      "source": "EODHD"
+    },
+    "CDRE@2021-11-04": {
+      "issuer": "Cadre Holdings, Inc.",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "EVO@2021-11-04": {
+      "issuer": "Evotec SE",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "JUN@2021-11-04": {
+      "issuer": "Juniper II Corp.",
+      "code": null,
+      "source": "Shell"
+    },
+    "MDXH@2021-11-04": {
+      "issuer": "MDxHealth SA",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "NRDS@2021-11-04": {
+      "issuer": "NerdWallet, Inc.",
+      "code": "40202010",
+      "source": "EODHD"
+    },
+    "CIAN@2021-11-05": {
+      "issuer": "Cian PLC",
+      "code": "50203010",
+      "source": "Inferred"
+    },
+    "IOBT@2021-11-05": {
+      "issuer": "IO Biotech, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "RGF@2021-11-05": {
+      "issuer": "The Real Good Food Company, Inc.",
+      "code": "30202030",
+      "source": "EODHD"
+    },
+    "SOPA@2021-11-09": {
+      "issuer": "Society Pass Incorporated",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "SWAG@2021-11-09": {
+      "issuer": "Stran & Company, Inc.",
+      "code": "50202010",
+      "source": "EODHD"
+    },
+    "TCBX@2021-11-09": {
+      "issuer": "Third Coast Bancshares, Inc.",
+      "code": "40101015",
+      "source": "EODHD"
+    },
+    "BJDX@2021-11-10": {
+      "issuer": "Bluejay Diagnostics, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "CINT@2021-11-10": {
+      "issuer": "CI&T Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "EXFY@2021-11-10": {
+      "issuer": "Expensify, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "RIVN@2021-11-10": {
+      "issuer": "Rivian Automotive, Inc.",
+      "code": "25102010",
+      "source": "EODHD"
+    },
+    "BEAT@2021-11-11": {
+      "issuer": "HeartBeam, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "BLZE@2021-11-11": {
+      "issuer": "Backblaze, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "LVLU@2021-11-11": {
+      "issuer": "Lulu's Fashion Lounge Holdings, Inc.",
+      "code": "25504010",
+      "source": "EODHD"
+    },
+    "PIK@2021-11-11": {
+      "issuer": "Kidpik Corp.",
+      "code": "25504010",
+      "source": "EODHD"
+    },
+    "VAXX@2021-11-11": {
+      "issuer": "Vaxxinity, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "WBEV@2021-11-11": {
+      "issuer": "Winc, Inc.",
+      "code": "30201020",
+      "source": "Inferred"
+    },
+    "WEAV@2021-11-11": {
+      "issuer": "Weave Communications, Inc.",
+      "code": "45103010",
+      "source": "Inferred"
+    },
+    "BTBD@2021-11-12": {
+      "issuer": "BT Brands, Inc.",
+      "code": "25301040",
+      "source": "EODHD"
+    },
+    "DERM@2021-11-12": {
+      "issuer": "Journey Medical Corporation",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "MYNA@2021-11-12": {
+      "issuer": "Mynaric AG",
+      "code": "45203010",
+      "source": "EODHD"
+    },
+    "ENCP@2021-11-16": {
+      "issuer": "Energem Corp.",
+      "code": null,
+      "source": "Shell"
+    },
+    "BRZE@2021-11-17": {
+      "issuer": "Braze, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "IREN@2021-11-17": {
+      "issuer": "IREN Limited",
+      "code": "40203010",
+      "source": "EODHD"
+    },
+    "NETC@2021-11-17": {
+      "issuer": "Nabors Energy Transition Corp.",
+      "code": null,
+      "source": "Shell"
+    },
+    "USER@2021-11-17": {
+      "issuer": "UserTesting, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "BLEU@2021-11-18": {
+      "issuer": "bleuacacia ltd.",
+      "code": null,
+      "source": "Shell"
+    },
+    "SG@2021-11-18": {
+      "issuer": "Sweetgreen, Inc.",
+      "code": "25301040",
+      "source": "EODHD"
+    },
+    "AHI@2021-11-19": {
+      "issuer": "Advanced Human Imaging Limited",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "FINW@2021-11-19": {
+      "issuer": "FinWise Bancorp",
+      "code": "40101015",
+      "source": "EODHD"
+    },
+    "GLLI@2021-12-07": {
+      "issuer": "Globalink Investment Inc.",
+      "code": null,
+      "source": "Shell"
+    },
+    "CING@2021-12-08": {
+      "issuer": "Cingulate Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "REFI@2021-12-08": {
+      "issuer": "Chicago Atlantic Real Estate Finance, Inc.",
+      "code": "40203010",
+      "source": "EODHD"
+    },
+    "HCP@2021-12-09": {
+      "issuer": "HashiCorp, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "HORI@2021-12-09": {
+      "issuer": "Emerging Markets Horizon Corp.",
+      "code": null,
+      "source": "Shell"
+    },
+    "NRSN@2021-12-09": {
+      "issuer": "NeuroSense Therapeutics Ltd.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "NU@2021-12-09": {
+      "issuer": "Nu Holdings Ltd.",
+      "code": "40101010",
+      "source": "EODHD"
+    },
+    "SIDU@2021-12-14": {
+      "issuer": "Sidus Space, Inc.",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "GNTA@2021-12-15": {
+      "issuer": "Genenta Science S.p.A.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "IOT@2021-12-15": {
+      "issuer": "Samsara Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "ADRT@2021-12-16": {
+      "issuer": "Ault Disruptive Technologies Corporation",
+      "code": null,
+      "source": "Shell"
+    },
+    "BNOX@2021-12-16": {
+      "issuer": "Bionomics Limited",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "IMMX@2021-12-16": {
+      "issuer": "Immix Biopharma, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "SANG@2021-12-16": {
+      "issuer": "Sangoma Technologies Corporation",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "NXGL@2021-12-22": {
+      "issuer": "NEXGEL, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "AMLX@2022-01-07": {
+      "issuer": "Amylyx Pharmaceuticals, Inc.",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "CINC@2022-01-07": {
+      "issuer": "CinCor Pharma, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "HOUR@2022-01-07": {
+      "issuer": "Hour Loop, Inc.",
+      "code": "25503030",
+      "source": "EODHD"
+    },
+    "VIGL@2022-01-07": {
+      "issuer": "Vigil Neuroscience, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "TPG@2022-01-13": {
+      "issuer": "TPG Inc.",
+      "code": "40203010",
+      "source": "EODHD"
+    },
+    "TKLF@2022-01-18": {
+      "issuer": "Tokyo Lifestyle Co., Ltd.",
+      "code": "30302010",
+      "source": "EODHD"
+    },
+    "FGI@2022-01-25": {
+      "issuer": "FGI Industries Ltd.",
+      "code": "20102010",
+      "source": "EODHD"
+    },
+    "CRDO@2022-01-27": {
+      "issuer": "Credo Technology Group Holding Ltd",
+      "code": "45301020",
+      "source": "EODHD"
+    },
+    "KSCP@2022-01-27": {
+      "issuer": "Knightscope, Inc.",
+      "code": "45203010",
+      "source": "EODHD"
+    },
+    "MTEK@2022-02-02": {
+      "issuer": "Maris-Tech Ltd.",
+      "code": "45203010",
+      "source": "EODHD"
+    },
+    "ACLX@2022-02-04": {
+      "issuer": "Arcellx, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "NVCT@2022-02-04": {
+      "issuer": "Nuvectis Pharma, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "EVGR@2022-02-09": {
+      "issuer": "Evergreen Corporation",
+      "code": null,
+      "source": "Shell"
+    },
+    "HTCR@2022-02-10": {
+      "issuer": "HeartCore Enterprises, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "SKYX@2022-02-10": {
+      "issuer": "SKYX Platforms Corp.",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "DRCT@2022-02-11": {
+      "issuer": "Direct Digital Holdings, Inc.",
+      "code": "50202010",
+      "source": "EODHD"
+    },
+    "MDV@2022-02-11": {
+      "issuer": "Modiv Inc.",
+      "code": "60201030",
+      "source": "EODHD"
+    },
+    "TCBP@2022-02-11": {
+      "issuer": "TC BioPharm (Holdings) plc",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "MHUA@2022-02-16": {
+      "issuer": "Meihua International Medical Technologies Co., Ltd.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "SMFL@2022-02-16": {
+      "issuer": "Smart for Life, Inc.",
+      "code": "30202030",
+      "source": "Inferred"
+    },
+    "ONCO@2022-02-18": {
+      "issuer": "Onconetix, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "NUBI@2022-03-11": {
+      "issuer": "Nubia Brand International Corp.",
+      "code": null,
+      "source": "Shell"
+    },
+    "AKAN@2022-03-15": {
+      "issuer": "Akanda Corp.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "ANTX@2022-03-25": {
+      "issuer": "AN2 Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "LCFY@2022-03-25": {
+      "issuer": "Locafy Limited",
+      "code": "50202010",
+      "source": "EODHD"
+    },
+    "RVSN@2022-03-31": {
+      "issuer": "Rail Vision Ltd.",
+      "code": "45203010",
+      "source": "EODHD"
+    },
+    "XPON@2022-04-01": {
+      "issuer": "Expion360 Inc.",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "GNS@2022-04-12": {
+      "issuer": "Genius Group Limited",
+      "code": "25302010",
+      "source": "Inferred"
+    },
+    "EE@2022-04-13": {
+      "issuer": "Excelerate Energy, Inc.",
+      "code": "10102040",
+      "source": "EODHD"
+    },
+    "STSS@2022-04-14": {
+      "issuer": "Sharps Technology, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "ACON@2022-04-22": {
+      "issuer": "Aclarion, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "JCSE@2022-04-22": {
+      "issuer": "JE Cleantech Holdings Limited",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "OST@2022-04-27": {
+      "issuer": "Ostin Technology Group Co., Ltd.",
+      "code": "45203010",
+      "source": "EODHD"
+    },
+    "TNON@2022-04-27": {
+      "issuer": "Tenon Medical, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "CLRC@2022-04-28": {
+      "issuer": "ClimateRock",
+      "code": null,
+      "source": "Shell"
+    },
+    "BLTE@2022-04-29": {
+      "issuer": "Belite Bio, Inc",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "HLVX@2022-04-29": {
+      "issuer": "HilleVax, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "AUST@2022-05-04": {
+      "issuer": "Austin Gold Corp.",
+      "code": "15104030",
+      "source": "Inferred"
+    },
+    "EDBL@2022-05-05": {
+      "issuer": "Edible Garden AG Incorporated",
+      "code": "30202030",
+      "source": "EODHD"
+    },
+    "BLCO@2022-05-06": {
+      "issuer": "Bausch + Lomb Corporation",
+      "code": "35101020",
+      "source": "EODHD"
+    },
+    "PEPG@2022-05-06": {
+      "issuer": "PepGen Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "HNVR@2022-05-11": {
+      "issuer": "Hanover Bancorp, Inc.",
+      "code": "40101015",
+      "source": "EODHD"
+    },
+    "ACDC@2022-05-13": {
+      "issuer": "ProFrac Holding Corp.",
+      "code": "10101020",
+      "source": "EODHD"
+    },
+    "ASNS@2022-05-13": {
+      "issuer": "Actelis Networks, Inc.",
+      "code": "45201020",
+      "source": "Inferred"
+    },
+    "PFHC@2022-05-13": {
+      "issuer": "ProFrac Holding Corp.",
+      "code": "10101020",
+      "source": "EODHD"
+    },
+    "BGXX@2022-05-17": {
+      "issuer": "Bright Green Corporation",
+      "code": "35202010",
+      "source": "Inferred"
+    },
+    "GV@2022-05-17": {
+      "issuer": "Visionary Holdings Inc.",
+      "code": "25302010",
+      "source": "Inferred"
+    },
+    "OKYO@2022-05-17": {
+      "issuer": "OKYO Pharma Limited",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "TOP@2022-06-01": {
+      "issuer": "TOP Financial Group Limited",
+      "code": "40203020",
+      "source": "EODHD"
+    },
+    "SVRE@2022-06-03": {
+      "issuer": "SaverOne 2014 Ltd.",
+      "code": "45203010",
+      "source": "EODHD"
+    },
+    "PEV@2022-06-08": {
+      "issuer": "Phoenix Motor Inc.",
+      "code": "25101010",
+      "source": "EODHD"
+    },
+    "HSCS@2022-06-15": {
+      "issuer": "HeartSciences Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "LYT@2022-06-15": {
+      "issuer": "Lytus Technologies Holdings PTV. LTD.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "GSUN@2022-06-22": {
+      "issuer": "Golden Sun Technology Group Limited",
+      "code": "25301040",
+      "source": "EODHD"
+    },
+    "IE@2022-06-28": {
+      "issuer": "Ivanhoe Electric Inc.",
+      "code": "15104025",
+      "source": "Inferred"
+    },
+    "NA@2022-07-12": {
+      "issuer": "Nano Labs Ltd",
+      "code": "45301020",
+      "source": "EODHD"
+    },
+    "ILAG@2022-07-13": {
+      "issuer": "Intelligent Living Application Group Inc.",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "HKD@2022-07-15": {
+      "issuer": "AMTD Digital Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "VRAX@2022-07-21": {
+      "issuer": "Virax Biolabs Group Limited",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "MAIA@2022-07-28": {
+      "issuer": "MAIA Biotechnology, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "MGAM@2022-07-29": {
+      "issuer": "Mobile Global Esports Inc.",
+      "code": "50202010",
+      "source": "Inferred"
+    },
+    "BRSH@2022-08-03": {
+      "issuer": "Bruush Oral Care Inc.",
+      "code": "30302010",
+      "source": "EODHD"
+    },
+    "MEGL@2022-08-05": {
+      "issuer": "Magic Empire Global Limited",
+      "code": "40203010",
+      "source": "EODHD"
+    },
+    "PTWO@2022-08-05": {
+      "issuer": "Pono Capital Two, Inc.",
+      "code": null,
+      "source": "Shell"
+    },
+    "TGL@2022-08-11": {
+      "issuer": "Treasure Global Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "CHG@2022-08-12": {
+      "issuer": "CorpHousing Group Inc.",
+      "code": "25301020",
+      "source": "Inferred"
+    },
+    "FRZA@2022-08-12": {
+      "issuer": "Forza X1, Inc.",
+      "code": "25203010",
+      "source": "EODHD"
+    },
+    "REBN@2022-08-12": {
+      "issuer": "Reborn Coffee, Inc.",
+      "code": "25301040",
+      "source": "EODHD"
+    },
+    "LUCY@2022-08-15": {
+      "issuer": "Lucyd, Inc",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "GCT@2022-08-18": {
+      "issuer": "GigaCloud Technology Inc.",
+      "code": "25501010",
+      "source": "EODHD"
+    },
+    "STBX@2022-08-23": {
+      "issuer": "Starbox Group Holdings Ltd.",
+      "code": "50201010",
+      "source": "Inferred"
+    },
+    "MOB@2022-08-25": {
+      "issuer": "Mobilicom Limited",
+      "code": "45203010",
+      "source": "EODHD"
+    },
+    "JZ@2022-08-26": {
+      "issuer": "Jianzhi Education Technology Group Company Limited",
+      "code": "25302010",
+      "source": "EODHD"
+    },
+    "ONFO@2022-08-26": {
+      "issuer": "Onfolio Holdings, Inc.",
+      "code": "50202010",
+      "source": "EODHD"
+    },
+    "PXMD@2022-08-26": {
+      "issuer": "PaxMedica, Inc.",
+      "code": "35202010",
+      "source": "Inferred"
+    },
+    "HPCO@2022-08-30": {
+      "issuer": "Hempacco Co., Inc.",
+      "code": "30203010",
+      "source": "Inferred"
+    },
+    "SHPH@2022-08-31": {
+      "issuer": "Shuttle Pharmaceuticals Holdings, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "BIAF@2022-09-01": {
+      "issuer": "bioAffinity Technologies, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "WLDS@2022-09-13": {
+      "issuer": "Wearable Devices Ltd.",
+      "code": "25203010",
+      "source": "EODHD"
+    },
+    "CRBG@2022-09-15": {
+      "issuer": "Corebridge Financial, Inc.",
+      "code": "40201020",
+      "source": "EODHD"
+    },
+    "THRD@2022-09-15": {
+      "issuer": "Third Harmonic Bio, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "NXL@2022-09-16": {
+      "issuer": "Nexalin Technology, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "NXU@2022-09-27": {
+      "issuer": "Nxu, Inc.",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "DMYY@2022-09-30": {
+      "issuer": "dMY Squared Technology Group, Inc.",
+      "code": null,
+      "source": "Shell"
+    },
+    "LASE@2022-09-30": {
+      "issuer": "Laser Photonics Corporation",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "PRME@2022-10-20": {
+      "issuer": "Prime Medicine, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "MBLY@2022-10-26": {
+      "issuer": "Mobileye Global Inc.",
+      "code": "25101010",
+      "source": "EODHD"
+    },
+    "ASPI@2022-11-10": {
+      "issuer": "ASP Isotopes Inc.",
+      "code": "15104020",
+      "source": "EODHD"
+    },
+    "SNAL@2022-11-10": {
+      "issuer": "Snail, Inc.",
+      "code": "50202010",
+      "source": "EODHD"
+    },
+    "ATAT@2022-11-11": {
+      "issuer": "Atour Lifestyle Holdings Limited",
+      "code": "25301020",
+      "source": "EODHD"
+    },
+    "ACRV@2022-11-15": {
+      "issuer": "Acrivon Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "JEWL@2022-12-09": {
+      "issuer": "Adamas One Corp.",
+      "code": "25203010",
+      "source": "Inferred"
+    },
+    "RAYA@2022-12-14": {
+      "issuer": "Erayak Power Solution Group Inc.",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "LIPO@2022-12-20": {
+      "issuer": "Lipella Pharmaceuticals Inc.",
+      "code": "35202010",
+      "source": "Inferred"
+    },
+    "COYA@2022-12-29": {
+      "issuer": "Coya Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "MGOL@2023-01-13": {
+      "issuer": "MGO Global Inc.",
+      "code": "25203010",
+      "source": "Inferred"
+    },
+    "SKWD@2023-01-13": {
+      "issuer": "Skyward Specialty Insurance Group, Inc.",
+      "code": "40301040",
+      "source": "EODHD"
+    },
+    "CVKD@2023-01-20": {
+      "issuer": "Cadrenal Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "GNLX@2023-01-26": {
+      "issuer": "Genelux Corporation",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "BREA@2023-01-27": {
+      "issuer": "Brera Holdings PLC",
+      "code": "50202010",
+      "source": "EODHD"
+    },
+    "TXO@2023-01-27": {
+      "issuer": "TXO Partners, L.P.",
+      "code": "10102020",
+      "source": "EODHD"
+    },
+    "ASST@2023-02-03": {
+      "issuer": "Strive, Inc.",
+      "code": "40203010",
+      "source": "EODHD"
+    },
+    "GPCR@2023-02-03": {
+      "issuer": "Structure Therapeutics Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "LICN@2023-02-06": {
+      "issuer": "Lichen International Limited",
+      "code": "20201050",
+      "source": "EODHD"
+    },
+    "HSAI@2023-02-09": {
+      "issuer": "Hesai Group",
+      "code": "25101010",
+      "source": "EODHD"
+    },
+    "LSDIF@2023-02-09": {
+      "issuer": "Lucy Scientific Discovery Inc.",
+      "code": "35202010",
+      "source": "Inferred"
+    },
+    "NXT@2023-02-09": {
+      "issuer": "Nextpower Inc.",
+      "code": "20104010",
+      "source": "EODHD"
+    },
+    "ENLT@2023-02-10": {
+      "issuer": "Enlight Renewable Energy Ltd",
+      "code": "55105020",
+      "source": "EODHD"
+    },
+    "MLYS@2023-02-10": {
+      "issuer": "Mineralys Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "PTHR@2023-02-10": {
+      "issuer": "Pono Capital Three, Inc.",
+      "code": null,
+      "source": "Shell"
+    },
+    "BFRG@2023-02-14": {
+      "issuer": "Bullfrog AI Holdings, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "DIST@2023-02-15": {
+      "issuer": "Distoken Acquisition Corporation",
+      "code": null,
+      "source": "Shell"
+    },
+    "GXAI@2023-02-15": {
+      "issuer": "Gaxos.ai Inc.",
+      "code": "50202020",
+      "source": "EODHD"
+    },
+    "BMR@2023-02-28": {
+      "issuer": "Beamr Imaging Ltd.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "AESI@2023-03-09": {
+      "issuer": "Atlas Energy Solutions Inc.",
+      "code": "10102020",
+      "source": "EODHD"
+    },
+    "AIXI@2023-03-09": {
+      "issuer": "Xiao-I Corporation",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "IZM@2023-03-15": {
+      "issuer": "ICZOOM Group Inc.",
+      "code": "45203010",
+      "source": "EODHD"
+    },
+    "ICG@2023-03-16": {
+      "issuer": "Intchains Group Limited",
+      "code": "45301020",
+      "source": "EODHD"
+    },
+    "MGRX@2023-03-21": {
+      "issuer": "Mangoceuticals, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "OMH@2023-03-21": {
+      "issuer": "Ohmyhome Limited",
+      "code": "60201030",
+      "source": "EODHD"
+    },
+    "BANL@2023-03-23": {
+      "issuer": "CBL International Limited",
+      "code": "10102020",
+      "source": "EODHD"
+    },
+    "YGFGF@2023-03-28": {
+      "issuer": "YanGuFang International Group Co., Ltd.",
+      "code": "30202030",
+      "source": "Inferred"
+    },
+    "ZJYL@2023-03-28": {
+      "issuer": "Jin Medical International Ltd.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "HLP@2023-03-29": {
+      "issuer": "Hongli Group Inc.",
+      "code": "15104020",
+      "source": "EODHD"
+    },
+    "CHSN@2023-03-30": {
+      "issuer": "Chanson International Holding",
+      "code": "25301040",
+      "source": "EODHD"
+    },
+    "HKIT@2023-03-31": {
+      "issuer": "Hitek Global Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "HSHP@2023-03-31": {
+      "issuer": "Himalaya Shipping Ltd.",
+      "code": "20303010",
+      "source": "EODHD"
+    },
+    "SFWL@2023-03-31": {
+      "issuer": "Shengfeng Development Limited",
+      "code": "20301010",
+      "source": "EODHD"
+    },
+    "SYT@2023-03-31": {
+      "issuer": "SYLA Technologies Co., Ltd.",
+      "code": "60201030",
+      "source": "Inferred"
+    },
+    "MWG@2023-04-03": {
+      "issuer": "Multi Ways Holdings Limited",
+      "code": "20107010",
+      "source": "Inferred"
+    },
+    "ISPR@2023-04-04": {
+      "issuer": "Ispire Technology Inc.",
+      "code": "30202030",
+      "source": "EODHD"
+    },
+    "MGIH@2023-04-04": {
+      "issuer": "Millennium Group International Holdings Limited",
+      "code": "15104020",
+      "source": "EODHD"
+    },
+    "ARBB@2023-04-05": {
+      "issuer": "ARB IOT Group Limited",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "GDHG@2023-04-12": {
+      "issuer": "Golden Heaven Group Holdings Ltd.",
+      "code": "25301030",
+      "source": "EODHD"
+    },
+    "VCIG@2023-04-13": {
+      "issuer": "VCI Global Limited",
+      "code": "20201050",
+      "source": "EODHD"
+    },
+    "GDTC@2023-04-14": {
+      "issuer": "CytoMed Therapeutics Limited",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "TPET@2023-04-18": {
+      "issuer": "Trio Petroleum Corp.",
+      "code": "10102020",
+      "source": "Inferred"
+    },
+    "WAI@2023-04-18": {
+      "issuer": "Top KingWin Ltd",
+      "code": "40203020",
+      "source": "EODHD"
+    },
+    "UCAR@2023-04-20": {
+      "issuer": "U Power Limited",
+      "code": "25504050",
+      "source": "EODHD"
+    },
+    "USGO@2023-04-20": {
+      "issuer": "U.S. GoldMining Inc.",
+      "code": "15104020",
+      "source": "EODHD"
+    },
+    "WLGS@2023-04-20": {
+      "issuer": "Wang & Lee Group, Inc.",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "JYD@2023-04-21": {
+      "issuer": "Jayud Global Logistics Limited",
+      "code": "20301010",
+      "source": "EODHD"
+    },
+    "TRNR@2023-04-28": {
+      "issuer": "Interactive Strength Inc.",
+      "code": "25301040",
+      "source": "EODHD"
+    },
+    "KVUE@2023-05-04": {
+      "issuer": "Kenvue Inc.",
+      "code": "30302010",
+      "source": "EODHD"
+    },
+    "SLRN@2023-05-05": {
+      "issuer": "ACELYRIN, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "SGE@2023-05-16": {
+      "issuer": "Strong Global Entertainment, Inc.",
+      "code": "50202010",
+      "source": "Inferred"
+    },
+    "CWD@2023-05-17": {
+      "issuer": "CaliberCos Inc.",
+      "code": "40203010",
+      "source": "EODHD"
+    },
+    "ATS@2023-05-25": {
+      "issuer": "ATS Corporation",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "ATMU@2023-05-26": {
+      "issuer": "Atmus Filtration Technologies Inc.",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "CAVA@2023-06-15": {
+      "issuer": "CAVA Group, Inc.",
+      "code": "25301040",
+      "source": "EODHD"
+    },
+    "AZTR@2023-06-16": {
+      "issuer": "Azitra, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "BOF@2023-06-16": {
+      "issuer": "BranchOut Food Inc.",
+      "code": "30202030",
+      "source": "EODHD"
+    },
+    "GENK@2023-06-28": {
+      "issuer": "GEN Restaurant Group, Inc.",
+      "code": "25301040",
+      "source": "EODHD"
+    },
+    "KGS@2023-06-29": {
+      "issuer": "Kodiak Gas Services, Inc.",
+      "code": "10101020",
+      "source": "EODHD"
+    },
+    "SVV@2023-06-29": {
+      "issuer": "Savers Value Village, Inc.",
+      "code": "25503030",
+      "source": "EODHD"
+    },
+    "INTS@2023-06-30": {
+      "issuer": "Intensity Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "VTMX@2023-06-30": {
+      "issuer": "Corporacion Inmobiliaria Vesta, S.A.B. de C.V.",
+      "code": "60201030",
+      "source": "EODHD"
+    },
+    "PWM@2023-07-06": {
+      "issuer": "Prestige Wealth Inc.",
+      "code": "40203010",
+      "source": "Inferred"
+    },
+    "SXTP@2023-07-12": {
+      "issuer": "60 Degrees Pharmaceuticals, Inc.",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "APGE@2023-07-14": {
+      "issuer": "Apogee Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "SGMT@2023-07-14": {
+      "issuer": "Sagimet Biosciences Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "ODD@2023-07-19": {
+      "issuer": "Oddity Tech Ltd.",
+      "code": "30302010",
+      "source": "EODHD"
+    },
+    "TSBX@2023-07-21": {
+      "issuer": "Turnstone Biologics Corp.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "ELWS@2023-07-25": {
+      "issuer": "Earlyworks Co., Ltd.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "JNVR@2023-07-25": {
+      "issuer": "Janover Inc.",
+      "code": "40202010",
+      "source": "EODHD"
+    },
+    "WRNT@2023-07-25": {
+      "issuer": "Warrantee Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "PRZO@2023-07-27": {
+      "issuer": "ParaZero Technologies Ltd.",
+      "code": "45203010",
+      "source": "EODHD"
+    },
+    "SRFM@2023-07-27": {
+      "issuer": "Surf Air Mobility Inc.",
+      "code": "20302010",
+      "source": "EODHD"
+    },
+    "CTNT@2023-08-01": {
+      "issuer": "Cheetah Net Supply Chain Service Inc.",
+      "code": "25501010",
+      "source": "EODHD"
+    },
+    "HRYU@2023-08-01": {
+      "issuer": "Hanryu Holdings, Inc.",
+      "code": "50203010",
+      "source": "EODHD"
+    },
+    "PXDT@2023-08-01": {
+      "issuer": "Pixie Dust Technologies, Inc.",
+      "code": "25201010",
+      "source": "EODHD"
+    },
+    "MIRA@2023-08-03": {
+      "issuer": "MIRA Pharmaceuticals, Inc.",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "NRXS@2023-08-09": {
+      "issuer": "NeurAxis, Inc.",
+      "code": "35101010",
+      "source": "Inferred"
+    },
+    "LQR@2023-08-10": {
+      "issuer": "LQR House Inc.",
+      "code": "50201010",
+      "source": "EODHD"
+    },
+    "SPGC@2023-08-15": {
+      "issuer": "Sacks Parente Golf, Inc.",
+      "code": "25202010",
+      "source": "EODHD"
+    },
+    "SRM@2023-08-15": {
+      "issuer": "SRM Contractors Limited",
+      "code": "25202010",
+      "source": "EODHD"
+    },
+    "IVP@2023-08-30": {
+      "issuer": "Inspire Veterinary Partners, Inc.",
+      "code": "35102020",
+      "source": "EODHD"
+    },
+    "NWGL@2023-09-12": {
+      "issuer": "CL Workshop Group Limited",
+      "code": "15105010",
+      "source": "EODHD"
+    },
+    "SPPL@2023-09-13": {
+      "issuer": "Simpple Ltd.",
+      "code": "20107010",
+      "source": "EODHD"
+    },
+    "ARM@2023-09-14": {
+      "issuer": "Arm Holdings plc",
+      "code": "45301020",
+      "source": "EODHD"
+    },
+    "NMRA@2023-09-15": {
+      "issuer": "Neumora Therapeutics, Inc.",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "RYZB@2023-09-15": {
+      "issuer": "RayzeBio, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "CART@2023-09-19": {
+      "issuer": "Maplebear Inc.",
+      "code": "30101030",
+      "source": "EODHD"
+    },
+    "DTCK@2023-09-19": {
+      "issuer": "Davis Commodities Limited",
+      "code": "30101020",
+      "source": "EODHD"
+    },
+    "KVYO@2023-09-20": {
+      "issuer": "Klaviyo, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "MDBH@2023-09-21": {
+      "issuer": "MDB Capital Holdings, LLC",
+      "code": "40203020",
+      "source": "EODHD"
+    },
+    "TURB@2023-09-22": {
+      "issuer": "Turbo Energy, S.A.",
+      "code": "45301020",
+      "source": "EODHD"
+    },
+    "LRE@2023-09-27": {
+      "issuer": "Lead Real Estate Co., Ltd",
+      "code": "60201030",
+      "source": "EODHD"
+    },
+    "VSME@2023-09-28": {
+      "issuer": "VS MEDIA Holdings Limited",
+      "code": "50201010",
+      "source": "EODHD"
+    },
+    "ANL@2023-09-29": {
+      "issuer": "Adlai Nortye Ltd.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "SYRA@2023-09-29": {
+      "issuer": "Syra Health Corp.",
+      "code": "35102015",
+      "source": "Inferred"
+    },
+    "MSS@2023-10-05": {
+      "issuer": "Maison Solutions Inc.",
+      "code": "30101030",
+      "source": "EODHD"
+    },
+    "GPAK@2023-10-09": {
+      "issuer": "Gamer Pakistan Inc.",
+      "code": "50202010",
+      "source": "Inferred"
+    },
+    "GMM@2023-10-10": {
+      "issuer": "Global Mofy AI Limited",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "LRHC@2023-10-10": {
+      "issuer": "La Rosa Holdings Corp.",
+      "code": "60201040",
+      "source": "Inferred"
+    },
+    "PMEC@2023-10-10": {
+      "issuer": "Primech Holdings Ltd.",
+      "code": "20201070",
+      "source": "EODHD"
+    },
+    "BIRK@2023-10-11": {
+      "issuer": "Birkenstock Holding plc",
+      "code": "25203020",
+      "source": "EODHD"
+    },
+    "NCL@2023-10-19": {
+      "issuer": "Northann Corp.",
+      "code": "20102010",
+      "source": "Inferred"
+    },
+    "WBUY@2023-10-19": {
+      "issuer": "Webuy Global Ltd",
+      "code": "30101040",
+      "source": "EODHD"
+    },
+    "MNR@2023-10-25": {
+      "issuer": "Mach Natural Resources LP",
+      "code": "10102020",
+      "source": "EODHD"
+    },
+    "ATGL@2023-10-31": {
+      "issuer": "Alpha Technology Group Limited",
+      "code": "45102010",
+      "source": "EODHD"
+    },
+    "PAPL@2023-11-01": {
+      "issuer": "Pineapple Financial Inc.",
+      "code": "40201050",
+      "source": "Inferred"
+    },
+    "LXEO@2023-11-03": {
+      "issuer": "Lexeo Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "GVH@2023-11-08": {
+      "issuer": "Globavend Holdings Limited",
+      "code": "20301010",
+      "source": "EODHD"
+    },
+    "CRGX@2023-11-10": {
+      "issuer": "CARGO Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "HG@2023-11-10": {
+      "issuer": "Hamilton Insurance Group, Ltd.",
+      "code": "40301050",
+      "source": "EODHD"
+    },
+    "SGN@2023-11-14": {
+      "issuer": "Signing Day Sports, Inc.",
+      "code": "50203010",
+      "source": "Inferred"
+    },
+    "SHIM@2023-11-14": {
+      "issuer": "Shimmick Corporation",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "DDC@2023-11-17": {
+      "issuer": "DDC Enterprise Limited",
+      "code": "30202030",
+      "source": "Inferred"
+    },
+    "RR@2023-11-17": {
+      "issuer": "Richtech Robotics Inc.",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "ELAB@2023-11-21": {
+      "issuer": "PMGC Holdings Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "FEBO@2023-11-30": {
+      "issuer": "Fenbo Holdings Limited",
+      "code": "25201040",
+      "source": "EODHD"
+    },
+    "GSIW@2023-12-01": {
+      "issuer": "Garden Stage Limited",
+      "code": "40203020",
+      "source": "EODHD"
+    },
+    "INHD@2023-12-14": {
+      "issuer": "Inno Holdings Inc.",
+      "code": "15104050",
+      "source": "Inferred"
+    },
+    "ZKH@2023-12-15": {
+      "issuer": "ZKH Group Limited",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "ROMA@2024-01-09": {
+      "issuer": "Roma Green Finance Limited",
+      "code": "20201050",
+      "source": "EODHD"
+    },
+    "SDHC@2024-01-11": {
+      "issuer": "Smith Douglas Homes Corp.",
+      "code": "25201030",
+      "source": "EODHD"
+    },
+    "SYNX@2024-01-12": {
+      "issuer": "Silynxcom Ltd.",
+      "code": "45201020",
+      "source": "Inferred"
+    },
+    "CCTG@2024-01-18": {
+      "issuer": "CCSC Technology International Holdings Limited",
+      "code": "45203015",
+      "source": "EODHD"
+    },
+    "PSBD@2024-01-18": {
+      "issuer": "Palmer Square Capital BDC Inc.",
+      "code": "40203010",
+      "source": "EODHD"
+    },
+    "KSPI@2024-01-19": {
+      "issuer": "Joint Stock Company Kaspi.kz",
+      "code": "40202010",
+      "source": "EODHD"
+    },
+    "JL@2024-01-24": {
+      "issuer": "J-Long Group Limited",
+      "code": "25501010",
+      "source": "EODHD"
+    },
+    "SUGP@2024-01-24": {
+      "issuer": "SU Group Holdings Limited",
+      "code": "20201080",
+      "source": "EODHD"
+    },
+    "CGON@2024-01-25": {
+      "issuer": "CG Oncology, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "YIBO@2024-01-25": {
+      "issuer": "Planet Image International Limited",
+      "code": "20201060",
+      "source": "EODHD"
+    },
+    "AVBP@2024-01-26": {
+      "issuer": "ArriVent BioPharma, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "BTSG@2024-01-26": {
+      "issuer": "BrightSpring Health Services, Inc.",
+      "code": "35102015",
+      "source": "EODHD"
+    },
+    "HAO@2024-01-26": {
+      "issuer": "Haoxi Health Technology Limited",
+      "code": "50201010",
+      "source": "EODHD"
+    },
+    "FBLG@2024-01-31": {
+      "issuer": "FibroBiologics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "AS@2024-02-01": {
+      "issuer": "Amer Sports, Inc.",
+      "code": "25203010",
+      "source": "EODHD"
+    },
+    "ANRO@2024-02-02": {
+      "issuer": "Alto Neuroscience, Inc.",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "GUTS@2024-02-02": {
+      "issuer": "Fractyl Health, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "AHR@2024-02-07": {
+      "issuer": "American Healthcare REIT, Inc.",
+      "code": "60105010",
+      "source": "EODHD"
+    },
+    "KYTX@2024-02-08": {
+      "issuer": "Kyverna Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "PMNT@2024-02-08": {
+      "issuer": "Perfect Moment Ltd.",
+      "code": "25203010",
+      "source": "Inferred"
+    },
+    "MGX@2024-02-09": {
+      "issuer": "Metagenomi Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "TBBB@2024-02-09": {
+      "issuer": "BBB Foods Inc.",
+      "code": "30101030",
+      "source": "EODHD"
+    },
+    "TELO@2024-02-09": {
+      "issuer": "Telomir Pharmaceuticals, Inc.",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "UMAC@2024-02-14": {
+      "issuer": "Unusual Machines, Inc.",
+      "code": "20101010",
+      "source": "Inferred"
+    },
+    "CHRO@2024-02-16": {
+      "issuer": "Chromocell Therapeutics Corp",
+      "code": "35202010",
+      "source": "Inferred"
+    },
+    "VHAI@2024-02-22": {
+      "issuer": "Vocodia Holdings Corp",
+      "code": "45103010",
+      "source": "Inferred"
+    },
+    "SMXT@2024-02-27": {
+      "issuer": "SolarMax Technology, Inc.",
+      "code": "20104010",
+      "source": "EODHD"
+    },
+    "LGCL@2024-03-05": {
+      "issuer": "Lucas GC Limited",
+      "code": "20202010",
+      "source": "EODHD"
+    },
+    "RYDE@2024-03-06": {
+      "issuer": "Ryde Group Ltd",
+      "code": "20304040",
+      "source": "Inferred"
+    },
+    "ALAB@2024-03-20": {
+      "issuer": "Astera Labs, Inc.",
+      "code": "45301020",
+      "source": "EODHD"
+    },
+    "INTJ@2024-03-20": {
+      "issuer": "Intelligent Group Limited",
+      "code": "50201010",
+      "source": "EODHD"
+    },
+    "LOBO@2024-03-21": {
+      "issuer": "Lobo Technologies Ltd.",
+      "code": "25102020",
+      "source": "EODHD"
+    },
+    "RDDT@2024-03-21": {
+      "issuer": "Reddit, Inc.",
+      "code": "50203010",
+      "source": "EODHD"
+    },
+    "AUNA@2024-03-22": {
+      "issuer": "Auna S.A.",
+      "code": "35102020",
+      "source": "EODHD"
+    },
+    "BOLD@2024-03-28": {
+      "issuer": "Boundless Bio, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "MMA@2024-03-28": {
+      "issuer": "Mixed Martial Arts Group Limited",
+      "code": "50202010",
+      "source": "Inferred"
+    },
+    "MAMO@2024-04-02": {
+      "issuer": "Massimo Group",
+      "code": "25102020",
+      "source": "EODHD"
+    },
+    "ZBAO@2024-04-02": {
+      "issuer": "Zhibao Technology Inc.",
+      "code": "40301010",
+      "source": "EODHD"
+    },
+    "CTNM@2024-04-05": {
+      "issuer": "Contineum Therapeutics, Inc.",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "MNDR@2024-04-10": {
+      "issuer": "Mobile-health Network Solutions",
+      "code": "35102015",
+      "source": "EODHD"
+    },
+    "PACS@2024-04-11": {
+      "issuer": "PACS Group, Inc.",
+      "code": "35102020",
+      "source": "EODHD"
+    },
+    "ULS@2024-04-12": {
+      "issuer": "UL Solutions Inc.",
+      "code": "20202020",
+      "source": "EODHD"
+    },
+    "TWG@2024-04-16": {
+      "issuer": "Top Wealth Group Holding Limited",
+      "code": "30202030",
+      "source": "EODHD"
+    },
+    "JUNE@2024-04-17": {
+      "issuer": "Junee Limited",
+      "code": "25302020",
+      "source": "EODHD"
+    },
+    "CDTG@2024-04-18": {
+      "issuer": "CDT Environmental Technology Investment Holdings Limited",
+      "code": "20201050",
+      "source": "EODHD"
+    },
+    "CTRI@2024-04-18": {
+      "issuer": "Centuri Holdings, Inc.",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "IBTA@2024-04-18": {
+      "issuer": "Ibotta, Inc.",
+      "code": "50201010",
+      "source": "EODHD"
+    },
+    "MTEN@2024-04-18": {
+      "issuer": "Mingteng International Corporation Inc.",
+      "code": "25101010",
+      "source": "EODHD"
+    },
+    "TRSG@2024-04-19": {
+      "issuer": "Tungray Technologies Inc.",
+      "code": "45203020",
+      "source": "EODHD"
+    },
+    "MFI@2024-04-22": {
+      "issuer": "mF International Limited",
+      "code": "45103010",
+      "source": "Inferred"
+    },
+    "YYGH@2024-04-22": {
+      "issuer": "YY Group Holding Limited",
+      "code": "20202010",
+      "source": "Inferred"
+    },
+    "NCI@2024-04-23": {
+      "issuer": "Neo-Concept International Group Holdings Limited",
+      "code": "25203010",
+      "source": "Inferred"
+    },
+    "LOAR@2024-04-25": {
+      "issuer": "Loar Holdings Inc.",
+      "code": "20101010",
+      "source": "EODHD"
+    },
+    "MRX@2024-04-25": {
+      "issuer": "Marex Group Limited",
+      "code": "40203020",
+      "source": "EODHD"
+    },
+    "RBRK@2024-04-25": {
+      "issuer": "Rubrik, Inc.",
+      "code": "45103020",
+      "source": "EODHD"
+    },
+    "ZONE@2024-04-26": {
+      "issuer": "CleanCore Solutions, Inc.",
+      "code": "15101050",
+      "source": "Inferred"
+    },
+    "VIK@2024-05-01": {
+      "issuer": "Viking Holdings Ltd",
+      "code": "25301020",
+      "source": "EODHD"
+    },
+    "NNE@2024-05-08": {
+      "issuer": "NANO Nuclear Energy Inc.",
+      "code": "20104020",
+      "source": "EODHD"
+    },
+    "PAL@2024-05-09": {
+      "issuer": "Proficient Auto Logistics, Inc.",
+      "code": "20304030",
+      "source": "EODHD"
+    },
+    "SVCO@2024-05-09": {
+      "issuer": "Silvaco Group, Inc.",
+      "code": "45103020",
+      "source": "EODHD"
+    },
+    "ZK@2024-05-10": {
+      "issuer": "ZEEKR Intelligent Technology Holding Limited",
+      "code": "25102010",
+      "source": "EODHD"
+    },
+    "BTOC@2024-05-14": {
+      "issuer": "Armlogi Holding Corp.",
+      "code": "20304030",
+      "source": "EODHD"
+    },
+    "JDZG@2024-05-15": {
+      "issuer": "JIADE Limited",
+      "code": "25302010",
+      "source": "EODHD"
+    },
+    "RAY@2024-05-15": {
+      "issuer": "Raytech Holding Limited",
+      "code": "25201040",
+      "source": "Inferred"
+    },
+    "HDL@2024-05-17": {
+      "issuer": "Super Hi International Holding Ltd.",
+      "code": "25301040",
+      "source": "EODHD"
+    },
+    "BOW@2024-05-23": {
+      "issuer": "Bowhead Specialty Holdings Inc.",
+      "code": "40301040",
+      "source": "EODHD"
+    },
+    "FLYE@2024-06-06": {
+      "issuer": "Fly-E Group, Inc.",
+      "code": "25102010",
+      "source": "EODHD"
+    },
+    "GAUZ@2024-06-06": {
+      "issuer": "Gauzy Ltd.",
+      "code": "45203015",
+      "source": "EODHD"
+    },
+    "RAPP@2024-06-07": {
+      "issuer": "Rapport Therapeutics, Inc.",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "WAY@2024-06-07": {
+      "issuer": "Waystar Holding Corp.",
+      "code": "35103010",
+      "source": "EODHD"
+    },
+    "TEM@2024-06-14": {
+      "issuer": "Tempus AI, Inc.",
+      "code": "35203010",
+      "source": "EODHD"
+    },
+    "RECT@2024-06-21": {
+      "issuer": "Rectitude Holdings Ltd",
+      "code": "20201060",
+      "source": "EODHD"
+    },
+    "TBN@2024-06-27": {
+      "issuer": "Tamboran Resources Corporation",
+      "code": "10102050",
+      "source": "EODHD"
+    },
+    "WBTN@2024-06-27": {
+      "issuer": "WEBTOON Entertainment Inc.",
+      "code": "50203010",
+      "source": "EODHD"
+    },
+    "ALMS@2024-06-28": {
+      "issuer": "Alumis Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "LB@2024-06-28": {
+      "issuer": "LandBridge Company LLC",
+      "code": "60201020",
+      "source": "EODHD"
+    },
+    "EHGO@2024-07-02": {
+      "issuer": "Eshallgo Inc.",
+      "code": "45203015",
+      "source": "EODHD"
+    },
+    "ICON@2024-07-12": {
+      "issuer": "Icon Energy Corp.",
+      "code": "20303010",
+      "source": "EODHD"
+    },
+    "ARDT@2024-07-18": {
+      "issuer": "Ardent Health, Inc.",
+      "code": "35102020",
+      "source": "EODHD"
+    },
+    "TWFG@2024-07-18": {
+      "issuer": "TWFG, Inc.",
+      "code": "40301030",
+      "source": "EODHD"
+    },
+    "ARTV@2024-07-19": {
+      "issuer": "Artiva Biotherapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "QMMM@2024-07-19": {
+      "issuer": "QMMM Holdings Limited",
+      "code": "50201010",
+      "source": "Inferred"
+    },
+    "BLMZ@2024-07-24": {
+      "issuer": "BloomZ Inc.",
+      "code": "20202030",
+      "source": "EODHD"
+    },
+    "OS@2024-07-24": {
+      "issuer": "OneStream, Inc.",
+      "code": "45103020",
+      "source": "EODHD"
+    },
+    "CON@2024-07-25": {
+      "issuer": "Concentra Group Holdings Parent, Inc.",
+      "code": "35102015",
+      "source": "EODHD"
+    },
+    "LINE@2024-07-25": {
+      "issuer": "Lineage, Inc.",
+      "code": "60102510",
+      "source": "EODHD"
+    },
+    "ORKT@2024-07-25": {
+      "issuer": "Orangekloud Technology Inc.",
+      "code": "45102010",
+      "source": "EODHD"
+    },
+    "NIPG@2024-07-26": {
+      "issuer": "NIP Group Inc.",
+      "code": "25301010",
+      "source": "EODHD"
+    },
+    "OSTX@2024-08-01": {
+      "issuer": "OS Therapies Incorporated",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "ACTU@2024-08-13": {
+      "issuer": "Actuate Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "YXT@2024-08-16": {
+      "issuer": "YXT.COM Group Holding Limited",
+      "code": "20202030",
+      "source": "EODHD"
+    },
+    "RITR@2024-08-23": {
+      "issuer": "Reitar Logtech Holdings Limited",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "WOK@2024-08-23": {
+      "issuer": "WORK Medical Technology Group LTD",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "JBDI@2024-08-27": {
+      "issuer": "JBDI Holdings Limited",
+      "code": "20107010",
+      "source": "EODHD"
+    },
+    "AZI@2024-08-28": {
+      "issuer": "Autozi Internet Technology (Global) Ltd.",
+      "code": "25504010",
+      "source": "EODHD"
+    },
+    "SPAI@2024-08-28": {
+      "issuer": "Safe Pro Group Inc.",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "PMAX@2024-09-05": {
+      "issuer": "Powell Max Limited",
+      "code": "25504040",
+      "source": "EODHD"
+    },
+    "TDTH@2024-09-10": {
+      "issuer": "Trident Digital Tech Holdings Ltd",
+      "code": "45102010",
+      "source": "EODHD"
+    },
+    "XCH@2024-09-10": {
+      "issuer": "XCHG Limited",
+      "code": "20104010",
+      "source": "EODHD"
+    },
+    "GLXG@2024-09-12": {
+      "issuer": "Galaxy Payroll Group Limited",
+      "code": "20202010",
+      "source": "EODHD"
+    },
+    "BCAX@2024-09-13": {
+      "issuer": "Bicara Therapeutics Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "MBX@2024-09-13": {
+      "issuer": "MBX Biosciences, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "ZBIO@2024-09-13": {
+      "issuer": "Zenas BioPharma, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "IBO@2024-09-16": {
+      "issuer": "Impact BioMedical Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "KAPA@2024-09-16": {
+      "issuer": "Kairos Pharma, Ltd.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "GLE@2024-09-20": {
+      "issuer": "Global Engine Group Holding Limited",
+      "code": "45102010",
+      "source": "EODHD"
+    },
+    "PC@2024-09-25": {
+      "issuer": "Premium Catering (Holdings) Limited",
+      "code": "25301040",
+      "source": "EODHD"
+    },
+    "BIOA@2024-09-26": {
+      "issuer": "BioAge Labs, Inc.",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "BKV@2024-09-26": {
+      "issuer": "BKV Corporation",
+      "code": "10102020",
+      "source": "EODHD"
+    },
+    "GRDN@2024-09-26": {
+      "issuer": "Guardian Pharmacy Services, Inc.",
+      "code": "30101010",
+      "source": "EODHD"
+    },
+    "IBG@2024-09-26": {
+      "issuer": "Innovation Beverage Group Limited",
+      "code": "30201020",
+      "source": "EODHD"
+    },
+    "LGCY@2024-09-26": {
+      "issuer": "Legacy Education Inc.",
+      "code": "25302010",
+      "source": "Inferred"
+    },
+    "ZJK@2024-09-30": {
+      "issuer": "ZJK Industrial Co., Ltd.",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "HTLM@2024-10-01": {
+      "issuer": "HomesToLife Ltd.",
+      "code": "25504060",
+      "source": "EODHD"
+    },
+    "FVR@2024-10-02": {
+      "issuer": "FrontView REIT, Inc.",
+      "code": "60107010",
+      "source": "EODHD"
+    },
+    "SARO@2024-10-02": {
+      "issuer": "StandardAero, Inc.",
+      "code": "20101010",
+      "source": "EODHD"
+    },
+    "WCT@2024-10-02": {
+      "issuer": "Wellchange Holdings Company Limited",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "CBNA@2024-10-04": {
+      "issuer": "Chain Bridge Bancorp, Inc.",
+      "code": "40101015",
+      "source": "EODHD"
+    },
+    "FLX@2024-10-04": {
+      "issuer": "BingEx Limited",
+      "code": "20301010",
+      "source": "EODHD"
+    },
+    "SKK@2024-10-08": {
+      "issuer": "SKK Holdings Limited",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "CLIK@2024-10-09": {
+      "issuer": "Click Holdings Limited",
+      "code": "20202010",
+      "source": "EODHD"
+    },
+    "KLC@2024-10-09": {
+      "issuer": "KinderCare Learning Companies, Inc.",
+      "code": "25302010",
+      "source": "EODHD"
+    },
+    "CAMP@2024-10-11": {
+      "issuer": "Camp4 Therapeutics Corporation",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "CBLL@2024-10-11": {
+      "issuer": "CeriBell, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "UPB@2024-10-11": {
+      "issuer": "Upstream Bio, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "SFHG@2024-10-15": {
+      "issuer": "Samfine Creation Holdings Group Limited",
+      "code": "20201010",
+      "source": "EODHD"
+    },
+    "PTLE@2024-10-16": {
+      "issuer": "PTL Limited",
+      "code": "10102040",
+      "source": "Inferred"
+    },
+    "ORIS@2024-10-17": {
+      "issuer": "Oriental Rise Holdings Limited",
+      "code": "30201030",
+      "source": "Inferred"
+    },
+    "SPHL@2024-10-17": {
+      "issuer": "Springview Holdings Ltd",
+      "code": "25201030",
+      "source": "EODHD"
+    },
+    "HUHU@2024-10-22": {
+      "issuer": "HUHUTECH International Group Inc.",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "FGL@2024-10-23": {
+      "issuer": "Founder Group Limited",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "LBGJ@2024-10-23": {
+      "issuer": "Li Bang International Corporation Inc.",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "ROLR@2024-10-23": {
+      "issuer": "High Roller Technologies, Inc.",
+      "code": "25301010",
+      "source": "Inferred"
+    },
+    "SAG@2024-10-23": {
+      "issuer": "SAG Holdings Limited",
+      "code": "25501010",
+      "source": "Inferred"
+    },
+    "INGM@2024-10-24": {
+      "issuer": "Ingram Micro Holding Corporation",
+      "code": "45203030",
+      "source": "EODHD"
+    },
+    "SEPN@2024-10-25": {
+      "issuer": "Septerna, Inc.",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "WRD@2024-10-25": {
+      "issuer": "WeRide Inc.",
+      "code": "25101010",
+      "source": "EODHD"
+    },
+    "GELS@2024-10-29": {
+      "issuer": "Gelteq Limited",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "PLRZ@2024-10-29": {
+      "issuer": "Polyrizon Ltd.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "IPST@2024-11-22": {
+      "issuer": "IP Strategy Holdings, Inc.",
+      "code": "30201010",
+      "source": "EODHD"
+    },
+    "CGTL@2024-11-26": {
+      "issuer": "Creative Global Technology Holdings Limited",
+      "code": "45203030",
+      "source": "EODHD"
+    },
+    "WYHG@2024-11-26": {
+      "issuer": "Wing Yip Food Holdings Group Limited",
+      "code": "30202010",
+      "source": "EODHD"
+    },
+    "BRIA@2024-11-27": {
+      "issuer": "BrilliA Inc",
+      "code": "25203010",
+      "source": "Inferred"
+    },
+    "GRO@2024-11-27": {
+      "issuer": "Brazil Potash Corp.",
+      "code": "15101030",
+      "source": "Inferred"
+    },
+    "PONY@2024-11-27": {
+      "issuer": "Pony AI Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "VENU@2024-11-27": {
+      "issuer": "Venu Holding Corporation",
+      "code": "50202010",
+      "source": "Inferred"
+    },
+    "JUNS@2024-12-03": {
+      "issuer": "Jupiter Neurosciences, Inc.",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "LNKS@2024-12-05": {
+      "issuer": "Linkers Industries Limited",
+      "code": "20104010",
+      "source": "EODHD"
+    },
+    "ZSPC@2024-12-05": {
+      "issuer": "zSpace, Inc.",
+      "code": "45103010",
+      "source": "Inferred"
+    },
+    "NAMI@2024-12-06": {
+      "issuer": "Jinxin Technology Holding Company",
+      "code": "25302010",
+      "source": "EODHD"
+    },
+    "TTAN@2024-12-12": {
+      "issuer": "ServiceTitan, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "AVR@2024-12-13": {
+      "issuer": "Anteris Technologies Global Corp.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "NTCL@2024-12-13": {
+      "issuer": "NetClass Technology Inc",
+      "code": "25302010",
+      "source": "EODHD"
+    },
+    "NCEW@2024-12-18": {
+      "issuer": "New Century Logistics (BVI) Limited",
+      "code": "20301010",
+      "source": "EODHD"
+    },
+    "YSXT@2024-12-18": {
+      "issuer": "YSX Tech. Co., Ltd",
+      "code": "25302020",
+      "source": "EODHD"
+    },
+    "LSE@2024-12-19": {
+      "issuer": "Leishen Energy Holding Co., Ltd.",
+      "code": "10101020",
+      "source": "EODHD"
+    },
+    "YAAS@2024-12-20": {
+      "issuer": "Youxin Technology Ltd",
+      "code": "45102010",
+      "source": "EODHD"
+    },
+    "HIT@2024-12-23": {
+      "issuer": "Health In Tech, Inc.",
+      "code": "40301010",
+      "source": "EODHD"
+    },
+    "ONEG@2024-12-31": {
+      "issuer": "OneConstruction Group Limited",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "INLF@2025-01-02": {
+      "issuer": "INLIF Limited",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "CEPO@2025-01-07": {
+      "issuer": "Cantor Equity Partners I, Inc.",
+      "code": null,
+      "source": "Shell"
+    },
+    "ZYBT@2025-01-07": {
+      "issuer": "Zhengye Biotechnology Holding Limited",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "MASK@2025-01-08": {
+      "issuer": "3 E Network Technology Group Limited",
+      "code": "45102010",
+      "source": "EODHD"
+    },
+    "MIMI@2025-01-10": {
+      "issuer": "Mint Incorporation Limited",
+      "code": "20201070",
+      "source": "EODHD"
+    },
+    "UFG@2025-01-14": {
+      "issuer": "Uni-Fuels Holdings Limited",
+      "code": "10102040",
+      "source": "EODHD"
+    },
+    "HKPD@2025-01-15": {
+      "issuer": "Cellyan Biotechnology Co., Ltd",
+      "code": "20301010",
+      "source": "EODHD"
+    },
+    "FLOC@2025-01-16": {
+      "issuer": "Flowco Holdings Inc.",
+      "code": "10101020",
+      "source": "EODHD"
+    },
+    "PCLA@2025-01-16": {
+      "issuer": "PicoCELA Inc.",
+      "code": "45201020",
+      "source": "EODHD"
+    },
+    "DGNX@2025-01-22": {
+      "issuer": "Diginex Limited",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "DXST@2025-01-22": {
+      "issuer": "Decent Holding Inc.",
+      "code": "20201050",
+      "source": "EODHD"
+    },
+    "TJGC@2025-01-22": {
+      "issuer": "TJGC Group Limited",
+      "code": "50201010",
+      "source": "EODHD"
+    },
+    "TOPP@2025-01-22": {
+      "issuer": "Toppoint Holdings Inc.",
+      "code": "20304030",
+      "source": "Inferred"
+    },
+    "AAPG@2025-01-24": {
+      "issuer": "Ascentage Pharma Group International",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "VG@2025-01-24": {
+      "issuer": "Venture Global, Inc.",
+      "code": "10102020",
+      "source": "EODHD"
+    },
+    "SFD@2025-01-28": {
+      "issuer": "Smithfield Foods, Inc.",
+      "code": "30202030",
+      "source": "EODHD"
+    },
+    "BBNX@2025-01-30": {
+      "issuer": "Beta Bionics, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "INR@2025-01-31": {
+      "issuer": "Infinity Natural Resources, Inc.",
+      "code": "10102020",
+      "source": "EODHD"
+    },
+    "MAZE@2025-01-31": {
+      "issuer": "Maze Therapeutics, Inc.",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "MTSR@2025-01-31": {
+      "issuer": "Metsera, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "CJMB@2025-02-05": {
+      "issuer": "Callan JMB Inc.",
+      "code": "20301010",
+      "source": "EODHD"
+    },
+    "HCAI@2025-02-05": {
+      "issuer": "Huachen AI Parking Management Technology Holding Co., Ltd",
+      "code": "20106010",
+      "source": "EODHD"
+    },
+    "PLUT@2025-02-05": {
+      "issuer": "Plutus Financial Group Limited",
+      "code": "40203020",
+      "source": "EODHD"
+    },
+    "EPWK@2025-02-06": {
+      "issuer": "EPWK Holdings Ltd.",
+      "code": "50201010",
+      "source": "EODHD"
+    },
+    "FBGL@2025-02-06": {
+      "issuer": "FBS Global Limited",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "SION@2025-02-07": {
+      "issuer": "Sionna Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "TTAM@2025-02-07": {
+      "issuer": "Titan America SA",
+      "code": "15102010",
+      "source": "EODHD"
+    },
+    "AARD@2025-02-13": {
+      "issuer": "Aardvark Therapeutics, Inc.",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "KRMN@2025-02-13": {
+      "issuer": "Karman Holdings Inc.",
+      "code": "20101010",
+      "source": "EODHD"
+    },
+    "SAIL@2025-02-13": {
+      "issuer": "SailPoint, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "XHLD@2025-02-13": {
+      "issuer": "TEN Holdings, Inc.",
+      "code": "50201010",
+      "source": "EODHD"
+    },
+    "NPB@2025-02-14": {
+      "issuer": "Northpointe Bancshares, Inc.",
+      "code": "40101015",
+      "source": "EODHD"
+    },
+    "NNNN@2025-02-19": {
+      "issuer": "Anbio Biotechnology",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "BMGL@2025-02-25": {
+      "issuer": "Basel Medical Group Ltd",
+      "code": "35102015",
+      "source": "EODHD"
+    },
+    "STAK@2025-02-26": {
+      "issuer": "STAK Inc.",
+      "code": "10101020",
+      "source": "EODHD"
+    },
+    "LUD@2025-02-27": {
+      "issuer": "Luda Technology Group Limited",
+      "code": "15104050",
+      "source": "Inferred"
+    },
+    "LZMH@2025-02-27": {
+      "issuer": "LZ Technology Holdings Limited",
+      "code": "50201010",
+      "source": "EODHD"
+    },
+    "WETO@2025-02-27": {
+      "issuer": "Wetour Robotics Limited",
+      "code": "20304040",
+      "source": "EODHD"
+    },
+    "PN@2025-03-04": {
+      "issuer": "PN Smart Energy Limited",
+      "code": "20104010",
+      "source": "EODHD"
+    },
+    "ADVB@2025-03-06": {
+      "issuer": "Advanced Biomed Inc.",
+      "code": "35101020",
+      "source": "EODHD"
+    },
+    "JFB@2025-03-06": {
+      "issuer": "JFB Construction Holdings",
+      "code": "20103010",
+      "source": "Inferred"
+    },
+    "KMTS@2025-03-06": {
+      "issuer": "Kestra Medical Technologies, Ltd.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "TBH@2025-03-06": {
+      "issuer": "Brag House Holdings, Inc.",
+      "code": "50202010",
+      "source": "EODHD"
+    },
+    "MCRP@2025-03-07": {
+      "issuer": "Micropolis AI Robotics",
+      "code": "20106020",
+      "source": "Inferred"
+    },
+    "SAGT@2025-03-07": {
+      "issuer": "Sagtec Global Limited",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "MWYN@2025-03-13": {
+      "issuer": "Marwynn Holdings, Inc.",
+      "code": "20107010",
+      "source": "EODHD"
+    },
+    "BIYA@2025-03-21": {
+      "issuer": "Baiya International Group Inc.",
+      "code": "20202010",
+      "source": "EODHD"
+    },
+    "RCT@2025-03-21": {
+      "issuer": "RedCloud Holdings plc",
+      "code": "25501010",
+      "source": "EODHD"
+    },
+    "LGPS@2025-03-25": {
+      "issuer": "LogProstyle Inc.",
+      "code": "60201030",
+      "source": "Inferred"
+    },
+    "EPSM@2025-03-26": {
+      "issuer": "Epsium Enterprise Limited",
+      "code": "25501010",
+      "source": "EODHD"
+    },
+    "WFF@2025-03-27": {
+      "issuer": "WF Holding Limited",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "CRWV@2025-03-28": {
+      "issuer": "CoreWeave, Inc.",
+      "code": "45102030",
+      "source": "EODHD"
+    },
+    "NCT@2025-03-28": {
+      "issuer": "Intercont (Cayman) Limited",
+      "code": "20303010",
+      "source": "EODHD"
+    },
+    "NMAX@2025-03-31": {
+      "issuer": "Newsmax Inc.",
+      "code": "50201020",
+      "source": "EODHD"
+    },
+    "ENGS@2025-04-01": {
+      "issuer": "Energys Group Limited",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "WTF@2025-04-01": {
+      "issuer": "Waton Financial Limited",
+      "code": "40203020",
+      "source": "EODHD"
+    },
+    "WXM@2025-04-01": {
+      "issuer": "WF International Limited",
+      "code": "20102010",
+      "source": "EODHD"
+    },
+    "SMA@2025-04-02": {
+      "issuer": "SmartStop Self Storage REIT, Inc.",
+      "code": "60108020",
+      "source": "EODHD"
+    },
+    "LHSW@2025-04-03": {
+      "issuer": "Lianhe Sowell International Group Ltd",
+      "code": "45203030",
+      "source": "EODHD"
+    },
+    "BLIV@2025-04-04": {
+      "issuer": "BeLive Holdings",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "FATN@2025-04-08": {
+      "issuer": "FatPipe, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "RYET@2025-04-08": {
+      "issuer": "Ruanyun Edai Technology Inc.",
+      "code": "25302010",
+      "source": "EODHD"
+    },
+    "ATHR@2025-04-10": {
+      "issuer": "Aether Holdings, Inc.",
+      "code": "40203040",
+      "source": "EODHD"
+    },
+    "CUPR@2025-04-10": {
+      "issuer": "Cuprina Holdings (Cayman) Limited",
+      "code": "35101020",
+      "source": "EODHD"
+    },
+    "IOTR@2025-04-10": {
+      "issuer": "iOThree Limited",
+      "code": "50101010",
+      "source": "EODHD"
+    },
+    "MB@2025-04-10": {
+      "issuer": "MasterBeef Group",
+      "code": "25301040",
+      "source": "EODHD"
+    },
+    "HXHX@2025-04-15": {
+      "issuer": "Haoxin Holdings Limited",
+      "code": "20304030",
+      "source": "EODHD"
+    },
+    "CHA@2025-04-17": {
+      "issuer": "Chagee Holdings Limited",
+      "code": "25301040",
+      "source": "EODHD"
+    },
+    "EDHL@2025-04-17": {
+      "issuer": "Everbright Digital Holding Limited",
+      "code": "50201010",
+      "source": "EODHD"
+    },
+    "TMDE@2025-04-21": {
+      "issuer": "TMD Energy Limited",
+      "code": "10102040",
+      "source": "Inferred"
+    },
+    "PFAI@2025-04-22": {
+      "issuer": "Pinnacle Food Group Limited",
+      "code": "20106015",
+      "source": "EODHD"
+    },
+    "PHOE@2025-04-25": {
+      "issuer": "Phoenix Asia Holdings Limited",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "YB@2025-04-30": {
+      "issuer": "Yuanbao Inc.",
+      "code": "40301010",
+      "source": "EODHD"
+    },
+    "SDM@2025-05-02": {
+      "issuer": "Smart Digital Group Limited",
+      "code": "50201010",
+      "source": "Inferred"
+    },
+    "AHL@2025-05-08": {
+      "issuer": "Aspen Insurance Holdings Limited",
+      "code": "40301040",
+      "source": "Inferred"
+    },
+    "AII@2025-05-08": {
+      "issuer": "American Integrity Insurance Group, Inc.",
+      "code": "40301040",
+      "source": "EODHD"
+    },
+    "APUS@2025-05-09": {
+      "issuer": "Apimeds Pharmaceuticals US, Inc.",
+      "code": "35202010",
+      "source": "Inferred"
+    },
+    "OMSE@2025-05-13": {
+      "issuer": "OMS Energy Technologies Inc.",
+      "code": "10101020",
+      "source": "EODHD"
+    },
+    "ANTA@2025-05-14": {
+      "issuer": "Antalpha Platform Holding Company",
+      "code": "40202010",
+      "source": "EODHD"
+    },
+    "ETOR@2025-05-14": {
+      "issuer": "eToro Group Ltd.",
+      "code": "40203020",
+      "source": "EODHD"
+    },
+    "OFAL@2025-05-21": {
+      "issuer": "OFA Group",
+      "code": "20202020",
+      "source": "EODHD"
+    },
+    "HNGE@2025-05-22": {
+      "issuer": "Hinge Health, Inc.",
+      "code": "35102015",
+      "source": "EODHD"
+    },
+    "MNTN@2025-05-22": {
+      "issuer": "MNTN, Inc.",
+      "code": "50201010",
+      "source": "EODHD"
+    },
+    "FTRK@2025-05-23": {
+      "issuer": "Fast Track Group",
+      "code": "50202010",
+      "source": "Inferred"
+    },
+    "PTNM@2025-05-30": {
+      "issuer": "Pitanium Limited",
+      "code": "25504040",
+      "source": "EODHD"
+    },
+    "CRCL@2025-06-05": {
+      "issuer": "Circle Internet Group, Inc.",
+      "code": "40201060",
+      "source": "EODHD"
+    },
+    "OMDA@2025-06-06": {
+      "issuer": "Omada Health, Inc.",
+      "code": "35103010",
+      "source": "EODHD"
+    },
+    "JEM@2025-06-09": {
+      "issuer": "707 Cayman Holdings Limited",
+      "code": "25501010",
+      "source": "EODHD"
+    },
+    "ASIC@2025-06-11": {
+      "issuer": "Ategrity Specialty Insurance Company Holdings",
+      "code": "40301020",
+      "source": "EODHD"
+    },
+    "VOYG@2025-06-11": {
+      "issuer": "Voyager Technologies, Inc.",
+      "code": "20101010",
+      "source": "EODHD"
+    },
+    "CHYM@2025-06-12": {
+      "issuer": "Chime Financial, Inc.",
+      "code": "40201060",
+      "source": "EODHD"
+    },
+    "VNTG@2025-06-12": {
+      "issuer": "Vantage Corp",
+      "code": "20301010",
+      "source": "Inferred"
+    },
+    "AIRO@2025-06-13": {
+      "issuer": "AIRO Group Holdings, Inc.",
+      "code": "20101010",
+      "source": "EODHD"
+    },
+    "CAI@2025-06-18": {
+      "issuer": "Caris Life Sciences, Inc.",
+      "code": "35203010",
+      "source": "EODHD"
+    },
+    "EGG@2025-06-18": {
+      "issuer": "Enigmatig Limited",
+      "code": "20202020",
+      "source": "Inferred"
+    },
+    "SLDE@2025-06-18": {
+      "issuer": "Slide Insurance Holdings, Inc.",
+      "code": "40301020",
+      "source": "EODHD"
+    },
+    "HCHL@2025-06-24": {
+      "issuer": "Happy City Holdings Limited",
+      "code": "25301040",
+      "source": "Inferred"
+    },
+    "FMFC@2025-06-25": {
+      "issuer": "Kandal M Venture Limited",
+      "code": "25203010",
+      "source": "EODHD"
+    },
+    "JCAP@2025-06-26": {
+      "issuer": "Jefferson Capital, Inc.",
+      "code": "40202010",
+      "source": "EODHD"
+    },
+    "JLHL@2025-06-26": {
+      "issuer": "Julong Holding Limited",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "GRAN@2025-07-01": {
+      "issuer": "Grande Group Limited",
+      "code": "40203020",
+      "source": "EODHD"
+    },
+    "CV@2025-07-02": {
+      "issuer": "CapsoVision, Inc.",
+      "code": "35102015",
+      "source": "EODHD"
+    },
+    "EMPG@2025-07-02": {
+      "issuer": "Empro Group Inc.",
+      "code": "35102010",
+      "source": "Inferred"
+    },
+    "MAMK@2025-07-07": {
+      "issuer": "MaxsMaking Inc.",
+      "code": "25203010",
+      "source": "Inferred"
+    },
+    "ANPA@2025-07-08": {
+      "issuer": "Rich Sparkle Holdings Limited",
+      "code": "20201010",
+      "source": "EODHD"
+    },
+    "MSGY@2025-07-08": {
+      "issuer": "Masonglory Limited",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "TLIH@2025-07-08": {
+      "issuer": "Ten-League International Holdings Limited",
+      "code": "20107010",
+      "source": "EODHD"
+    },
+    "DLXY@2025-07-09": {
+      "issuer": "Delixy Holdings Limited",
+      "code": "10102040",
+      "source": "EODHD"
+    },
+    "BMHL@2025-07-11": {
+      "issuer": "Bluemount Holdings Limited",
+      "code": "40203010",
+      "source": "EODHD"
+    },
+    "KMRK@2025-07-16": {
+      "issuer": "K-TECH Solutions Company Limited",
+      "code": "25202010",
+      "source": "EODHD"
+    },
+    "MGRT@2025-07-16": {
+      "issuer": "Mega Fortune Company Limited",
+      "code": "45102030",
+      "source": "EODHD"
+    },
+    "LAWR@2025-07-17": {
+      "issuer": "Robot Consulting Co., Ltd.",
+      "code": "20202020",
+      "source": "EODHD"
+    },
+    "MJID@2025-07-18": {
+      "issuer": "Majestic Ideal Holdings Ltd",
+      "code": "25203030",
+      "source": "Inferred"
+    },
+    "CARL@2025-07-23": {
+      "issuer": "Carlsmed, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "CRE@2025-07-23": {
+      "issuer": "Cre8 Enterprise Limited",
+      "code": "20201010",
+      "source": "EODHD"
+    },
+    "NIQ@2025-07-23": {
+      "issuer": "NIQ Global Intelligence plc",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "TDIC@2025-07-23": {
+      "issuer": "Dreamland Limited",
+      "code": "50202010",
+      "source": "EODHD"
+    },
+    "ARX@2025-07-24": {
+      "issuer": "Accelerant Holdings",
+      "code": "40301010",
+      "source": "EODHD"
+    },
+    "LHAI@2025-07-24": {
+      "issuer": "Linkhome Holdings Inc.",
+      "code": "60201040",
+      "source": "EODHD"
+    },
+    "MH@2025-07-24": {
+      "issuer": "McGraw Hill, Inc.",
+      "code": "50203010",
+      "source": "EODHD"
+    },
+    "AMBQ@2025-07-30": {
+      "issuer": "Ambiq Micro, Inc.",
+      "code": "45301020",
+      "source": "EODHD"
+    },
+    "YMAT@2025-07-30": {
+      "issuer": "J-Star Holding Co., Ltd.",
+      "code": "25202010",
+      "source": "EODHD"
+    },
+    "FIG@2025-07-31": {
+      "issuer": "Figma, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "SI@2025-07-31": {
+      "issuer": "Shoulder Innovations, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "CTW@2025-08-06": {
+      "issuer": "CTW",
+      "code": "50202020",
+      "source": "EODHD"
+    },
+    "FLY@2025-08-07": {
+      "issuer": "Firefly Aerospace Inc.",
+      "code": "20101010",
+      "source": "EODHD"
+    },
+    "WYFI@2025-08-07": {
+      "issuer": "WhiteFiber, Inc.",
+      "code": "45102010",
+      "source": "EODHD"
+    },
+    "DKI@2025-08-08": {
+      "issuer": "Darkiris Inc.",
+      "code": "50202020",
+      "source": "EODHD"
+    },
+    "EFTY@2025-08-08": {
+      "issuer": "Etoiles Capital Group Co., Ltd",
+      "code": "20202020",
+      "source": "EODHD"
+    },
+    "HTFL@2025-08-08": {
+      "issuer": "HeartFlow, Inc.",
+      "code": "35102015",
+      "source": "EODHD"
+    },
+    "MAGH@2025-08-12": {
+      "issuer": "Magnitude International Ltd",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "BLSH@2025-08-13": {
+      "issuer": "Bullish",
+      "code": "40203010",
+      "source": "EODHD"
+    },
+    "BUUU@2025-08-14": {
+      "issuer": "BUUU Group Limited",
+      "code": "50201010",
+      "source": "EODHD"
+    },
+    "MIAX@2025-08-14": {
+      "issuer": "Miami International Holdings, Inc.",
+      "code": "40203020",
+      "source": "EODHD"
+    },
+    "NSRX@2025-08-14": {
+      "issuer": "Nasus Pharma Ltd.",
+      "code": "35202010",
+      "source": "Inferred"
+    },
+    "RYOJ@2025-08-14": {
+      "issuer": "rYojbaba Co., Ltd.",
+      "code": "35102015",
+      "source": "EODHD"
+    },
+    "NUTR@2025-08-15": {
+      "issuer": "NusaTrip Incorporated",
+      "code": "25301020",
+      "source": "Inferred"
+    },
+    "YMT@2025-08-19": {
+      "issuer": "Yimutian Inc.",
+      "code": "50203010",
+      "source": "EODHD"
+    },
+    "ETS@2025-08-21": {
+      "issuer": "Elite Express Holding Inc.",
+      "code": "20304010",
+      "source": "EODHD"
+    },
+    "CURX@2025-08-26": {
+      "issuer": "Curanex Pharmaceuticals Inc",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "ELOG@2025-08-28": {
+      "issuer": "Eastern International Ltd.",
+      "code": "20304030",
+      "source": "EODHD"
+    },
+    "TGHL@2025-08-28": {
+      "issuer": "The Growhub Limited",
+      "code": "45102010",
+      "source": "EODHD"
+    },
+    "THH@2025-08-28": {
+      "issuer": "TryHard Holdings Limited",
+      "code": "50202010",
+      "source": "EODHD"
+    },
+    "PMI@2025-08-29": {
+      "issuer": "Picard Medical, Inc.",
+      "code": "35101010",
+      "source": "Inferred"
+    },
+    "FCHL@2025-09-04": {
+      "issuer": "Fitness Champs Holdings Limited",
+      "code": "25302010",
+      "source": "EODHD"
+    },
+    "KLAR@2025-09-10": {
+      "issuer": "Klarna Group plc",
+      "code": "40201060",
+      "source": "EODHD"
+    },
+    "FIGR@2025-09-11": {
+      "issuer": "Figure Technology Solutions, Inc.",
+      "code": "45102010",
+      "source": "EODHD"
+    },
+    "LBRX@2025-09-11": {
+      "issuer": "LB Pharmaceuticals Inc",
+      "code": "35202010",
+      "source": "EODHD"
+    },
+    "BRCB@2025-09-12": {
+      "issuer": "Black Rock Coffee Bar, Inc.",
+      "code": "30101010",
+      "source": "EODHD"
+    },
+    "FOFO@2025-09-12": {
+      "issuer": "Hang Feng Technology Innovation Co., Ltd.",
+      "code": "20202020",
+      "source": "EODHD"
+    },
+    "GEMI@2025-09-12": {
+      "issuer": "Gemini Space Station, Inc.",
+      "code": "40201020",
+      "source": "EODHD"
+    },
+    "LGN@2025-09-12": {
+      "issuer": "Legence Corp.",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "VIA@2025-09-12": {
+      "issuer": "Via Transportation, Inc.",
+      "code": "20304010",
+      "source": "EODHD"
+    },
+    "CHOW@2025-09-16": {
+      "issuer": "ChowChow Cloud International Holdings Limited",
+      "code": "45102010",
+      "source": "Inferred"
+    },
+    "STUB@2025-09-17": {
+      "issuer": "StubHub Holdings, Inc.",
+      "code": "50203010",
+      "source": "EODHD"
+    },
+    "WBI@2025-09-17": {
+      "issuer": "WaterBridge Infrastructure LLC",
+      "code": "10102010",
+      "source": "EODHD"
+    },
+    "NTSK@2025-09-18": {
+      "issuer": "Netskope, Inc.",
+      "code": "45102010",
+      "source": "EODHD"
+    },
+    "PLTS@2025-09-19": {
+      "issuer": "Platinum Analytics Cayman Limited",
+      "code": "45103010",
+      "source": "Inferred"
+    },
+    "PTRN@2025-09-19": {
+      "issuer": "Pattern Group Inc.",
+      "code": "25503030",
+      "source": "Inferred"
+    },
+    "MGN@2025-09-26": {
+      "issuer": "Megan Holdings Limited",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "KNRX@2025-09-29": {
+      "issuer": "Knorex Ltd.",
+      "code": "50201010",
+      "source": "Inferred"
+    },
+    "BDCI@2025-09-30": {
+      "issuer": "BTC Development Corp.",
+      "code": null,
+      "source": "Shell"
+    },
+    "AGRZ@2025-10-01": {
+      "issuer": "Agroz Inc.",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "FRMI@2025-10-01": {
+      "issuer": "Fermi Inc.",
+      "code": "40203030",
+      "source": "EODHD"
+    },
+    "NP@2025-10-01": {
+      "issuer": "Neptune Insurance Holdings Inc.",
+      "code": "40203010",
+      "source": "EODHD"
+    },
+    "CBK@2025-10-02": {
+      "issuer": "Commercial Bancgroup, Inc.",
+      "code": "40101010",
+      "source": "EODHD"
+    },
+    "CCHH@2025-10-03": {
+      "issuer": "CCH Holdings Ltd",
+      "code": "25301040",
+      "source": "EODHD"
+    },
+    "POM@2025-10-08": {
+      "issuer": "Pomdoctor Limited",
+      "code": "35102010",
+      "source": "EODHD"
+    },
+    "ALH@2025-10-09": {
+      "issuer": "Alliance Laundry Holdings Inc.",
+      "code": "20106010",
+      "source": "EODHD"
+    },
+    "LFS@2025-10-09": {
+      "issuer": "Leifras Co., Ltd.",
+      "code": "50202010",
+      "source": "EODHD"
+    },
+    "PXED@2025-10-09": {
+      "issuer": "Phoenix Education Partners, Inc.",
+      "code": "25301010",
+      "source": "EODHD"
+    },
+    "YDDL@2025-10-09": {
+      "issuer": "One and one Green Technologies. Inc",
+      "code": "15104020",
+      "source": "EODHD"
+    },
+    "RPGL@2025-10-14": {
+      "issuer": "Republic Power Group Limited",
+      "code": "45102010",
+      "source": "EODHD"
+    },
+    "SLGB@2025-10-15": {
+      "issuer": "Smart Logistics Global Limited",
+      "code": "20304030",
+      "source": "EODHD"
+    },
+    "TCGL@2025-10-15": {
+      "issuer": "TechCreate Group Ltd.",
+      "code": "45103010",
+      "source": "Inferred"
+    },
+    "ACCL@2025-10-17": {
+      "issuer": "Acco Group Holdings Limited",
+      "code": "20202020",
+      "source": "EODHD"
+    },
+    "AHMA@2025-10-21": {
+      "issuer": "Ambitions Enterprise Management Co. L.L.C",
+      "code": "50201010",
+      "source": "EODHD"
+    },
+    "BGIN@2025-10-21": {
+      "issuer": "Bgin Blockchain Limited",
+      "code": "45202030",
+      "source": "EODHD"
+    },
+    "MCTA@2025-10-21": {
+      "issuer": "Charming Medical Limited",
+      "code": "35102015",
+      "source": "Inferred"
+    },
+    "AGCC@2025-10-22": {
+      "issuer": "Agencia Comercial Spirits Ltd",
+      "code": "25501010",
+      "source": "EODHD"
+    },
+    "NPT@2025-10-22": {
+      "issuer": "Texxon Holding Limited",
+      "code": "25504040",
+      "source": "EODHD"
+    },
+    "MPLT@2025-10-27": {
+      "issuer": "MapLight Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "NAVN@2025-10-30": {
+      "issuer": "Navan, Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "BETA@2025-11-04": {
+      "issuer": "BETA Technologies, Inc.",
+      "code": "20101010",
+      "source": "EODHD"
+    },
+    "ELWT@2025-11-05": {
+      "issuer": "Elauwit Connection, Inc.",
+      "code": "50101020",
+      "source": "EODHD"
+    },
+    "XZO@2025-11-05": {
+      "issuer": "Exzeo Group, Inc.",
+      "code": "40101015",
+      "source": "EODHD"
+    },
+    "AERO@2025-11-06": {
+      "issuer": "Grupo Aeromexico, S.A.B. de C.V.",
+      "code": "20302010",
+      "source": "EODHD"
+    },
+    "BLLN@2025-11-06": {
+      "issuer": "BillionToOne, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "EVMN@2025-11-06": {
+      "issuer": "Evommune, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "POAS@2025-11-13": {
+      "issuer": "Phaos Technology Holdings (Cayman) Limited",
+      "code": "45203010",
+      "source": "Inferred"
+    },
+    "GLOO@2025-11-19": {
+      "issuer": "Gloo Holdings, Inc.",
+      "code": "45102010",
+      "source": "EODHD"
+    },
+    "PARK@2025-12-03": {
+      "issuer": "Park Dental Partners, Inc.",
+      "code": "35102015",
+      "source": "EODHD"
+    },
+    "RGNT@2025-12-04": {
+      "issuer": "Regentis Biomaterials Ltd.",
+      "code": "35101020",
+      "source": "EODHD"
+    },
+    "SMJF@2025-12-04": {
+      "issuer": "SMJ International Holdings Inc.",
+      "code": "20107010",
+      "source": "Inferred"
+    },
+    "CDNL@2025-12-10": {
+      "issuer": "Cardinal Infrastructure Group Inc.",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "JMG@2025-12-10": {
+      "issuer": "JM Group Limited",
+      "code": "25501010",
+      "source": "Inferred"
+    },
+    "LMRI@2025-12-11": {
+      "issuer": "Lumexa Imaging Holdings, Inc.",
+      "code": "35102015",
+      "source": "EODHD"
+    },
+    "WLTH@2025-12-12": {
+      "issuer": "Wealthfront Corporation",
+      "code": "40203010",
+      "source": "EODHD"
+    },
+    "ANDG@2025-12-17": {
+      "issuer": "Andersen Group Inc.",
+      "code": "20202020",
+      "source": "EODHD"
+    },
+    "MDLN@2025-12-17": {
+      "issuer": "Medline Inc.",
+      "code": "35101020",
+      "source": "EODHD"
+    },
+    "BUDA@2026-01-08": {
+      "issuer": "Buda Juice, Inc.",
+      "code": "30201030",
+      "source": "Inferred"
+    },
+    "AKTS@2026-01-09": {
+      "issuer": "Aktis Oncology, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "GCDT@2026-01-13": {
+      "issuer": "Green Circle Decarbonize Technology Limited",
+      "code": "20102010",
+      "source": "Inferred"
+    },
+    "BTGO@2026-01-22": {
+      "issuer": "Bitgo Holdings, Inc.",
+      "code": "40203020",
+      "source": "EODHD"
+    },
+    "EQPT@2026-01-23": {
+      "issuer": "EquipmentShare.com Inc.",
+      "code": "20107010",
+      "source": "EODHD"
+    },
+    "LIFE@2026-01-29": {
+      "issuer": "Ethos Technologies Inc.",
+      "code": "40301010",
+      "source": "EODHD"
+    },
+    "PICS@2026-01-29": {
+      "issuer": "PicS N.V.",
+      "code": "45103020",
+      "source": "EODHD"
+    },
+    "YSS@2026-01-29": {
+      "issuer": "York Space Systems, Inc.",
+      "code": "20101010",
+      "source": "EODHD"
+    },
+    "MANE@2026-02-04": {
+      "issuer": "Veradermics, Incorporated",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "BOBS@2026-02-05": {
+      "issuer": "Bob's Discount Furniture, Inc.",
+      "code": "25504040",
+      "source": "EODHD"
+    },
+    "CEPS@2026-02-05": {
+      "issuer": "Cantor Equity Partners VI, Inc.",
+      "code": null,
+      "source": "Shell"
+    },
+    "EIKN@2026-02-05": {
+      "issuer": "Eikon Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "FPS@2026-02-05": {
+      "issuer": "Forgent Power Solutions, Inc.",
+      "code": "20104020",
+      "source": "EODHD"
+    },
+    "AGMB@2026-02-06": {
+      "issuer": "AgomAb Therapeutics NV",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "OFRM@2026-02-06": {
+      "issuer": "Once Upon A Farm, PBC",
+      "code": "30202030",
+      "source": "EODHD"
+    },
+    "SGP@2026-02-06": {
+      "issuer": "SpyGlass Pharma, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "JAGU@2026-02-10": {
+      "issuer": "Jaguar Uranium Corp.",
+      "code": "10102050",
+      "source": "Inferred"
+    },
+    "AGBK@2026-02-11": {
+      "issuer": "AGI Inc",
+      "code": "40101015",
+      "source": "EODHD"
+    },
+    "MWH@2026-02-11": {
+      "issuer": "SOLV Energy, Inc.",
+      "code": "20103010",
+      "source": "EODHD"
+    },
+    "APC@2026-02-12": {
+      "issuer": "ARKO Petroleum Corp.",
+      "code": "10102030",
+      "source": "EODHD"
+    },
+    "ROC@2026-02-20": {
+      "issuer": "Rank One Computing Corporation",
+      "code": "45103010",
+      "source": "Inferred"
+    },
+    "GENB@2026-02-27": {
+      "issuer": "Generate Biomedicines, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "MMED@2026-03-06": {
+      "issuer": "MiniMed Group, Inc.",
+      "code": "35101020",
+      "source": "EODHD"
+    },
+    "PAYP@2026-03-12": {
+      "issuer": "PayPay Corporation",
+      "code": "45103020",
+      "source": "EODHD"
+    },
+    "SWMR@2026-03-17": {
+      "issuer": "Swarmer, Inc",
+      "code": "45103020",
+      "source": "EODHD"
+    },
+    "GMTL@2026-03-20": {
+      "issuer": "Guardian Metal Resources PLC",
+      "code": "15104020",
+      "source": "Inferred"
+    },
+    "JAN@2026-03-20": {
+      "issuer": "Janus Living, Inc.",
+      "code": "60106010",
+      "source": "EODHD"
+    },
+    "HMH@2026-04-01": {
+      "issuer": "HMH Holding Inc.",
+      "code": "10101020",
+      "source": "EODHD"
+    },
+    "ARXS@2026-04-16": {
+      "issuer": "Arxis, Inc.",
+      "code": "20101010",
+      "source": "EODHD"
+    },
+    "MAIR@2026-04-16": {
+      "issuer": "Madison Air Solutions Corporation",
+      "code": "20102010",
+      "source": "EODHD"
+    },
+    "ALMR@2026-04-17": {
+      "issuer": "Alamar Biosciences, Inc.",
+      "code": "35101010",
+      "source": "EODHD"
+    },
+    "AVEX@2026-04-17": {
+      "issuer": "AEVEX Corp.",
+      "code": "20101010",
+      "source": "EODHD"
+    },
+    "KLRA@2026-04-17": {
+      "issuer": "Kailera Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "NHP@2026-04-22": {
+      "issuer": "National Healthcare Properties, Inc.",
+      "code": "60105010",
+      "source": "EODHD"
+    },
+    "YSWY@2026-04-22": {
+      "issuer": "Yesway, Inc.",
+      "code": "30101030",
+      "source": "EODHD"
+    },
+    "ELMT@2026-04-23": {
+      "issuer": "The Elmet Group Co.",
+      "code": "20101010",
+      "source": "EODHD"
+    },
+    "XE@2026-04-24": {
+      "issuer": "X-Energy, Inc.",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "PS@2026-04-29": {
+      "issuer": "Pershing Square Inc.",
+      "code": "40203010",
+      "source": "EODHD"
+    },
+    "AVLN@2026-04-30": {
+      "issuer": "Avalyn Pharma Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "SBMT@2026-04-30": {
+      "issuer": "Silver Bow Mining Corp.",
+      "code": "15104045",
+      "source": "Inferred"
+    },
+    "COAG@2026-05-01": {
+      "issuer": "Hemab Therapeutics Holdings, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "SPTX@2026-05-01": {
+      "issuer": "Seaport Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "REA@2026-05-06": {
+      "issuer": "Rare Earths Americas, Inc.",
+      "code": "15104020",
+      "source": "Inferred"
+    },
+    "HAWK@2026-05-07": {
+      "issuer": "HawkEye 360, Inc.",
+      "code": "20101010",
+      "source": "EODHD"
+    },
+    "SUJA@2026-05-07": {
+      "issuer": "Suja Life, Inc.",
+      "code": "30201030",
+      "source": "EODHD"
+    },
+    "MOBI@2026-05-08": {
+      "issuer": "Mobia Medical, Inc.",
+      "code": "35101010",
+      "source": "Inferred"
+    },
+    "ODTX@2026-05-08": {
+      "issuer": "Odyssey Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "FRVO@2026-05-13": {
+      "issuer": "Fervo Energy Company",
+      "code": "55105020",
+      "source": "EODHD"
+    },
+    "GMRS@2026-05-13": {
+      "issuer": "GMR Solutions Inc.",
+      "code": "35102020",
+      "source": "EODHD"
+    },
+    "BXDC@2026-05-14": {
+      "issuer": "Blackstone Digital Infrastructure Trust Inc.",
+      "code": "60108050",
+      "source": "Inferred"
+    },
+    "CBRS@2026-05-14": {
+      "issuer": "Cerebras Systems Inc.",
+      "code": "45301020",
+      "source": "EODHD"
+    },
+    "EROK@2026-05-14": {
+      "issuer": "EagleRock Land, LLC",
+      "code": "10101020",
+      "source": "EODHD"
+    },
+    "MWC@2026-05-14": {
+      "issuer": "Micware Co., Ltd.",
+      "code": "25101010",
+      "source": "EODHD"
+    },
+    "EXYN@2026-05-15": {
+      "issuer": "Exyn Technologies, Inc.",
+      "code": "45103020",
+      "source": "EODHD"
+    },
+    "VIDA@2026-05-15": {
+      "issuer": "VIDA Global Inc.",
+      "code": "45103010",
+      "source": "Inferred"
+    },
+    "LCLN@2026-05-20": {
+      "issuer": "Lincoln International, Inc.",
+      "code": "40203020",
+      "source": "EODHD"
+    },
+    "APUR@2026-05-21": {
+      "issuer": "Aperture AC",
+      "code": null,
+      "source": "Shell"
+    },
+    "AADX@2026-06-03": {
+      "issuer": "Applied Aerospace & Defense, Inc.",
+      "code": "20101010",
+      "source": "EODHD"
+    },
+    "INIO@2026-06-04": {
+      "issuer": "Innio N.V.",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "LFTO@2026-06-04": {
+      "issuer": "Liftoff Mobile, Inc.",
+      "code": "50201010",
+      "source": "EODHD"
+    },
+    "QNT@2026-06-04": {
+      "issuer": "Quantinuum Inc.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "SSMR@2026-06-04": {
+      "issuer": "Sunshine Silver Mining & Refining Company",
+      "code": "15104020",
+      "source": "EODHD"
+    },
+    "WHK@2026-06-09": {
+      "issuer": "WhiteHawk Minerals Corp.",
+      "code": "10102040",
+      "source": "EODHD"
+    },
+    "EROC@2026-06-10": {
+      "issuer": "ERock, Inc.",
+      "code": "20104020",
+      "source": "Inferred"
+    },
+    "PBLS@2026-06-10": {
+      "issuer": "Parabilis Medicines, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "FRBT@2026-06-11": {
+      "issuer": "Forbright, Inc.",
+      "code": "40101010",
+      "source": "EODHD"
+    },
+    "SPCX@2026-06-12": {
+      "issuer": "Space Exploration Technologies Corp.",
+      "code": "20101010",
+      "source": "EODHD"
+    },
+    "CAES@2026-06-17": {
+      "issuer": "Cantor Equity Partners VII, Inc.",
+      "code": null,
+      "source": "Shell"
+    },
+    "FCBM@2026-06-18": {
+      "issuer": "First Carolina Financial Services, Inc.",
+      "code": "40101015",
+      "source": "EODHD"
+    },
+    "FISN@2026-06-18": {
+      "issuer": "Deep Fission, Inc.",
+      "code": "20106020",
+      "source": "EODHD"
+    },
+    "KARD@2026-06-18": {
+      "issuer": "Kardigan, Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "DPC@2026-06-25": {
+      "issuer": "DPC Holdings PLC",
+      "code": "20101010",
+      "source": "EODHD"
+    },
+    "DSC@2026-06-25": {
+      "issuer": "DSC Holdings Ltd.",
+      "code": "25504050",
+      "source": "EODHD"
+    },
+    "SIND@2026-06-26": {
+      "issuer": "Sinda Ltd.",
+      "code": "15104040",
+      "source": "EODHD"
+    },
+    "BSP@2026-07-01": {
+      "issuer": "Bending Spoons S.p.A.",
+      "code": "45103010",
+      "source": "EODHD"
+    },
+    "ITG@2026-07-01": {
+      "issuer": "ITG, Inc.",
+      "code": "20103010",
+      "source": "Inferred"
+    },
+    "LIME@2026-07-01": {
+      "issuer": "Neutron Holdings, Inc.",
+      "code": "20304040",
+      "source": "Inferred"
+    },
+    "SKHY@2026-07-10": {
+      "issuer": "SK hynix Inc.",
+      "code": "45301020",
+      "source": "EODHD"
+    },
+    "CSQR@2026-07-16": {
+      "issuer": "Csquare, Inc.",
+      "code": "45102010",
+      "source": "EODHD"
+    },
+    "STDN@2026-07-16": {
+      "issuer": "Standard Nuclear, Inc.",
+      "code": "15101050",
+      "source": "EODHD"
+    },
+    "SCTX@2026-07-24": {
+      "issuer": "Scribe Therapeutics Inc.",
+      "code": "35201010",
+      "source": "EODHD"
+    },
+    "IMC@2026-07-29": {
+      "issuer": "IMC Rare Earths Ltd",
+      "code": "15104020",
+      "source": "Inferred"
+    },
+    "JMKE@2026-07-30": {
+      "issuer": "Jersey Mike's Subs Inc.",
+      "code": "25301040",
+      "source": "Inferred"
+    },
+    "REF@2026-07-30": {
+      "issuer": "Reformation Inc.",
+      "code": "25504010",
+      "source": "Inferred"
+    },
+    "APMD@2026-07-31": {
+      "issuer": "Apnimed, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "ATTO@2026-08-05": {
+      "issuer": "Attovia Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "BRVE@2026-08-06": {
+      "issuer": "Braveheart Bio, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "BLSM@2026-08-07": {
+      "issuer": "BlossomHill Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "LTGO@2026-08-07": {
+      "issuer": "Latigo Biotherapeutics, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "TP@2026-08-07": {
+      "issuer": "Ticketplus Ltd.",
+      "code": "50202010",
+      "source": "Inferred"
+    },
+    "FOIL@2026-08-12": {
+      "issuer": "Londian Wason New Energy Tech Inc.",
+      "code": "20104010",
+      "source": "Inferred"
+    },
+    "SNSC@2026-08-12": {
+      "issuer": "SunScout Holding Limited",
+      "code": "45301020",
+      "source": "Inferred"
+    },
+    "VOGX@2026-08-12": {
+      "issuer": "Vogenx, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "LYNX@2026-08-19": {
+      "issuer": "Lyntris Inc.",
+      "code": "20101010",
+      "source": "Inferred"
+    },
+    "ADBT@2026-08-25": {
+      "issuer": "Advasa Holdings, Inc.",
+      "code": "45103010",
+      "source": "Inferred"
+    },
+    "VYLR@2026-10-01": {
+      "issuer": "Vylor Inc.",
+      "code": "30202010",
+      "source": "Inferred"
+    },
+    "POWB@2026-11-30": {
+      "issuer": "PowerBank Corporation",
+      "code": "20103010",
+      "source": "Inferred"
+    },
+    "PSQL@2026-08-28": {
+      "issuer": "Pasqal Holding SA",
+      "code": "45202030",
+      "source": "Inferred"
+    },
+    "WWB@2026-11-13": {
+      "issuer": "Windward Bio Group AG",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "ANT@2026-11-19": {
+      "issuer": "Anthropic, PBC",
+      "code": "45102010",
+      "source": "EODHD"
+    },
+    "GIXI@2026-09-02": {
+      "issuer": "Gix Internet Ltd.",
+      "code": "45103020",
+      "source": "Inferred"
+    },
+    "ACCV@2026-09-30": {
+      "issuer": "Accelevation Holdings Corp.",
+      "code": "20104010",
+      "source": "Inferred"
+    },
+    "BMMX@2026-10-15": {
+      "issuer": "Black Mammoth Metals Corporation",
+      "code": "15104020",
+      "source": "Inferred"
+    },
+    "RTSN@2026-10-09": {
+      "issuer": "Retension Pharmaceuticals, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "AMRO@2026-10-15": {
+      "issuer": "Amaero Inc.",
+      "code": "20101010",
+      "source": "Inferred"
+    },
+    "ELRY@2026-12-03": {
+      "issuer": "Elroy Air, Inc.",
+      "code": "20101010",
+      "source": "Inferred"
+    },
+    "ASPE@2026-10-30": {
+      "issuer": "Aspen Neuroscience, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "CTY@2026-10-16": {
+      "issuer": "City Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "IAM@2026-10-15": {
+      "issuer": "Iambic Therapeutics, Inc.",
+      "code": "40201020",
+      "source": "EODHD"
+    },
+    "SGRX@2026-09-03": {
+      "issuer": "Sangrix Inc.",
+      "code": "45102010",
+      "source": "Inferred"
+    },
+    "BBTX@2026-10-30": {
+      "issuer": "Bambusa Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "TRXB@2026-10-09": {
+      "issuer": "TRex Bio, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "VVVV@2026-11-13": {
+      "issuer": "vVARDIS Holding AG",
+      "code": "35101020",
+      "source": "Inferred"
+    },
+    "XTND@2026-09-04": {
+      "issuer": "Extended Systems Inc",
+      "code": "45202030",
+      "source": "Inferred"
+    },
+    "MOTLY@2026-11-30": {
+      "issuer": "MOTLY",
+      "code": "45202030",
+      "source": "Inferred"
+    },
+    "ADRX@2026-09-25": {
+      "issuer": "ADARx Pharmaceuticals, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "WQEY@2026-10-05": {
+      "issuer": "WISeQey Corp.",
+      "code": "45103010",
+      "source": "Inferred"
+    },
+    "ETRA@2026-09-18": {
+      "issuer": "Electra Therapeutics, Inc.",
+      "code": "35201010",
+      "source": "Inferred"
+    },
+    "GBC@2026-10-29": {
+      "issuer": "Georgia Banking Company, Inc.",
+      "code": "40101015",
+      "source": "Inferred"
+    },
+    "NXAT@2026-09-08": {
+      "issuer": "Nexus Advanced Technologies Inc.",
+      "code": "20105010",
+      "source": "Inferred"
+    },
+    "ONEN@2026-09-28": {
+      "issuer": "ONE Nuclear Energy Inc.",
+      "code": "55105010",
+      "source": "Inferred"
+    },
+    "XLAB@2026-08-28": {
+      "issuer": "Exascale Labs Holdings Inc.",
+      "code": "45103020",
+      "source": "Inferred"
+    },
+    "AGLT@2026-11-04": {
+      "issuer": "Agility Robotics, Inc.",
+      "code": "20106020",
+      "source": "Inferred"
+    },
+    "SGLD@2026-09-01": {
+      "issuer": "Scorpio Gold Corporation",
+      "code": "15104030",
+      "source": "Inferred"
+    },
+    "HOS@2026-09-02": {
+      "issuer": "Hornbeck Offshore Services, Inc",
+      "code": "10101020",
+      "source": "Inferred"
+    },
+    "HOST@2026-09-18": {
+      "issuer": "Host Digital Inc.",
+      "code": "45103020",
+      "source": "Inferred"
+    },
+    "OIG@2026-09-18": {
+      "issuer": "Orion180 Insurance Group Inc.",
+      "code": "40301040",
+      "source": "Inferred"
+    },
+    "AETR@2026-10-26": {
+      "issuer": "Aetherion Technologies Inc.",
+      "code": "25101010",
+      "source": "Inferred"
+    },
+    "FDVS@2026-12-04": {
+      "issuer": "Foodverse Holding Limited",
+      "code": "25301040",
+      "source": "Inferred"
+    },
+    "NANO@2026-10-22": {
+      "issuer": "Forge Nano Holdings Inc.",
+      "code": "45301010",
+      "source": "Inferred"
+    }
+  }
+}

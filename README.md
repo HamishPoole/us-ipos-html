@@ -31,3 +31,9 @@ make check
 ```
 
 Review the data diff and commit both JSON files together. The importer checks the cutoff and comparison cohorts. Raw brokerage downloads and workbook generation live in ibkr_db.
+
+## GICS classifications
+
+`data/gics.json` maps ticker and IPO date to an issuer and eight-digit code. The importer resolves the four code prefixes using the [MSCI August 2024 hierarchy](https://www.msci.com/indexes/documents/methodology/0_MSCI_Global_Industry_Classification_Standard_GICS_Methodology_20240801.pdf). Add new listings there before refreshing. Check issuer identity against the listing date because symbols can be reused.
+
+EODHD indicates a sub-industry from the archived fundamentals profile. Inferred marks a provisional business activity mapping where coverage was missing or inconsistent. These are snapshot classifications and can differ from historical assignments at listing. Shell companies have no code. Sector charts include inferred rows and omit shells. The overall return comparison retains its original population.

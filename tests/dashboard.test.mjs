@@ -4,6 +4,32 @@ import { chromium } from "playwright-core";
 import { preview } from "vite";
 import snapshot from "../data/tracker.json" with { type: "json" };
 
+import gics from "../data/gics.json" with { type: "json" };
+import successful from "../data/winners.json" with { type: "json" };
+
+test("classification hierarchy matches every issuer and IPO date", () => {
+  for (const row of [...snapshot.rows, ...successful.table]) {
+    const listing = gics.listings[row.t + "@" + row.d];
+    assert.equal(row.c, listing.issuer);
+    assert.equal(row.classification, listing.source);
+    if (listing.source === "Shell") {
+      assert.equal(row.gics, "");
+      continue;
+    }
+    assert.match(row.gics, /^\d{8}$/);
+    assert.equal(row.gics, listing.code);
+    for (const [i, field] of [
+      "sec",
+      "group",
+      "industry",
+      "subIndustry",
+    ].entries()) {
+      assert.ok(row[field]);
+      assert.equal(row[field], gics.labels[row.gics.slice(0, 2 * (i + 1))]);
+    }
+  }
+});
+
 test("dashboard navigation, cohorts and interactive charts", async (t) => {
   const server = await preview({ preview: { host: "127.0.0.1", port: 0 } });
   t.after(() => server.close());
@@ -21,14 +47,43 @@ test("dashboard navigation, cohorts and interactive charts", async (t) => {
       .waitFor({ timeout: 5000 });
     assert.equal(await rows.count(), n);
   }
+  async function checkHierarchy() {
+    const details = rows.locator("details").first();
+    await details.locator("summary").click();
+    const codes = await details.locator("code").allTextContents();
+    assert.deepEqual(
+      codes.map((code) => code.length),
+      [2, 4, 6, 8],
+    );
+    assert.deepEqual(
+      await details.locator("dd").allTextContents(),
+      codes.map((code) => gics.labels[code]),
+    );
+    await details.locator("summary").press("Enter");
+    assert.equal(await details.locator("dl").isVisible(), false);
+  }
   const eligible = snapshot.rows.filter((r) => r.u && r.r6 !== null);
   const winners = eligible.filter((r) => r.r6 > 0);
   await checkCount(snapshot.rows.length);
   await page.locator("#path svg").waitFor();
+  await checkHierarchy();
+  await page
+    .getByLabel("GICS sector", { exact: true })
+    .selectOption("Health Care");
+  assert.equal(
+    await rows.count(),
+    snapshot.rows.filter((r) => r.sec === "Health Care").length,
+  );
+  await page.locator("#q").fill("35201010");
+  assert.equal(
+    await rows.count(),
+    snapshot.rows.filter((r) => r.gics === "35201010").length,
+  );
   await page
     .getByRole("link", { name: "Successful IPOs", exact: true })
     .click();
   await checkCount(winners.length);
+  await checkHierarchy();
   const prices = new Set(
     eligible.map((r) => r.of).filter((price) => price > 0),
   );
@@ -47,6 +102,7 @@ test("dashboard navigation, cohorts and interactive charts", async (t) => {
   await page.getByRole("link", { name: "Unsuccessful IPOs" }).click();
   const unsuccessful = eligible.filter((r) => r.r6 <= 0);
   await checkCount(unsuccessful.length);
+  await checkHierarchy();
   const tickers = await rows.evaluateAll((nodes) =>
     nodes.map((n) => n.dataset.t),
   );

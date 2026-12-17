@@ -1,3 +1,4 @@
+import { sectorCell, listingFilter } from "./gics";
 import {
   $,
   css,
@@ -129,7 +130,7 @@ $("#kpis").innerHTML = figures
   )
   .join("");
 $("#foot").textContent =
-  "Prices: IBKR regular-session daily bars. Horizon change = close on the last NYSE session on or before the anniversary ÷ listing-day close − 1. SPACs, ETFs, notes, rights, warrants and spin-offs excluded; one IPO with a broken price series (ACDC) excluded. Delisted issuers often lack histories, so early and long-horizon figures are likely too favourable. A snapshot, not a live feed.";
+  "Prices: IBKR regular-session daily bars. Horizon change = close on the last NYSE session on or before the anniversary ÷ listing-day close − 1. ETFs, notes, rights, warrants and spin-offs excluded; one IPO with a broken price series (ACDC) excluded. Delisted issuers often lack histories, so early and long-horizon figures are likely too favourable. A snapshot, not a live feed.";
 
 // ---------- path chart
 const pickable = rows.filter((r) => r.p);
@@ -545,6 +546,7 @@ function drawDist(host: Element) {
 const cols: [keyof Row, string, string][] = [
   ["t", "Ticker", "s"],
   ["c", "Company", "s"],
+  ["sec", "GICS sector", "s"],
   ["d", "IPO date", "s"],
   ["of", "Offer", "n"],
   ["d1", "Day-1 move", "p"],
@@ -554,7 +556,6 @@ const cols: [keyof Row, string, string][] = [
   ["r12", "1Y", "p"],
   ["r36", "3Y", "p"],
   ["si", "Since IPO", "p"],
-  ["sec", "Sector", "s"],
 ];
 let sortKey: keyof Row = unsuccessful ? "r6" : "d",
   sortDir = unsuccessful ? 1 : -1;
@@ -588,15 +589,12 @@ document.querySelectorAll<HTMLElement>("#tbl th").forEach((th) =>
 ["Under $5", "$5 to $15", "$15 and up"].forEach((y) =>
   $("#fTier").insertAdjacentHTML("beforeend", `<option>${y}</option>`),
 );
-[...new Set(rows.map((r) => r.sec))]
-  .sort()
-  .forEach((y) =>
-    $("#fSec").insertAdjacentHTML("beforeend", `<option>${esc(y)}</option>`),
-  );
-["#q", "#fYear", "#fTier", "#fSec"].forEach((s) =>
+const matchesListing = listingFilter(rows, render);
+["#q", "#fYear", "#fTier"].forEach((s) =>
   $(s).addEventListener("input", render),
 );
 function cellHTML(r: Row, k: keyof Row, t: string) {
+  if (k === "sec") return sectorCell(r);
   const v = r[k];
   if (t === "p")
     return typeof v !== "number"
@@ -613,14 +611,12 @@ function cellHTML(r: Row, k: keyof Row, t: string) {
 function render() {
   const q = $("#q").value.trim().toLowerCase(),
     y = $("#fYear").value,
-    ti = $("#fTier").value,
-    se = $("#fSec").value;
+    ti = $("#fTier").value;
   const list = rows.filter(
     (r) =>
       (!y || String(r.y) === y) &&
       (!ti || r.tier === ti) &&
-      (!se || r.sec === se) &&
-      (!q || r.t.toLowerCase().includes(q) || r.c.toLowerCase().includes(q)),
+      matchesListing(r, q),
   );
   list.sort((a, b) => {
     const A = a[sortKey],
@@ -661,6 +657,7 @@ function markSel() {
     );
 }
 $("#tbl tbody").addEventListener("click", (e) => {
+  if ((e.target as Element).closest("details")) return;
   const tr = (e.target as Element).closest("tr");
   if (!tr) return;
   const r = byT[(tr as HTMLElement).dataset.t!];

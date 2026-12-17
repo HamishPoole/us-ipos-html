@@ -83,70 +83,84 @@
       ]
     },
     {
-      "title": "Sector",
+      "title": "GICS sector",
       "rows": [
         {
-          "b": "Healthcare",
-          "n": 135,
-          "w": 34,
-          "rate": 0.2518518518518518,
-          "lift": 1.0227227227227227
+          "b": "Health Care",
+          "n": 152,
+          "w": 35,
+          "rate": 0.23026315789473684,
+          "lift": 0.935055120910384
         },
         {
           "b": "Industrials",
-          "n": 101,
-          "w": 25,
-          "rate": 0.24752475247524752,
-          "lift": 1.0051511907947552
+          "n": 116,
+          "w": 27,
+          "rate": 0.23275862068965517,
+          "lift": 0.9451887232059646
         },
         {
-          "b": "Technology",
-          "n": 87,
-          "w": 16,
-          "rate": 0.1839080459770115,
-          "lift": 0.7468157812985399
+          "b": "Information Technology",
+          "n": 79,
+          "w": 14,
+          "rate": 0.17721518987341772,
+          "lift": 0.7196373588778652
         },
         {
-          "b": "Consumer Cyclical",
-          "n": 61,
+          "b": "Consumer Discretionary",
+          "n": 76,
           "w": 15,
-          "rate": 0.2459016393442623,
-          "lift": 0.9985600354452813
+          "rate": 0.19736842105263158,
+          "lift": 0.8014758179231863
         },
         {
-          "b": "Financial Services",
-          "n": 52,
-          "w": 24,
-          "rate": 0.46153846153846156,
-          "lift": 1.8742203742203742
+          "b": "Financials",
+          "n": 62,
+          "w": 26,
+          "rate": 0.41935483870967744,
+          "lift": 1.702920662598082
         },
         {
           "b": "Communication Services",
-          "n": 27,
-          "w": 2,
-          "rate": 0.07407407407407407,
-          "lift": 0.3008008008008008
-        },
-        {
-          "b": "Consumer Defensive",
-          "n": 24,
-          "w": 6,
-          "rate": 0.25,
-          "lift": 1.0152027027027026
+          "n": 37,
+          "w": 4,
+          "rate": 0.10810810810810811,
+          "lift": 0.4390065741417093
         },
         {
           "b": "Energy",
-          "n": 21,
+          "n": 25,
           "w": 8,
-          "rate": 0.38095238095238093,
-          "lift": 1.5469755469755468
+          "rate": 0.32,
+          "lift": 1.2994594594594595
         },
         {
-          "b": "Other",
-          "n": 93,
-          "w": 18,
-          "rate": 0.1935483870967742,
-          "lift": 0.7859633827375763
+          "b": "Consumer Staples",
+          "n": 24,
+          "w": 8,
+          "rate": 0.3333333333333333,
+          "lift": 1.3536036036036034
+        },
+        {
+          "b": "Materials",
+          "n": 15,
+          "w": 4,
+          "rate": 0.26666666666666666,
+          "lift": 1.082882882882883
+        },
+        {
+          "b": "Real Estate",
+          "n": 12,
+          "w": 6,
+          "rate": 0.5,
+          "lift": 2.0304054054054053
+        },
+        {
+          "b": "Utilities",
+          "n": 2,
+          "w": 0,
+          "rate": 0.0,
+          "lift": 0.0
         }
       ]
     },
@@ -579,7 +593,7 @@
       "r6": 8.0295,
       "r12": 3.4142,
       "si": -0.3172,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -703,7 +717,12 @@
         7.849,
         7.151,
         7.263
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "DGNX",
@@ -715,7 +734,7 @@
       "r6": 6.476,
       "r12": 0.44,
       "si": -0.9,
-      "sec": "Technology",
+      "sec": "Information Technology",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -839,7 +858,12 @@
         7.267,
         6.899,
         7.781
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "45103010",
+      "group": "Software & Services",
+      "industry": "Software",
+      "subIndustry": "Application Software"
     },
     {
       "t": "ANPA",
@@ -975,7 +999,12 @@
         5.259,
         5.318,
         5.389
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20201010",
+      "group": "Commercial & Professional Services",
+      "industry": "Commercial Services & Supplies",
+      "subIndustry": "Commercial Printing"
     },
     {
       "t": "PHOE",
@@ -1111,7 +1140,12 @@
         2.562,
         2.625,
         3.121
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20103010",
+      "group": "Capital Goods",
+      "industry": "Construction & Engineering",
+      "subIndustry": "Construction & Engineering"
     },
     {
       "t": "NNE",
@@ -1247,7 +1281,12 @@
         2.696,
         3.195,
         3.027
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20104020",
+      "group": "Capital Goods",
+      "industry": "Electrical Equipment",
+      "subIndustry": "Heavy Electrical Equipment"
     },
     {
       "t": "AGCC",
@@ -1259,7 +1298,7 @@
       "r6": 2.9603,
       "r12": 1.4562,
       "si": 0.3223,
-      "sec": "Consumer Defensive",
+      "sec": "Consumer Discretionary",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -1383,7 +1422,12 @@
         1.483,
         1.489,
         1.56
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "25501010",
+      "group": "Consumer Discretionary Distribution & Retail",
+      "industry": "Distributors",
+      "subIndustry": "Distributors"
     },
     {
       "t": "BUUU",
@@ -1395,7 +1439,7 @@
       "r6": 2.3965,
       "r12": null,
       "si": 2.3965,
-      "sec": "Industrials",
+      "sec": "Communication Services",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -1519,7 +1563,12 @@
         1.232,
         1.419,
         1.277
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "50201010",
+      "group": "Media & Entertainment",
+      "industry": "Media",
+      "subIndustry": "Advertising"
     },
     {
       "t": "CRWV",
@@ -1531,7 +1580,7 @@
       "r6": 2.0085,
       "r12": 0.8702,
       "si": -0.0113,
-      "sec": "Technology",
+      "sec": "Information Technology",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -1655,7 +1704,12 @@
         2.022,
         2.035,
         2.122
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "45102030",
+      "group": "Software & Services",
+      "industry": "IT Services",
+      "subIndustry": "Internet Services & Infrastructure"
     },
     {
       "t": "CV",
@@ -1667,7 +1721,7 @@
       "r6": 1.9341,
       "r12": 1.086,
       "si": 0.8338,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -1791,7 +1845,12 @@
         2.023,
         2.791,
         2.751
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35102015",
+      "group": "Health Care Equipment & Services",
+      "industry": "Health Care Providers & Services",
+      "subIndustry": "Health Care Services"
     },
     {
       "t": "MANE",
@@ -1803,7 +1862,7 @@
       "r6": 1.8419,
       "r12": null,
       "si": 2.4106,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -1927,7 +1986,12 @@
         1.952,
         1.955,
         1.855
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "ZJYL",
@@ -1939,7 +2003,7 @@
       "r6": 1.8239,
       "r12": 8.6604,
       "si": -0.483,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -2063,7 +2127,12 @@
         0.872,
         0.899,
         1.121
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35101010",
+      "group": "Health Care Equipment & Services",
+      "industry": "Health Care Equipment & Supplies",
+      "subIndustry": "Health Care Equipment"
     },
     {
       "t": "LB",
@@ -2075,7 +2144,7 @@
       "r6": 1.7991,
       "r12": 1.9192,
       "si": 2.2108,
-      "sec": "Energy",
+      "sec": "Real Estate",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -2199,7 +2268,12 @@
         1.556,
         1.488,
         1.31
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "60201020",
+      "group": "Real Estate Management & Development",
+      "industry": "Real Estate Management & Development",
+      "subIndustry": "Real Estate Operating Companies"
     },
     {
       "t": "FEBO",
@@ -2211,7 +2285,7 @@
       "r6": 1.7387,
       "r12": -0.545,
       "si": -0.7703,
-      "sec": "Technology",
+      "sec": "Consumer Discretionary",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -2335,7 +2409,12 @@
         1.836,
         1.777,
         1.703
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "25201040",
+      "group": "Consumer Durables & Apparel",
+      "industry": "Household Durables",
+      "subIndustry": "Household Appliances"
     },
     {
       "t": "BLTE",
@@ -2347,7 +2426,7 @@
       "r6": 1.7177,
       "r12": 1.7318,
       "si": 11.169,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -2471,7 +2550,12 @@
         1.788,
         1.86,
         1.8
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "GDHG",
@@ -2483,7 +2567,7 @@
       "r6": 1.6725,
       "r12": -0.94,
       "si": -1.0,
-      "sec": "Consumer Cyclical",
+      "sec": "Consumer Discretionary",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -2607,7 +2691,12 @@
         0.94,
         0.948,
         0.715
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "25301030",
+      "group": "Consumer Services",
+      "industry": "Hotels, Restaurants & Leisure",
+      "subIndustry": "Leisure Facilities"
     },
     {
       "t": "NVCT",
@@ -2619,7 +2708,7 @@
       "r6": 1.6492,
       "r12": 2.1938,
       "si": 5.0431,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -2743,7 +2832,12 @@
         1.849,
         1.649,
         1.708
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "TWG",
@@ -2755,7 +2849,7 @@
       "r6": 1.6186,
       "r12": -0.9289,
       "si": -0.9999,
-      "sec": "Consumer Defensive",
+      "sec": "Consumer Staples",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -2879,7 +2973,12 @@
         -0.103,
         -0.149,
         0.134
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "30202030",
+      "group": "Food, Beverage & Tobacco",
+      "industry": "Food Products",
+      "subIndustry": "Packaged Foods & Meats"
     },
     {
       "t": "ONEG",
@@ -3015,7 +3114,12 @@
         0.57,
         0.76,
         0.6
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20103010",
+      "group": "Capital Goods",
+      "industry": "Construction & Engineering",
+      "subIndustry": "Construction & Engineering"
     },
     {
       "t": "CDNL",
@@ -3151,7 +3255,12 @@
         1.409,
         1.634,
         1.69
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20103010",
+      "group": "Capital Goods",
+      "industry": "Construction & Engineering",
+      "subIndustry": "Construction & Engineering"
     },
     {
       "t": "YDDL",
@@ -3163,7 +3272,7 @@
       "r6": 1.5664,
       "r12": -0.7528,
       "si": -0.8469,
-      "sec": "Industrials",
+      "sec": "Materials",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -3287,7 +3396,12 @@
         1.613,
         1.583,
         1.452
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "15104020",
+      "group": "Materials",
+      "industry": "Metals & Mining",
+      "subIndustry": "Diversified Metals & Mining"
     },
     {
       "t": "MB",
@@ -3299,7 +3413,7 @@
       "r6": 1.3024,
       "r12": 0.3927,
       "si": -0.2415,
-      "sec": "Consumer Cyclical",
+      "sec": "Consumer Discretionary",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -3423,7 +3537,12 @@
         1.195,
         1.163,
         1.366
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "25301040",
+      "group": "Consumer Services",
+      "industry": "Hotels, Restaurants & Leisure",
+      "subIndustry": "Restaurants"
     },
     {
       "t": "AAPG",
@@ -3435,7 +3554,7 @@
       "r6": 1.2877,
       "r12": 0.5236,
       "si": -0.0771,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -3559,7 +3678,12 @@
         1.222,
         1.28,
         1.324
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "ARM",
@@ -3571,7 +3695,7 @@
       "r6": 1.0594,
       "r12": 1.3175,
       "si": 1.3887,
-      "sec": "Technology",
+      "sec": "Information Technology",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -3695,7 +3819,12 @@
         1.108,
         1.154,
         1.215
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "45301020",
+      "group": "Semiconductors & Semiconductor Equipment",
+      "industry": "Semiconductors & Semiconductor Equipment",
+      "subIndustry": "Semiconductors"
     },
     {
       "t": "PS",
@@ -3707,7 +3836,7 @@
       "r6": 1.031,
       "r12": null,
       "si": 0.2616,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -3831,7 +3960,12 @@
         0.838,
         0.852,
         0.89
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40203010",
+      "group": "Financial Services",
+      "industry": "Capital Markets",
+      "subIndustry": "Asset Management & Custody Banks"
     },
     {
       "t": "PARK",
@@ -3843,7 +3977,7 @@
       "r6": 1.0107,
       "r12": 0.7337,
       "si": 0.5083,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -3967,7 +4101,12 @@
         0.787,
         0.801,
         0.838
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35102015",
+      "group": "Health Care Equipment & Services",
+      "industry": "Health Care Providers & Services",
+      "subIndustry": "Health Care Services"
     },
     {
       "t": "JFB",
@@ -3979,7 +4118,7 @@
       "r6": 0.9086,
       "r12": null,
       "si": 0.9086,
-      "sec": "Other",
+      "sec": "Industrials",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -4103,7 +4242,12 @@
         1.046,
         1.051,
         1.051
-      ]
+      ],
+      "classification": "Inferred",
+      "gics": "20103010",
+      "group": "Capital Goods",
+      "industry": "Construction & Engineering",
+      "subIndustry": "Construction & Engineering"
     },
     {
       "t": "LASE",
@@ -4239,7 +4383,12 @@
         0.717,
         0.919,
         0.961
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20106020",
+      "group": "Capital Goods",
+      "industry": "Machinery",
+      "subIndustry": "Industrial Machinery & Supplies & Components"
     },
     {
       "t": "PONY",
@@ -4251,7 +4400,7 @@
       "r6": 0.7792,
       "r12": 0.1208,
       "si": -0.75,
-      "sec": "Technology",
+      "sec": "Information Technology",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -4375,7 +4524,12 @@
         0.441,
         0.716,
         0.451
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "45103010",
+      "group": "Software & Services",
+      "industry": "Software",
+      "subIndustry": "Application Software"
     },
     {
       "t": "LGCY",
@@ -4387,7 +4541,7 @@
       "r6": 0.7537,
       "r12": 1.4851,
       "si": 1.1343,
-      "sec": "Other",
+      "sec": "Consumer Discretionary",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -4511,7 +4665,12 @@
         0.866,
         0.799,
         0.706
-      ]
+      ],
+      "classification": "Inferred",
+      "gics": "25302010",
+      "group": "Consumer Services",
+      "industry": "Diversified Consumer Services",
+      "subIndustry": "Education Services"
     },
     {
       "t": "MIMI",
@@ -4647,7 +4806,12 @@
         0.637,
         0.71,
         0.793
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20201070",
+      "group": "Commercial & Professional Services",
+      "industry": "Commercial Services & Supplies",
+      "subIndustry": "Diversified Support Services"
     },
     {
       "t": "LOAR",
@@ -4783,7 +4947,12 @@
         0.58,
         0.521,
         0.571
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20101010",
+      "group": "Capital Goods",
+      "industry": "Aerospace & Defense",
+      "subIndustry": "Aerospace & Defense"
     },
     {
       "t": "KRMN",
@@ -4919,7 +5088,12 @@
         0.677,
         0.617,
         0.604
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20101010",
+      "group": "Capital Goods",
+      "industry": "Aerospace & Defense",
+      "subIndustry": "Aerospace & Defense"
     },
     {
       "t": "LSE",
@@ -5055,7 +5229,12 @@
         0.138,
         0.172,
         0.533
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "10101020",
+      "group": "Energy",
+      "industry": "Energy Equipment & Services",
+      "subIndustry": "Oil & Gas Equipment & Services"
     },
     {
       "t": "PACS",
@@ -5067,7 +5246,7 @@
       "r6": 0.7017,
       "r12": -0.6017,
       "si": 1.0526,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -5191,7 +5370,12 @@
         0.738,
         0.69,
         0.69
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35102020",
+      "group": "Health Care Equipment & Services",
+      "industry": "Health Care Providers & Services",
+      "subIndustry": "Health Care Facilities"
     },
     {
       "t": "CDRE",
@@ -5327,7 +5511,12 @@
         0.588,
         0.595,
         0.65
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20106020",
+      "group": "Capital Goods",
+      "industry": "Machinery",
+      "subIndustry": "Industrial Machinery & Supplies & Components"
     },
     {
       "t": "MPLT",
@@ -5339,7 +5528,7 @@
       "r6": 0.6707,
       "r12": -0.5545,
       "si": -0.6369,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -5463,7 +5652,12 @@
         0.638,
         0.545,
         0.506
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "LGN",
@@ -5599,7 +5793,12 @@
         0.81,
         0.768,
         0.648
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20103010",
+      "group": "Capital Goods",
+      "industry": "Construction & Engineering",
+      "subIndustry": "Construction & Engineering"
     },
     {
       "t": "ANDG",
@@ -5611,7 +5810,7 @@
       "r6": 0.6328,
       "r12": null,
       "si": 0.9826,
-      "sec": "Consumer Cyclical",
+      "sec": "Industrials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -5735,7 +5934,12 @@
         0.553,
         0.569,
         0.49
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20202020",
+      "group": "Commercial & Professional Services",
+      "industry": "Professional Services",
+      "subIndustry": "Research & Consulting Services"
     },
     {
       "t": "LUD",
@@ -5747,7 +5951,7 @@
       "r6": 0.6175,
       "r12": 0.55,
       "si": 0.0,
-      "sec": "Other",
+      "sec": "Materials",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -5871,7 +6075,12 @@
         0.052,
         0.105,
         0.087
-      ]
+      ],
+      "classification": "Inferred",
+      "gics": "15104050",
+      "group": "Materials",
+      "industry": "Metals & Mining",
+      "subIndustry": "Steel"
     },
     {
       "t": "RECT",
@@ -5883,7 +6092,7 @@
       "r6": 0.6051,
       "r12": 0.2179,
       "si": -0.6615,
-      "sec": "Consumer Cyclical",
+      "sec": "Industrials",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -6007,7 +6216,12 @@
         0.633,
         0.623,
         0.567
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20201060",
+      "group": "Commercial & Professional Services",
+      "industry": "Commercial Services & Supplies",
+      "subIndustry": "Office Services & Supplies"
     },
     {
       "t": "MGRT",
@@ -6019,7 +6233,7 @@
       "r6": 0.5801,
       "r12": 19.2073,
       "si": 37.8451,
-      "sec": "Technology",
+      "sec": "Information Technology",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -6143,7 +6357,12 @@
         0.89,
         0.877,
         0.68
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "45102030",
+      "group": "Software & Services",
+      "industry": "IT Services",
+      "subIndustry": "Internet Services & Infrastructure"
     },
     {
       "t": "VIK",
@@ -6155,7 +6374,7 @@
       "r6": 0.5188,
       "r12": 0.5682,
       "si": 2.6467,
-      "sec": "Consumer Cyclical",
+      "sec": "Consumer Discretionary",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -6279,7 +6498,12 @@
         0.493,
         0.477,
         0.517
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "25301020",
+      "group": "Consumer Services",
+      "industry": "Hotels, Restaurants & Leisure",
+      "subIndustry": "Hotels, Resorts & Cruise Lines"
     },
     {
       "t": "BOW",
@@ -6291,7 +6515,7 @@
       "r6": 0.5046,
       "r12": null,
       "si": 0.5046,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -6415,7 +6639,12 @@
         0.397,
         0.433,
         0.391
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40301040",
+      "group": "Insurance",
+      "industry": "Insurance",
+      "subIndustry": "Property & Casualty Insurance"
     },
     {
       "t": "ULS",
@@ -6551,7 +6780,12 @@
         0.407,
         0.409,
         0.427
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20202020",
+      "group": "Commercial & Professional Services",
+      "industry": "Professional Services",
+      "subIndustry": "Research & Consulting Services"
     },
     {
       "t": "APGE",
@@ -6563,7 +6797,7 @@
       "r6": 0.4939,
       "r12": null,
       "si": 0.4939,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -6687,7 +6921,12 @@
         0.332,
         0.29,
         0.321
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "WAY",
@@ -6699,7 +6938,7 @@
       "r6": 0.4937,
       "r12": 0.9884,
       "si": 0.3024,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -6823,7 +7062,12 @@
         0.496,
         0.491,
         0.478
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35103010",
+      "group": "Health Care Equipment & Services",
+      "industry": "Health Care Technology",
+      "subIndustry": "Health Care Technology"
     },
     {
       "t": "MBLY",
@@ -6835,7 +7079,7 @@
       "r6": 0.4874,
       "r12": 0.2572,
       "si": -0.8371,
-      "sec": "Consumer Cyclical",
+      "sec": "Consumer Discretionary",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -6959,7 +7203,12 @@
         0.588,
         0.548,
         0.537
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "25101010",
+      "group": "Automobiles & Components",
+      "industry": "Automobile Components",
+      "subIndustry": "Automotive Parts & Equipment"
     },
     {
       "t": "AII",
@@ -6971,7 +7220,7 @@
       "r6": 0.4799,
       "r12": 0.1675,
       "si": 0.684,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -7095,7 +7344,12 @@
         0.432,
         0.405,
         0.382
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40301040",
+      "group": "Insurance",
+      "industry": "Insurance",
+      "subIndustry": "Property & Casualty Insurance"
     },
     {
       "t": "YB",
@@ -7107,7 +7361,7 @@
       "r6": 0.4442,
       "r12": 0.0338,
       "si": -0.2137,
-      "sec": "Technology",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -7231,7 +7485,12 @@
         0.42,
         0.503,
         0.49
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40301010",
+      "group": "Insurance",
+      "industry": "Insurance",
+      "subIndustry": "Insurance Brokers"
     },
     {
       "t": "INTS",
@@ -7243,7 +7502,7 @@
       "r6": 0.4379,
       "r12": -0.1779,
       "si": -0.9832,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -7367,7 +7626,12 @@
         0.081,
         0.104,
         -0.003
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "LBRX",
@@ -7379,7 +7643,7 @@
       "r6": 0.4266,
       "r12": 1.5798,
       "si": 1.5335,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -7503,7 +7767,12 @@
         0.382,
         0.41,
         0.361
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35202010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Pharmaceuticals",
+      "subIndustry": "Pharmaceuticals"
     },
     {
       "t": "TBBB",
@@ -7515,7 +7784,7 @@
       "r6": 0.4189,
       "r12": 0.4425,
       "si": 2.4163,
-      "sec": "Consumer Defensive",
+      "sec": "Consumer Staples",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -7639,7 +7908,12 @@
         0.425,
         0.42,
         0.346
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "30101030",
+      "group": "Consumer Staples Distribution & Retail",
+      "industry": "Consumer Staples Distribution & Retail",
+      "subIndustry": "Food Retail"
     },
     {
       "t": "ARXS",
@@ -7775,7 +8049,12 @@
         0.294,
         0.277,
         0.214
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20101010",
+      "group": "Capital Goods",
+      "industry": "Aerospace & Defense",
+      "subIndustry": "Aerospace & Defense"
     },
     {
       "t": "TWFG",
@@ -7787,7 +8066,7 @@
       "r6": 0.3955,
       "r12": 0.4991,
       "si": 0.0682,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -7911,7 +8190,12 @@
         0.297,
         0.28,
         0.233
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40301030",
+      "group": "Insurance",
+      "industry": "Insurance",
+      "subIndustry": "Multi-line Insurance"
     },
     {
       "t": "ATAT",
@@ -7923,7 +8207,7 @@
       "r6": 0.3835,
       "r12": 0.4472,
       "si": 2.1801,
-      "sec": "Consumer Cyclical",
+      "sec": "Consumer Discretionary",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -8047,7 +8331,12 @@
         0.564,
         0.531,
         0.531
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "25301020",
+      "group": "Consumer Services",
+      "industry": "Hotels, Restaurants & Leisure",
+      "subIndustry": "Hotels, Resorts & Cruise Lines"
     },
     {
       "t": "AESI",
@@ -8183,7 +8472,12 @@
         0.268,
         0.248,
         0.264
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "10102020",
+      "group": "Energy",
+      "industry": "Oil, Gas & Consumable Fuels",
+      "subIndustry": "Oil & Gas Exploration & Production"
     },
     {
       "t": "MIAX",
@@ -8195,7 +8489,7 @@
       "r6": 0.3709,
       "r12": 0.4157,
       "si": 0.2082,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -8319,7 +8613,12 @@
         0.336,
         0.323,
         0.358
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40203020",
+      "group": "Financial Services",
+      "industry": "Capital Markets",
+      "subIndustry": "Investment Banking & Brokerage"
     },
     {
       "t": "ENGS",
@@ -8455,7 +8754,12 @@
         0.505,
         0.507,
         0.493
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20103010",
+      "group": "Capital Goods",
+      "industry": "Construction & Engineering",
+      "subIndustry": "Construction & Engineering"
     },
     {
       "t": "BROS",
@@ -8467,7 +8771,7 @@
       "r6": 0.3471,
       "r12": -0.0368,
       "si": -0.1104,
-      "sec": "Consumer Cyclical",
+      "sec": "Consumer Discretionary",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -8591,7 +8895,12 @@
         0.346,
         0.23,
         0.294
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "25301040",
+      "group": "Consumer Services",
+      "industry": "Hotels, Restaurants & Leisure",
+      "subIndustry": "Restaurants"
     },
     {
       "t": "NXT",
@@ -8603,7 +8912,7 @@
       "r6": 0.3434,
       "r12": 0.9064,
       "si": 1.3739,
-      "sec": "Technology",
+      "sec": "Industrials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -8727,7 +9036,12 @@
         0.423,
         0.37,
         0.351
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20104010",
+      "group": "Capital Goods",
+      "industry": "Electrical Equipment",
+      "subIndustry": "Electrical Components & Equipment"
     },
     {
       "t": "MTEN",
@@ -8739,7 +9053,7 @@
       "r6": 0.3429,
       "r12": null,
       "si": 0.3429,
-      "sec": "Industrials",
+      "sec": "Consumer Discretionary",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -8863,7 +9177,12 @@
         0.263,
         0.271,
         0.257
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "25101010",
+      "group": "Automobiles & Components",
+      "industry": "Automobile Components",
+      "subIndustry": "Automotive Parts & Equipment"
     },
     {
       "t": "MRX",
@@ -8875,7 +9194,7 @@
       "r6": 0.3386,
       "r12": 1.2507,
       "si": 2.2191,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -8999,7 +9318,12 @@
         0.314,
         0.32,
         0.329
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40203020",
+      "group": "Financial Services",
+      "industry": "Capital Markets",
+      "subIndustry": "Investment Banking & Brokerage"
     },
     {
       "t": "FPS",
@@ -9135,7 +9459,12 @@
         0.118,
         0.009,
         0.148
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20104020",
+      "group": "Capital Goods",
+      "industry": "Electrical Equipment",
+      "subIndustry": "Heavy Electrical Equipment"
     },
     {
       "t": "NHP",
@@ -9147,7 +9476,7 @@
       "r6": 0.3167,
       "r12": null,
       "si": 0.3433,
-      "sec": "Other",
+      "sec": "Real Estate",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -9271,7 +9600,12 @@
         0.295,
         0.296,
         0.292
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "60105010",
+      "group": "Equity Real Estate Investment Trusts (REITs)",
+      "industry": "Health Care REITs",
+      "subIndustry": "Health Care REITs"
     },
     {
       "t": "RDDT",
@@ -9407,7 +9741,12 @@
         0.127,
         0.187,
         0.182
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "50203010",
+      "group": "Media & Entertainment",
+      "industry": "Interactive Media & Services",
+      "subIndustry": "Interactive Media & Services"
     },
     {
       "t": "BUDA",
@@ -9419,7 +9758,7 @@
       "r6": 0.307,
       "r12": null,
       "si": -0.1788,
-      "sec": "Other",
+      "sec": "Consumer Staples",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -9543,7 +9882,12 @@
         0.049,
         0.092,
         0.08
-      ]
+      ],
+      "classification": "Inferred",
+      "gics": "30201030",
+      "group": "Food, Beverage & Tobacco",
+      "industry": "Beverages",
+      "subIndustry": "Soft Drinks & Non-alcoholic Beverages"
     },
     {
       "t": "SKWD",
@@ -9555,7 +9899,7 @@
       "r6": 0.3063,
       "r12": 0.7136,
       "si": 2.1775,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -9679,7 +10023,12 @@
         0.346,
         0.309,
         0.295
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40301040",
+      "group": "Insurance",
+      "industry": "Insurance",
+      "subIndustry": "Property & Casualty Insurance"
     },
     {
       "t": "JAN",
@@ -9691,7 +10040,7 @@
       "r6": 0.2856,
       "r12": null,
       "si": 0.4886,
-      "sec": "Other",
+      "sec": "Real Estate",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -9815,7 +10164,12 @@
         0.314,
         0.306,
         0.31
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "60106010",
+      "group": "Equity Real Estate Investment Trusts (REITs)",
+      "industry": "Residential REITs",
+      "subIndustry": "Multi-Family Residential REITs"
     },
     {
       "t": "KGS",
@@ -9951,7 +10305,12 @@
         0.182,
         0.218,
         0.25
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "10101020",
+      "group": "Energy",
+      "industry": "Energy Equipment & Services",
+      "subIndustry": "Oil & Gas Equipment & Services"
     },
     {
       "t": "AKTS",
@@ -9963,7 +10322,7 @@
       "r6": 0.2688,
       "r12": null,
       "si": -0.2821,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -10087,7 +10446,12 @@
         0.379,
         0.418,
         0.186
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "CHSN",
@@ -10099,7 +10463,7 @@
       "r6": 0.2653,
       "r12": -0.3469,
       "si": -1.0,
-      "sec": "Consumer Cyclical",
+      "sec": "Consumer Discretionary",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -10223,7 +10587,12 @@
         0.065,
         -0.012,
         -0.016
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "25301040",
+      "group": "Consumer Services",
+      "industry": "Hotels, Restaurants & Leisure",
+      "subIndustry": "Restaurants"
     },
     {
       "t": "GRDN",
@@ -10235,7 +10604,7 @@
       "r6": 0.2644,
       "r12": 0.6256,
       "si": 2.2856,
-      "sec": "Healthcare",
+      "sec": "Consumer Staples",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -10359,7 +10728,12 @@
         0.369,
         0.352,
         0.334
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "30101010",
+      "group": "Consumer Staples Distribution & Retail",
+      "industry": "Consumer Staples Distribution & Retail",
+      "subIndustry": "Drug Retail"
     },
     {
       "t": "MMED",
@@ -10371,7 +10745,7 @@
       "r6": 0.2596,
       "r12": null,
       "si": 0.086,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -10495,7 +10869,12 @@
         0.023,
         0.054,
         0.055
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35101020",
+      "group": "Health Care Equipment & Services",
+      "industry": "Health Care Equipment & Supplies",
+      "subIndustry": "Health Care Supplies"
     },
     {
       "t": "MAMO",
@@ -10507,7 +10886,7 @@
       "r6": 0.2483,
       "r12": -0.0993,
       "si": -0.7215,
-      "sec": "Consumer Cyclical",
+      "sec": "Consumer Discretionary",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -10631,7 +11010,12 @@
         0.275,
         0.212,
         0.248
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "25102020",
+      "group": "Automobiles & Components",
+      "industry": "Automobiles",
+      "subIndustry": "Motorcycle Manufacturers"
     },
     {
       "t": "GENB",
@@ -10643,7 +11027,7 @@
       "r6": 0.2466,
       "r12": null,
       "si": -0.1107,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -10767,7 +11151,12 @@
         0.271,
         0.342,
         0.264
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "AHR",
@@ -10779,7 +11168,7 @@
       "r6": 0.2428,
       "r12": 1.2163,
       "si": 3.7186,
-      "sec": "Other",
+      "sec": "Real Estate",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -10903,7 +11292,12 @@
         0.247,
         0.241,
         0.206
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "60105010",
+      "group": "Equity Real Estate Investment Trusts (REITs)",
+      "industry": "Health Care REITs",
+      "subIndustry": "Health Care REITs"
     },
     {
       "t": "JCAP",
@@ -10915,7 +11309,7 @@
       "r6": 0.2389,
       "r12": 0.0318,
       "si": 0.0248,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -11039,7 +11433,12 @@
         0.18,
         0.176,
         0.192
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40202010",
+      "group": "Financial Services",
+      "industry": "Consumer Finance",
+      "subIndustry": "Consumer Finance"
     },
     {
       "t": "YSXT",
@@ -11051,7 +11450,7 @@
       "r6": 0.2367,
       "r12": -0.6961,
       "si": -0.4919,
-      "sec": "Industrials",
+      "sec": "Consumer Discretionary",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -11175,7 +11574,12 @@
         0.269,
         0.343,
         0.206
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "25302020",
+      "group": "Consumer Services",
+      "industry": "Diversified Consumer Services",
+      "subIndustry": "Specialized Consumer Services"
     },
     {
       "t": "NWGL",
@@ -11187,7 +11591,7 @@
       "r6": 0.2302,
       "r12": -0.8479,
       "si": -0.9972,
-      "sec": "Other",
+      "sec": "Materials",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -11311,7 +11715,12 @@
         0.77,
         0.979,
         0.955
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "15105010",
+      "group": "Materials",
+      "industry": "Paper & Forest Products",
+      "subIndustry": "Forest Products"
     },
     {
       "t": "VTMX",
@@ -11323,7 +11732,7 @@
       "r6": 0.2297,
       "r12": -0.0692,
       "si": 0.09,
-      "sec": "Other",
+      "sec": "Real Estate",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -11447,7 +11856,12 @@
         0.226,
         0.231,
         0.2
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "60201030",
+      "group": "Real Estate Management & Development",
+      "industry": "Real Estate Management & Development",
+      "subIndustry": "Real Estate Development"
     },
     {
       "t": "HNGE",
@@ -11459,7 +11873,7 @@
       "r6": 0.2244,
       "r12": 0.471,
       "si": 2.1299,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -11583,7 +11997,12 @@
         0.179,
         0.18,
         0.127
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35102015",
+      "group": "Health Care Equipment & Services",
+      "industry": "Health Care Providers & Services",
+      "subIndustry": "Health Care Services"
     },
     {
       "t": "FIGR",
@@ -11595,7 +12014,7 @@
       "r6": 0.224,
       "r12": 0.1209,
       "si": -0.1408,
-      "sec": "Financial Services",
+      "sec": "Information Technology",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -11719,7 +12138,12 @@
         -0.085,
         -0.02,
         0.013
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "45102010",
+      "group": "Software & Services",
+      "industry": "IT Services",
+      "subIndustry": "IT Consulting & Other Services"
     },
     {
       "t": "GPCR",
@@ -11731,7 +12155,7 @@
       "r6": 0.22,
       "r12": 0.6838,
       "si": -0.2381,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -11855,7 +12279,12 @@
         0.364,
         0.331,
         0.393
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "AMLX",
@@ -11867,7 +12296,7 @@
       "r6": 0.2175,
       "r12": 1.047,
       "si": 0.751,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -11991,7 +12420,12 @@
         0.006,
         0.066,
         0.077
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35202010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Pharmaceuticals",
+      "subIndustry": "Pharmaceuticals"
     },
     {
       "t": "ISPR",
@@ -12003,7 +12437,7 @@
       "r6": 0.2146,
       "r12": -0.2185,
       "si": -0.8596,
-      "sec": "Consumer Defensive",
+      "sec": "Consumer Staples",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -12127,7 +12561,12 @@
         0.279,
         0.189,
         0.232
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "30202030",
+      "group": "Food, Beverage & Tobacco",
+      "industry": "Food Products",
+      "subIndustry": "Packaged Foods & Meats"
     },
     {
       "t": "ELMT",
@@ -12263,7 +12702,12 @@
         0.146,
         0.19,
         0.077
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20101010",
+      "group": "Capital Goods",
+      "industry": "Aerospace & Defense",
+      "subIndustry": "Aerospace & Defense"
     },
     {
       "t": "EHGO",
@@ -12275,7 +12719,7 @@
       "r6": 0.2055,
       "r12": -0.7378,
       "si": -0.9914,
-      "sec": "Industrials",
+      "sec": "Information Technology",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -12399,7 +12843,12 @@
         0.429,
         0.531,
         0.021
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "45203015",
+      "group": "Technology Hardware & Equipment",
+      "industry": "Electronic Equipment, Instruments & Components",
+      "subIndustry": "Electronic Components"
     },
     {
       "t": "COAG",
@@ -12411,7 +12860,7 @@
       "r6": 0.2014,
       "r12": null,
       "si": 0.3487,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -12535,7 +12984,12 @@
         -0.01,
         0.024,
         0.009
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "SFD",
@@ -12547,7 +13001,7 @@
       "r6": 0.201,
       "r12": 0.1975,
       "si": -0.0542,
-      "sec": "Consumer Defensive",
+      "sec": "Consumer Staples",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -12671,7 +13125,12 @@
         0.194,
         0.192,
         0.199
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "30202030",
+      "group": "Food, Beverage & Tobacco",
+      "industry": "Food Products",
+      "subIndustry": "Packaged Foods & Meats"
     },
     {
       "t": "CRDO",
@@ -12683,7 +13142,7 @@
       "r6": 0.1923,
       "r12": 0.4858,
       "si": 6.1845,
-      "sec": "Technology",
+      "sec": "Information Technology",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -12807,7 +13266,12 @@
         0.018,
         0.031,
         0.026
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "45301020",
+      "group": "Semiconductors & Semiconductor Equipment",
+      "industry": "Semiconductors & Semiconductor Equipment",
+      "subIndustry": "Semiconductors"
     },
     {
       "t": "CJMB",
@@ -12943,7 +13407,12 @@
         0.178,
         0.2,
         0.171
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20301010",
+      "group": "Transportation",
+      "industry": "Air Freight & Logistics",
+      "subIndustry": "Air Freight & Logistics"
     },
     {
       "t": "LCLN",
@@ -12955,7 +13424,7 @@
       "r6": 0.179,
       "r12": null,
       "si": 0.175,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -13079,7 +13548,12 @@
         0.153,
         0.198,
         0.18
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40203020",
+      "group": "Financial Services",
+      "industry": "Capital Markets",
+      "subIndustry": "Investment Banking & Brokerage"
     },
     {
       "t": "EVMN",
@@ -13091,7 +13565,7 @@
       "r6": 0.178,
       "r12": -0.6713,
       "si": -0.6095,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -13215,7 +13689,12 @@
         0.179,
         0.176,
         0.211
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "LIFE",
@@ -13227,7 +13706,7 @@
       "r6": 0.1774,
       "r12": null,
       "si": 1.2831,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -13351,7 +13830,12 @@
         0.118,
         0.141,
         0.129
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40301010",
+      "group": "Insurance",
+      "industry": "Insurance",
+      "subIndustry": "Insurance Brokers"
     },
     {
       "t": "CEPO",
@@ -13363,7 +13847,7 @@
       "r6": 0.1721,
       "r12": 0.0388,
       "si": 0.0806,
-      "sec": "Financial Services",
+      "sec": "Ineligible (shell)",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -13487,7 +13971,12 @@
         0.184,
         0.164,
         0.172
-      ]
+      ],
+      "classification": "Shell",
+      "group": "",
+      "industry": "",
+      "subIndustry": "",
+      "gics": ""
     },
     {
       "t": "ODTX",
@@ -13499,7 +13988,7 @@
       "r6": 0.1711,
       "r12": null,
       "si": 0.0207,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -13623,7 +14112,12 @@
         0.188,
         0.19,
         0.208
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "BTOC",
@@ -13759,7 +14253,12 @@
         0.487,
         0.385,
         0.366
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20304030",
+      "group": "Transportation",
+      "industry": "Ground Transportation",
+      "subIndustry": "Cargo Ground Transportation"
     },
     {
       "t": "GFS",
@@ -13771,7 +14270,7 @@
       "r6": 0.1651,
       "r12": 0.2338,
       "si": -0.2291,
-      "sec": "Technology",
+      "sec": "Information Technology",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -13895,7 +14394,12 @@
         0.14,
         0.146,
         0.122
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "45301020",
+      "group": "Semiconductors & Semiconductor Equipment",
+      "industry": "Semiconductors & Semiconductor Equipment",
+      "subIndustry": "Semiconductors"
     },
     {
       "t": "BKV",
@@ -14031,7 +14535,12 @@
         0.173,
         0.171,
         0.153
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "10102020",
+      "group": "Energy",
+      "industry": "Oil, Gas & Consumable Fuels",
+      "subIndustry": "Oil & Gas Exploration & Production"
     },
     {
       "t": "SMJF",
@@ -14043,7 +14552,7 @@
       "r6": 0.1574,
       "r12": -0.8004,
       "si": -0.8751,
-      "sec": "Other",
+      "sec": "Industrials",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -14167,7 +14676,12 @@
         0.044,
         0.069,
         0.055
-      ]
+      ],
+      "classification": "Inferred",
+      "gics": "20107010",
+      "group": "Capital Goods",
+      "industry": "Trading Companies & Distributors",
+      "subIndustry": "Trading Companies & Distributors"
     },
     {
       "t": "YSWY",
@@ -14179,7 +14693,7 @@
       "r6": 0.154,
       "r12": null,
       "si": 0.0127,
-      "sec": "Consumer Defensive",
+      "sec": "Consumer Staples",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -14303,7 +14817,12 @@
         -0.024,
         -0.004,
         0.019
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "30101030",
+      "group": "Consumer Staples Distribution & Retail",
+      "industry": "Consumer Staples Distribution & Retail",
+      "subIndustry": "Food Retail"
     },
     {
       "t": "ALMR",
@@ -14315,7 +14834,7 @@
       "r6": 0.1491,
       "r12": null,
       "si": 0.2741,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -14439,7 +14958,12 @@
         0.466,
         0.262,
         0.178
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35101010",
+      "group": "Health Care Equipment & Services",
+      "industry": "Health Care Equipment & Supplies",
+      "subIndustry": "Health Care Equipment"
     },
     {
       "t": "AURA",
@@ -14451,7 +14975,7 @@
       "r6": 0.1459,
       "r12": -0.1216,
       "si": -0.5338,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -14575,7 +15099,12 @@
         0.214,
         0.157,
         0.141
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "WYFI",
@@ -14587,7 +15116,7 @@
       "r6": 0.1449,
       "r12": 0.5185,
       "si": -0.4723,
-      "sec": "Technology",
+      "sec": "Information Technology",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -14711,7 +15240,12 @@
         0.332,
         0.366,
         0.358
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "45102010",
+      "group": "Software & Services",
+      "industry": "IT Services",
+      "subIndustry": "IT Consulting & Other Services"
     },
     {
       "t": "ZYBT",
@@ -14723,7 +15257,7 @@
       "r6": 0.1399,
       "r12": -0.7654,
       "si": -0.6605,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -14847,7 +15381,12 @@
         0.228,
         0.27,
         0.218
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35202010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Pharmaceuticals",
+      "subIndustry": "Pharmaceuticals"
     },
     {
       "t": "SMA",
@@ -14859,7 +15398,7 @@
       "r6": 0.1395,
       "r12": -0.0568,
       "si": 0.1734,
-      "sec": "Other",
+      "sec": "Real Estate",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -14983,7 +15522,12 @@
         0.129,
         0.13,
         0.113
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "60108020",
+      "group": "Equity Real Estate Investment Trusts (REITs)",
+      "industry": "Specialized REITs",
+      "subIndustry": "Self-Storage REITs"
     },
     {
       "t": "NPB",
@@ -14995,7 +15539,7 @@
       "r6": 0.1276,
       "r12": 0.2131,
       "si": -0.0772,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -15119,7 +15663,12 @@
         0.02,
         0.002,
         0.024
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40101015",
+      "group": "Banks",
+      "industry": "Banks",
+      "subIndustry": "Regional Banks"
     },
     {
       "t": "BTSG",
@@ -15131,7 +15680,7 @@
       "r6": 0.1209,
       "r12": 1.0745,
       "si": 5.2345,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -15255,7 +15804,12 @@
         0.077,
         0.057,
         0.064
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35102015",
+      "group": "Health Care Equipment & Services",
+      "industry": "Health Care Providers & Services",
+      "subIndustry": "Health Care Services"
     },
     {
       "t": "AVBP",
@@ -15267,7 +15821,7 @@
       "r6": 0.119,
       "r12": 0.365,
       "si": -0.442,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -15391,7 +15945,12 @@
         -0.018,
         -0.04,
         -0.061
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "RWAY",
@@ -15403,7 +15962,7 @@
       "r6": 0.1178,
       "r12": -0.0736,
       "si": -0.5178,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -15527,7 +16086,12 @@
         0.08,
         0.092,
         0.112
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40203010",
+      "group": "Financial Services",
+      "industry": "Capital Markets",
+      "subIndustry": "Asset Management & Custody Banks"
     },
     {
       "t": "HUHU",
@@ -15663,7 +16227,12 @@
         -0.158,
         -0.119,
         0.058
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20103010",
+      "group": "Capital Goods",
+      "industry": "Construction & Engineering",
+      "subIndustry": "Construction & Engineering"
     },
     {
       "t": "CBK",
@@ -15675,7 +16244,7 @@
       "r6": 0.1146,
       "r12": 0.3283,
       "si": 0.2337,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -15799,7 +16368,12 @@
         0.051,
         0.072,
         0.079
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40101010",
+      "group": "Banks",
+      "industry": "Banks",
+      "subIndustry": "Diversified Banks"
     },
     {
       "t": "BOBS",
@@ -15811,7 +16385,7 @@
       "r6": 0.1046,
       "r12": null,
       "si": 0.1298,
-      "sec": "Consumer Cyclical",
+      "sec": "Consumer Discretionary",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -15935,7 +16509,12 @@
         -0.001,
         -0.01,
         -0.035
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "25504040",
+      "group": "Consumer Discretionary Distribution & Retail",
+      "industry": "Specialty Retail",
+      "subIndustry": "Other Specialty Retail"
     },
     {
       "t": "MNR",
@@ -16071,7 +16650,12 @@
         0.085,
         0.084,
         0.1
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "10102020",
+      "group": "Energy",
+      "industry": "Oil, Gas & Consumable Fuels",
+      "subIndustry": "Oil & Gas Exploration & Production"
     },
     {
       "t": "CTNM",
@@ -16083,7 +16667,7 @@
       "r6": 0.1025,
       "r12": -0.6239,
       "si": -0.3541,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -16207,7 +16791,12 @@
         0.22,
         0.18,
         0.211
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35202010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Pharmaceuticals",
+      "subIndustry": "Pharmaceuticals"
     },
     {
       "t": "CART",
@@ -16219,7 +16808,7 @@
       "r6": 0.0976,
       "r12": 0.2412,
       "si": 0.6748,
-      "sec": "Consumer Cyclical",
+      "sec": "Consumer Staples",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -16343,7 +16932,12 @@
         0.02,
         0.024,
         0.054
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "30101030",
+      "group": "Consumer Staples Distribution & Retail",
+      "industry": "Consumer Staples Distribution & Retail",
+      "subIndustry": "Food Retail"
     },
     {
       "t": "BIRK",
@@ -16355,7 +16949,7 @@
       "r6": 0.0898,
       "r12": 0.2443,
       "si": -0.3853,
-      "sec": "Consumer Cyclical",
+      "sec": "Consumer Discretionary",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -16479,7 +17073,12 @@
         0.124,
         0.079,
         0.045
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "25203020",
+      "group": "Consumer Durables & Apparel",
+      "industry": "Textiles, Apparel & Luxury Goods",
+      "subIndustry": "Footwear"
     },
     {
       "t": "WBI",
@@ -16615,7 +17214,12 @@
         0.103,
         0.055,
         0.107
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "10102010",
+      "group": "Energy",
+      "industry": "Oil, Gas & Consumable Fuels",
+      "subIndustry": "Integrated Oil & Gas"
     },
     {
       "t": "ACT",
@@ -16627,7 +17231,7 @@
       "r6": 0.0756,
       "r12": 0.1284,
       "si": 1.0298,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -16751,7 +17355,12 @@
         -0.048,
         -0.035,
         -0.006
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40301040",
+      "group": "Insurance",
+      "industry": "Insurance",
+      "subIndustry": "Property & Casualty Insurance"
     },
     {
       "t": "APC",
@@ -16887,7 +17496,12 @@
         0.176,
         0.13,
         0.129
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "10102030",
+      "group": "Energy",
+      "industry": "Oil, Gas & Consumable Fuels",
+      "subIndustry": "Oil & Gas Refining & Marketing"
     },
     {
       "t": "HG",
@@ -16899,7 +17513,7 @@
       "r6": 0.068,
       "r12": 0.1867,
       "si": 1.3487,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -17023,7 +17637,12 @@
         -0.049,
         -0.061,
         -0.047
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40301050",
+      "group": "Insurance",
+      "industry": "Insurance",
+      "subIndustry": "Reinsurance"
     },
     {
       "t": "PBLS",
@@ -17035,7 +17654,7 @@
       "r6": 0.0673,
       "r12": null,
       "si": 0.0409,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -17159,7 +17778,12 @@
         0.026,
         0.108,
         0.139
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "VENU",
@@ -17171,7 +17795,7 @@
       "r6": 0.0672,
       "r12": -0.0178,
       "si": -0.923,
-      "sec": "Other",
+      "sec": "Communication Services",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -17295,7 +17919,12 @@
         -0.096,
         -0.102,
         -0.126
-      ]
+      ],
+      "classification": "Inferred",
+      "gics": "50202010",
+      "group": "Media & Entertainment",
+      "industry": "Entertainment",
+      "subIndustry": "Movies & Entertainment"
     },
     {
       "t": "RBRK",
@@ -17307,7 +17936,7 @@
       "r6": 0.0649,
       "r12": 0.8876,
       "si": 1.6905,
-      "sec": "Technology",
+      "sec": "Information Technology",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -17431,7 +18060,12 @@
         0.061,
         0.058,
         0.051
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "45103020",
+      "group": "Software & Services",
+      "industry": "Software",
+      "subIndustry": "Systems Software"
     },
     {
       "t": "BLIV",
@@ -17443,7 +18077,7 @@
       "r6": 0.0636,
       "r12": -0.2373,
       "si": 0.1836,
-      "sec": "Technology",
+      "sec": "Information Technology",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -17567,7 +18201,12 @@
         -0.003,
         0.008,
         -0.008
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "45103010",
+      "group": "Software & Services",
+      "industry": "Software",
+      "subIndustry": "Application Software"
     },
     {
       "t": "VBNK",
@@ -17579,7 +18218,7 @@
       "r6": 0.0599,
       "r12": -0.288,
       "si": 1.0675,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -17703,7 +18342,12 @@
         0.029,
         0.017,
         0.017
-      ]
+      ],
+      "classification": "Inferred",
+      "gics": "40101015",
+      "group": "Banks",
+      "industry": "Banks",
+      "subIndustry": "Regional Banks"
     },
     {
       "t": "ELWT",
@@ -17839,7 +18483,12 @@
         -0.012,
         -0.039,
         -0.039
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "50101020",
+      "group": "Telecommunication Services",
+      "industry": "Diversified Telecommunication Services",
+      "subIndustry": "Integrated Telecommunication Services"
     },
     {
       "t": "REFI",
@@ -17851,7 +18500,7 @@
       "r6": 0.0534,
       "r12": -0.0352,
       "si": -0.4633,
-      "sec": "Other",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -17975,7 +18624,12 @@
         0.031,
         0.033,
         0.041
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40203010",
+      "group": "Financial Services",
+      "industry": "Capital Markets",
+      "subIndustry": "Asset Management & Custody Banks"
     },
     {
       "t": "GRAN",
@@ -17987,7 +18641,7 @@
       "r6": 0.0478,
       "r12": -0.663,
       "si": -0.6391,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -18111,7 +18765,12 @@
         -0.223,
         -0.23,
         -0.217
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40203020",
+      "group": "Financial Services",
+      "industry": "Capital Markets",
+      "subIndustry": "Investment Banking & Brokerage"
     },
     {
       "t": "IE",
@@ -18123,7 +18782,7 @@
       "r6": 0.0472,
       "r12": 0.2787,
       "si": -0.4861,
-      "sec": "Other",
+      "sec": "Materials",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -18247,7 +18906,12 @@
         0.151,
         0.151,
         0.388
-      ]
+      ],
+      "classification": "Inferred",
+      "gics": "15104025",
+      "group": "Materials",
+      "industry": "Metals & Mining",
+      "subIndustry": "Copper"
     },
     {
       "t": "CMTG",
@@ -18259,7 +18923,7 @@
       "r6": 0.0465,
       "r12": -0.0859,
       "si": -0.93,
-      "sec": "Other",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -18383,7 +19047,12 @@
         0.134,
         0.089,
         0.063
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40203010",
+      "group": "Financial Services",
+      "industry": "Capital Markets",
+      "subIndustry": "Asset Management & Custody Banks"
     },
     {
       "t": "CON",
@@ -18395,7 +19064,7 @@
       "r6": 0.0463,
       "r12": -0.1254,
       "si": 0.9128,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -18519,7 +19188,12 @@
         -0.092,
         -0.073,
         -0.065
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35102015",
+      "group": "Health Care Equipment & Services",
+      "industry": "Health Care Providers & Services",
+      "subIndustry": "Health Care Services"
     },
     {
       "t": "ZBAO",
@@ -18531,7 +19205,7 @@
       "r6": 0.0459,
       "r12": -0.6919,
       "si": -0.9995,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -18655,7 +19329,12 @@
         0.059,
         0.076,
         0.068
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40301010",
+      "group": "Insurance",
+      "industry": "Insurance",
+      "subIndustry": "Insurance Brokers"
     },
     {
       "t": "CBNA",
@@ -18667,7 +19346,7 @@
       "r6": 0.0425,
       "r12": 0.5104,
       "si": 1.3222,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -18791,7 +19470,12 @@
         0.153,
         0.145,
         0.122
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40101015",
+      "group": "Banks",
+      "industry": "Banks",
+      "subIndustry": "Regional Banks"
     },
     {
       "t": "CLIK",
@@ -18803,7 +19487,7 @@
       "r6": 0.0379,
       "r12": -0.894,
       "si": -0.9938,
-      "sec": "Consumer Cyclical",
+      "sec": "Industrials",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -18927,7 +19611,12 @@
         0.0,
         -0.117,
         0.0
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20202010",
+      "group": "Commercial & Professional Services",
+      "industry": "Professional Services",
+      "subIndustry": "Human Resource & Employment Services"
     },
     {
       "t": "ARIS",
@@ -18939,7 +19628,7 @@
       "r6": 0.0299,
       "r12": -0.4974,
       "si": 2.1236,
-      "sec": "Other",
+      "sec": "Energy",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -19063,7 +19752,12 @@
         0.052,
         0.092,
         0.104
-      ]
+      ],
+      "classification": "Inferred",
+      "gics": "10101020",
+      "group": "Energy",
+      "industry": "Energy Equipment & Services",
+      "subIndustry": "Oil & Gas Equipment & Services"
     },
     {
       "t": "FINW",
@@ -19075,7 +19769,7 @@
       "r6": 0.0291,
       "r12": -0.2364,
       "si": 0.0911,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -19199,7 +19893,12 @@
         0.042,
         0.031,
         0.051
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40101015",
+      "group": "Banks",
+      "industry": "Banks",
+      "subIndustry": "Regional Banks"
     },
     {
       "t": "CRCL",
@@ -19211,7 +19910,7 @@
       "r6": 0.0287,
       "r12": -0.0354,
       "si": -0.4792,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -19335,7 +20034,12 @@
         -0.143,
         -0.126,
         -0.158
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40201060",
+      "group": "Financial Services",
+      "industry": "Financial Services",
+      "subIndustry": "Transaction & Payment Processing Services"
     },
     {
       "t": "JLHL",
@@ -19471,7 +20175,12 @@
         -0.078,
         -0.255,
         -0.215
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20103010",
+      "group": "Capital Goods",
+      "industry": "Construction & Engineering",
+      "subIndustry": "Construction & Engineering"
     },
     {
       "t": "PSBD",
@@ -19483,7 +20192,7 @@
       "r6": 0.0222,
       "r12": -0.0185,
       "si": -0.4342,
-      "sec": "Financial Services",
+      "sec": "Financials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -19607,7 +20316,12 @@
         -0.002,
         -0.006,
         -0.006
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40203010",
+      "group": "Financial Services",
+      "industry": "Capital Markets",
+      "subIndustry": "Asset Management & Custody Banks"
     },
     {
       "t": "TEM",
@@ -19619,7 +20333,7 @@
       "r6": 0.0186,
       "r12": 0.7709,
       "si": 0.362,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -19743,7 +20457,12 @@
         0.399,
         0.441,
         0.321
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35203010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Life Sciences Tools & Services",
+      "subIndustry": "Life Sciences Tools & Services"
     },
     {
       "t": "TTAN",
@@ -19755,7 +20474,7 @@
       "r6": 0.0185,
       "r12": 0.0304,
       "si": -0.2827,
-      "sec": "Technology",
+      "sec": "Information Technology",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -19879,7 +20598,12 @@
         0.134,
         0.055,
         0.032
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "45103010",
+      "group": "Software & Services",
+      "industry": "Software",
+      "subIndustry": "Application Software"
     },
     {
       "t": "APUS",
@@ -19891,7 +20615,7 @@
       "r6": 0.0136,
       "r12": -0.3114,
       "si": -0.8459,
-      "sec": "Other",
+      "sec": "Health Care",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -20015,7 +20739,12 @@
         -0.075,
         -0.077,
         -0.073
-      ]
+      ],
+      "classification": "Inferred",
+      "gics": "35202010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Pharmaceuticals",
+      "subIndustry": "Pharmaceuticals"
     },
     {
       "t": "ATMU",
@@ -20027,7 +20756,7 @@
       "r6": 0.0069,
       "r12": 0.3921,
       "si": 1.4282,
-      "sec": "Consumer Cyclical",
+      "sec": "Industrials",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -20151,7 +20880,12 @@
         -0.037,
         -0.029,
         -0.036
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "20106020",
+      "group": "Capital Goods",
+      "industry": "Machinery",
+      "subIndustry": "Industrial Machinery & Supplies & Components"
     },
     {
       "t": "MAIA",
@@ -20163,7 +20897,7 @@
       "r6": 0.0056,
       "r12": -0.4843,
       "si": -0.7578,
-      "sec": "Other",
+      "sec": "Health Care",
       "tier": "$5 to $15",
       "p": [
         0.0,
@@ -20287,7 +21021,12 @@
         -0.07,
         -0.101,
         -0.036
-      ]
+      ],
+      "classification": "Inferred",
+      "gics": "35201010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Biotechnology",
+      "subIndustry": "Biotechnology"
     },
     {
       "t": "PAYP",
@@ -20299,7 +21038,7 @@
       "r6": 0.0054,
       "r12": null,
       "si": -0.2757,
-      "sec": "Technology",
+      "sec": "Information Technology",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -20423,7 +21162,12 @@
         -0.175,
         -0.183,
         -0.143
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "45103020",
+      "group": "Software & Services",
+      "industry": "Software",
+      "subIndustry": "Systems Software"
     },
     {
       "t": "ATHR",
@@ -20435,7 +21179,7 @@
       "r6": 0.0052,
       "r12": -0.6487,
       "si": -0.8035,
-      "sec": "Technology",
+      "sec": "Financials",
       "tier": "Under $5",
       "p": [
         0.0,
@@ -20559,7 +21303,12 @@
         0.047,
         0.037,
         -0.014
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "40203040",
+      "group": "Financial Services",
+      "industry": "Capital Markets",
+      "subIndustry": "Financial Exchanges & Data"
     },
     {
       "t": "CAI",
@@ -20571,7 +21320,7 @@
       "r6": 0.0036,
       "r12": -0.3347,
       "si": -0.4236,
-      "sec": "Healthcare",
+      "sec": "Health Care",
       "tier": "$15 and up",
       "p": [
         0.0,
@@ -20695,7 +21444,12 @@
         0.04,
         0.022,
         -0.022
-      ]
+      ],
+      "classification": "EODHD",
+      "gics": "35203010",
+      "group": "Pharmaceuticals, Biotechnology & Life Sciences",
+      "industry": "Life Sciences Tools & Services",
+      "subIndustry": "Life Sciences Tools & Services"
     }
   ],
   "dist": [
