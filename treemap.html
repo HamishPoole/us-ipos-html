@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>US IPO tracker · GICS Treemap</title>
+    <link rel="stylesheet" href="./assets/base.css" />
+    <link rel="stylesheet" href="./assets/treemap.css" />
+  </head>
+  <body>
+    <main>
+      <nav class="nav">
+        <a href="index.html">Overview</a
+        ><a href="successful.html">Successful IPOs</a
+        ><a href="index.html?view=unsuccessful">Unsuccessful IPOs</a
+        ><a class="on" aria-current="page" href="treemap.html">GICS Treemap</a>
+      </nav>
+      <div class="top">
+        <div>
+          <div class="eyebrow" id="asOf"></div>
+          <h1>GICS Treemap</h1>
+          <p class="lede">
+            Area shows IPO count. Colour shows the median return from the
+            listing-day close. Select a tile to explore its companies.
+          </p>
+        </div>
+        <button class="theme" id="theme">Theme</button>
+      </div>
+      <section class="card">
+        <div class="head">
+          <nav aria-label="GICS path" id="trail"></nav>
+          <div class="filters">
+            <select aria-label="Listing year" id="year">
+              <option value="">All years</option>
+            </select>
+            <select aria-label="Return period" id="period">
+              <option value="si">Since IPO</option>
+              <option value="r1">1 month</option>
+              <option value="r3">3 months</option>
+              <option value="r6">6 months</option>
+              <option value="r12">1 year</option>
+            </select>
+          </div>
+        </div>
+        <div class="head">
+          <p class="sub" id="summary" aria-live="polite"></p>
+          <div class="scale">−50% <i></i> +50% <span></span> No data</div>
+        </div>
+        <div id="map"></div>
+        <p class="sub" id="detail"></p>
+      </section>
+      <section class="card">
+        <div class="head">
+          <h2 id="heading">Sectors</h2>
+          <input
+            type="search"
+            id="search"
+            placeholder="Find a group or ticker"
+            aria-label="Find a group or ticker"
+          />
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Group</th>
+                <th>IPOs</th>
+                <th>With returns</th>
+                <th>Median return</th>
+              </tr>
+            </thead>
+            <tbody id="groups"></tbody>
+          </table>
+        </div>
+        <p class="sub" id="coverage"></p>
+      </section>
+    </main>
+    <script type="module" src="./frontend/treemap.ts"></script>
+  </body>
+</html>

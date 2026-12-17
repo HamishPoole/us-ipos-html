@@ -72,7 +72,7 @@ const byT = Object.fromEntries(rows.map((r) => [r.t, r]));
 $("#built").textContent = D.built;
 $("#lede").textContent = unsuccessful
   ? `These IPOs closed at or below their listing-day close six months later. The comparison includes only IPOs with both closes available through ${D.cutoff}.`
-  : `Daily closes through ${D.cutoff} for ${fmtN(rows.length)} US operating-company IPOs listed since ${D.first}. Every change is measured from the listing-day close, so it shows what a buyer at the first close would have made. Dividends excluded.`;
+  : `Daily closes through ${D.cutoff} for ${fmtN(rows.length)} US listings listed since ${D.first}. Every change is measured from the listing-day close, so it shows what a buyer at the first close would have made. Dividends excluded.`;
 const above = used.filter((r) => r.r6 > 0).length;
 const oneYear = used.filter((r) => Number.isFinite(r.r12));
 const recovered = oneYear.filter((r) => r.r12 != null && r.r12 > 0).length;
@@ -133,11 +133,29 @@ $("#foot").textContent =
   "Prices: IBKR regular-session daily bars. Horizon change = close on the last NYSE session on or before the anniversary ÷ listing-day close − 1. ETFs, notes, rights, warrants and spin-offs excluded; one IPO with a broken price series (ACDC) excluded. Delisted issuers often lack histories, so early and long-horizon figures are likely too favourable. A snapshot, not a live feed.";
 
 // ---------- path chart
-const pickable = rows.filter((r) => r.p);
+const pickable = rows.filter((r) => r.p).sort((a, b) => b.d.localeCompare(a.d));
 $("#tickers").innerHTML = pickable
   .map((r) => `<option value="${esc(r.t)}">${esc(r.c)}</option>`)
   .join("");
-let selected = used.slice().sort((a, b) => (a.d < b.d ? 1 : -1))[0].t;
+const requested = new URLSearchParams(location.search).get("ticker");
+let selected = pickable.find((r) => r.t === requested)?.t ?? pickable[0].t;
+$("#recent").hidden = unsuccessful;
+if (!unsuccessful) {
+  for (const row of pickable.slice(0, 12)) {
+    const button = document.createElement("button");
+    button.dataset.t = row.t;
+    button.title = row.c;
+    button.innerHTML = `<small>${esc(row.d)}</small><strong>${esc(row.t)}</strong><span>${pct(row.si)}</span>`;
+    button.addEventListener("click", () => selectIPO(row));
+    $("#recentList").append(button);
+  }
+}
+function selectIPO(row: Row) {
+  selected = row.t;
+  $("#pick").value = row.t;
+  drawPath();
+  markSel();
+}
 function lineChart(
   host: Element,
   {
@@ -283,6 +301,14 @@ function lineChart(
   });
 }
 function drawPath() {
+  document
+    .querySelectorAll<HTMLElement>("#recentList button")
+    .forEach((button) =>
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.t === selected),
+      ),
+    );
   const sel = byT[selected],
     sp = sel && sel.p ? sel.p : [];
   const vals = [...D.q25, ...D.q75, ...sp].filter((v) => v != null);
@@ -302,15 +328,13 @@ function drawPath() {
       `${sw("--s2")}<span class="k">Median</span> ${pct(D.med[i])}<br><span class="k">Middle half</span> ${pct(D.q25[i])} to ${pct(D.q75[i])}<br><span class="k">IPOs with a close</span> ${D.cnt[i]}`,
   });
   $("#pathLegend").innerHTML =
-    `<span><i style="background:${css("--s1")}"></i>${esc(selected)} · ${esc(sel.c)} · 6M ${pct(sel.r6)}</span><span><i style="background:${css("--s2")}"></i>Median</span><span><i class="band"></i>Middle half (25th–75th percentile)</span>`;
+    `<span><i style="background:${css("--s1")}"></i>${esc(selected)} · ${esc(sel.c)} · ${sel.d} · ${sel.r6 == null ? "Since IPO " + pct(sel.si) : "6M " + pct(sel.r6)}</span><span><i style="background:${css("--s2")}"></i>Median</span><span><i class="band"></i>Middle half (25th–75th percentile)</span>`;
 }
 $("#pick").addEventListener("change", (e) => {
   const v = $("#pick").value.trim().toUpperCase();
   const h = byT[v] || pickable.find((r) => r.c.toUpperCase().includes(v));
   if (h && h.p) {
-    selected = h.t;
-    drawPath();
-    markSel();
+    selectIPO(h);
   }
 });
 
@@ -662,10 +686,7 @@ $("#tbl tbody").addEventListener("click", (e) => {
   if (!tr) return;
   const r = byT[(tr as HTMLElement).dataset.t!];
   if (r && r.p) {
-    selected = r.t;
-    $("#pick").value = r.t;
-    drawPath();
-    markSel();
+    selectIPO(r);
     $("#path").scrollIntoView({ behavior: "smooth", block: "center" });
   }
 });
@@ -684,6 +705,10 @@ function drawAll() {
   drawHit();
   dotPlot($("#hz"), D.horizons, { metric: "change" });
   drawSplits();
+}
+if (requested && byT[requested]) {
+  $("#q").value = requested;
+  if (byT[requested].p) $("#pick").value = requested;
 }
 drawAll();
 render();

@@ -1,6 +1,9 @@
 """Import the paired offline snapshots produced by build_ipo_tracker_claude.py."""
 import json
 import random
+from datetime import datetime
+from tempfile import TemporaryDirectory
+import fcntl
 import re
 from statistics import mean, median, quantiles
 import sys
@@ -24,10 +27,14 @@ if (tracker["cutoff"] != winners["cutoff"] or len(eligible) != winners["kpi"]["n
     raise ValueError("The two reports have different comparison cohorts or cutoff dates")
 # A symbol can be reused. Require an explicit listing match before publishing.
 gics = json.loads((root / "data/gics.json").read_text())
+pending = set()
 for row in tracker["rows"] + winners["table"]:
     key = f"{row['t']}@{row['d']}"
     if key not in gics["listings"]:
-        raise ValueError(f"Add an issuer classification for {key} in data/gics.json")
+        pending.add(key)
+        row.update(sec="Awaiting classification", group="", industry="", subIndustry="",
+                   gics="", classification="Pending")
+        continue
     listing = gics["listings"][key]
     code = listing["code"]
     row["c"] = listing["issuer"]
@@ -74,5 +81,26 @@ for row in eligible:
 winners["offerPrices"] = [prices[p] for p in sorted(prices)]
 winners["profile"] = [group for group in winners["profile"] if group["title"] != "Offer price"]
 
-for name, data in [("tracker", tracker), ("winners", winners)]:
-    (root / "data" / f"{name}.json").write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+output = root / "data"
+with TemporaryDirectory(dir=output) as tmp, Path(__file__).open() as lock:
+    stage = Path(tmp)
+    for name, data in [("tracker", tracker), ("winners", winners)]:
+        (stage / f"{name}.json").write_text(json.dumps(data, indent=2, allow_nan=False) + "\n")
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    current = output / "tracker.json"
+    if current.exists():
+        previous = json.loads(current.read_text())
+        def cutoff(snapshot):
+            return datetime.strptime(snapshot["cutoff"], "%d %b %Y")
+        if cutoff(tracker) < cutoff(previous):
+            raise ValueError("Incoming prices are older than the dashboard snapshot")
+        keys = {(r["t"], r["d"]) for r in tracker["rows"]}
+        missing = [(r["t"], r["d"]) for r in previous["rows"] if (r["t"], r["d"]) not in keys]
+        if missing:
+            raise ValueError(f"Refresh would discard listings: {missing}")
+    for path in stage.glob("*.json"):
+        path.replace(output / path.name)
+print(f'{len(tracker["rows"])} listings through {max(r["d"] for r in tracker["rows"])}, '
+      f'prices through {tracker["cutoff"]}, {len(eligible)} six-month comparisons')
+if pending:
+    print("Pending GICS:", ", ".join(sorted(pending)))

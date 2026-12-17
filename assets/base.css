@@ -482,3 +482,33 @@ td.co {
 .gics small {
   color: var(--ink2);
 }
+#recentList {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 3px 3px 8px;
+}
+#recentList button {
+  display: grid;
+  text-align: left;
+  gap: 3px;
+  min-width: 124px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+}
+#recentList button[aria-pressed="true"],
+#recentList button:hover {
+  border-color: var(--s1);
+  background: var(--band);
+}
+#recentList small {
+  color: var(--ink2);
+}
+#recent a {
+  color: var(--pos-text);
+}

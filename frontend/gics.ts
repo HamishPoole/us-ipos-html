@@ -59,7 +59,7 @@ export function listingFilter(rows: Listing[], render: () => void) {
 }
 
 export function sectorCell(row: Listing) {
-  if (!row.gics) return '<td class="l na">Ineligible (shell)</td>';
+  if (!row.gics) return `<td class="l na">${esc(row.sec)}</td>`;
   const hierarchy = levels
     .map(([key, label], index) => {
       const code = row.gics.slice(0, 2 * (index + 1));

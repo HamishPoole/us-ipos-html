@@ -10,6 +10,11 @@ import successful from "../data/winners.json" with { type: "json" };
 test("classification hierarchy matches every issuer and IPO date", () => {
   for (const row of [...snapshot.rows, ...successful.table]) {
     const listing = gics.listings[row.t + "@" + row.d];
+    if (!listing) {
+      assert.equal(row.classification, "Pending");
+      assert.equal(row.gics, "");
+      continue;
+    }
     assert.equal(row.c, listing.issuer);
     assert.equal(row.classification, listing.source);
     if (listing.source === "Shell") {
@@ -116,5 +121,39 @@ test("dashboard navigation, cohorts and interactive charts", async (t) => {
   assert.equal(await page.locator("#path svg").count(), 1);
   await page.getByRole("link", { name: "Overview" }).click();
   await checkCount(snapshot.rows.length);
+  const latest = snapshot.rows
+    .filter((r) => r.p)
+    .sort((a, b) => b.d.localeCompare(a.d))[0];
+  assert.ok(latest.d > snapshot.rows.find((r) => r.t === "SPCX").d);
+  assert.equal(
+    await page.locator("#recentList button").first().getAttribute("data-t"),
+    latest.t,
+  );
+  await page.locator("#recentList button").nth(1).click();
+  assert.ok(await page.locator("#pick").inputValue());
+  await page.getByRole("link", { name: "GICS Treemap" }).click();
+  await page.locator(".tile").first().waitFor();
+  assert.equal(
+    await page.locator(".tile").count(),
+    new Set(snapshot.rows.filter((r) => r.gics).map((r) => r.sec)).size,
+  );
+  await page.selectOption("#period", "r6");
+  assert.match(
+    await page.locator("#summary").innerText(),
+    new RegExp(eligible.filter((r) => r.gics).length + " with returns"),
+  );
+  const issuer = snapshot.rows.find((r) => r.t === "SPCX");
+  await page.selectOption("#year", String(issuer.y));
+  for (const n of [2, 4, 6, 8]) {
+    await page
+      .locator('#groups a[href="#' + issuer.gics.slice(0, n) + '"]')
+      .click();
+  }
+  await page.getByRole("heading", { name: "Companies", exact: true }).waitFor();
+  await page.locator("#search").fill(issuer.t);
+  assert.equal(await page.locator("#groups a").count(), 1);
+  await page.locator("#groups a").first().click();
+  await page.locator("#path svg").waitFor();
+  assert.equal(await page.locator("#pick").inputValue(), issuer.t);
   assert.deepEqual(errors, []);
 });
