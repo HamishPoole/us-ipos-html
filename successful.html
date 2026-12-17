@@ -52,6 +52,42 @@
 
       <h2 style="margin: 32px 0 0">Who became a winner</h2>
       <p class="sub" id="profSub"></p>
+      <section class="card">
+        <div class="head">
+          <div>
+            <h2>Offer price and six-month win rate</h2>
+            <p class="sub">
+              Each dot shows the win rate at one offer price. Larger dots
+              represent more IPOs.
+            </p>
+          </div>
+          <label
+            >Smoothing
+            <select id="smoothing">
+              <option value="0.10">Narrow</option>
+              <option value="0.15" selected>Medium</option>
+              <option value="0.20">Wide</option>
+            </select>
+          </label>
+        </div>
+        <div class="legend">
+          <span><i style="background: var(--s1)"></i>Local win rate</span>
+          <span><i class="band"></i>Approx. 95% interval</span>
+          <span><i style="background: var(--s2)"></i>Estimated peak</span>
+        </div>
+        <div class="chart" id="offerChart"></div>
+        <p id="offerPeak" class="take" aria-live="polite"></p>
+        <details class="sub">
+          <summary>How to read the estimates</summary>
+          The horizontal axis uses a logarithmic scale. Nearby offers receive
+          Gaussian weights on log price, with bandwidths of 0.10, 0.15 or 0.20.
+          The line connects observed prices with at least 30 effective
+          observations. The band shows pointwise Wilson intervals using
+          effective sample size. The highlighted price has the highest eligible
+          smoothed rate. Selection and smoothing add uncertainty, so nearby
+          prices may perform similarly.
+        </details>
+      </section>
       <div class="grid2" id="profile"></div>
 
       <div class="grid2">

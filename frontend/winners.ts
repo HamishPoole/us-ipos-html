@@ -1,3 +1,4 @@
+import { drawOfferPrices } from "./offer-prices";
 import { $, css, pct, share, esc, el, niceTicks, tipFor, sw } from "./charts";
 import snapshotUrl from "../data/winners.json?url";
 const response = await fetch(snapshotUrl);
@@ -532,7 +533,12 @@ $("#theme").addEventListener("click", () => {
   r.dataset.theme = dark ? "light" : "dark";
   drawAll();
 });
+function drawOffers() {
+  drawOfferPrices(D.offerPrices, K.base, Number($("#smoothing").value));
+}
+$("#smoothing").addEventListener("change", drawOffers);
 function drawAll() {
+  drawOffers();
   drawPaths();
   drawProfile();
   drawHeat();

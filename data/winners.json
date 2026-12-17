@@ -17,32 +17,6 @@
   },
   "profile": [
     {
-      "title": "Offer price",
-      "rows": [
-        {
-          "b": "Under $5",
-          "n": 197,
-          "w": 33,
-          "rate": 0.16751269035532995,
-          "lift": 0.6802373439429277
-        },
-        {
-          "b": "$5 to $15",
-          "n": 154,
-          "w": 35,
-          "rate": 0.22727272727272727,
-          "lift": 0.9229115479115478
-        },
-        {
-          "b": "$15 and up",
-          "n": 250,
-          "w": 80,
-          "rate": 0.32,
-          "lift": 1.2994594594594595
-        }
-      ]
-    },
-    {
       "title": "Listing-day trading",
       "rows": [
         {
@@ -21023,5 +20997,487 @@
     41,
     53,
     116
+  ],
+  "offerPrices": [
+    {
+      "price": 3.0,
+      "wins": 0,
+      "count": 2
+    },
+    {
+      "price": 3.25,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 4.0,
+      "wins": 28,
+      "count": 171
+    },
+    {
+      "price": 4.1,
+      "wins": 1,
+      "count": 1
+    },
+    {
+      "price": 4.13,
+      "wins": 1,
+      "count": 4
+    },
+    {
+      "price": 4.15,
+      "wins": 0,
+      "count": 3
+    },
+    {
+      "price": 4.2,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 4.25,
+      "wins": 0,
+      "count": 3
+    },
+    {
+      "price": 4.3,
+      "wins": 1,
+      "count": 1
+    },
+    {
+      "price": 4.35,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 4.38,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 4.5,
+      "wins": 2,
+      "count": 6
+    },
+    {
+      "price": 4.75,
+      "wins": 0,
+      "count": 2
+    },
+    {
+      "price": 5.0,
+      "wins": 10,
+      "count": 48
+    },
+    {
+      "price": 5.25,
+      "wins": 0,
+      "count": 2
+    },
+    {
+      "price": 5.5,
+      "wins": 0,
+      "count": 2
+    },
+    {
+      "price": 5.75,
+      "wins": 0,
+      "count": 2
+    },
+    {
+      "price": 5.8,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 6.0,
+      "wins": 1,
+      "count": 16
+    },
+    {
+      "price": 6.2,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 6.5,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 6.8,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 7.0,
+      "wins": 1,
+      "count": 6
+    },
+    {
+      "price": 7.5,
+      "wins": 1,
+      "count": 3
+    },
+    {
+      "price": 7.75,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 7.8,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 8.0,
+      "wins": 1,
+      "count": 7
+    },
+    {
+      "price": 8.13,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 8.5,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 9.0,
+      "wins": 2,
+      "count": 7
+    },
+    {
+      "price": 10.0,
+      "wins": 4,
+      "count": 10
+    },
+    {
+      "price": 10.5,
+      "wins": 1,
+      "count": 1
+    },
+    {
+      "price": 11.0,
+      "wins": 1,
+      "count": 4
+    },
+    {
+      "price": 11.5,
+      "wins": 0,
+      "count": 3
+    },
+    {
+      "price": 11.75,
+      "wins": 1,
+      "count": 1
+    },
+    {
+      "price": 12.0,
+      "wins": 2,
+      "count": 13
+    },
+    {
+      "price": 12.5,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 12.8,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 13.0,
+      "wins": 5,
+      "count": 8
+    },
+    {
+      "price": 13.5,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 14.0,
+      "wins": 3,
+      "count": 8
+    },
+    {
+      "price": 14.5,
+      "wins": 1,
+      "count": 1
+    },
+    {
+      "price": 14.6,
+      "wins": 1,
+      "count": 1
+    },
+    {
+      "price": 15.0,
+      "wins": 6,
+      "count": 19
+    },
+    {
+      "price": 15.5,
+      "wins": 0,
+      "count": 2
+    },
+    {
+      "price": 16.0,
+      "wins": 8,
+      "count": 26
+    },
+    {
+      "price": 16.45,
+      "wins": 1,
+      "count": 1
+    },
+    {
+      "price": 16.5,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 17.0,
+      "wins": 9,
+      "count": 21
+    },
+    {
+      "price": 17.25,
+      "wins": 1,
+      "count": 1
+    },
+    {
+      "price": 17.5,
+      "wins": 1,
+      "count": 1
+    },
+    {
+      "price": 18.0,
+      "wins": 7,
+      "count": 24
+    },
+    {
+      "price": 18.5,
+      "wins": 0,
+      "count": 2
+    },
+    {
+      "price": 18.65,
+      "wins": 1,
+      "count": 1
+    },
+    {
+      "price": 19.0,
+      "wins": 5,
+      "count": 15
+    },
+    {
+      "price": 19.5,
+      "wins": 1,
+      "count": 1
+    },
+    {
+      "price": 19.56,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 20.0,
+      "wins": 7,
+      "count": 18
+    },
+    {
+      "price": 21.0,
+      "wins": 4,
+      "count": 16
+    },
+    {
+      "price": 21.5,
+      "wins": 1,
+      "count": 2
+    },
+    {
+      "price": 22.0,
+      "wins": 2,
+      "count": 7
+    },
+    {
+      "price": 23.0,
+      "wins": 2,
+      "count": 7
+    },
+    {
+      "price": 23.5,
+      "wins": 1,
+      "count": 2
+    },
+    {
+      "price": 24.0,
+      "wins": 3,
+      "count": 11
+    },
+    {
+      "price": 24.5,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 25.0,
+      "wins": 1,
+      "count": 6
+    },
+    {
+      "price": 26.0,
+      "wins": 0,
+      "count": 2
+    },
+    {
+      "price": 26.16,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 27.0,
+      "wins": 1,
+      "count": 8
+    },
+    {
+      "price": 28.0,
+      "wins": 4,
+      "count": 9
+    },
+    {
+      "price": 29.0,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 29.5,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 30.0,
+      "wins": 2,
+      "count": 4
+    },
+    {
+      "price": 31.0,
+      "wins": 2,
+      "count": 3
+    },
+    {
+      "price": 32.0,
+      "wins": 2,
+      "count": 3
+    },
+    {
+      "price": 33.0,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 34.0,
+      "wins": 1,
+      "count": 3
+    },
+    {
+      "price": 35.0,
+      "wins": 0,
+      "count": 2
+    },
+    {
+      "price": 36.0,
+      "wins": 0,
+      "count": 2
+    },
+    {
+      "price": 37.0,
+      "wins": 1,
+      "count": 2
+    },
+    {
+      "price": 40.0,
+      "wins": 1,
+      "count": 4
+    },
+    {
+      "price": 41.0,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 43.0,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 45.0,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 46.0,
+      "wins": 1,
+      "count": 2
+    },
+    {
+      "price": 47.0,
+      "wins": 1,
+      "count": 1
+    },
+    {
+      "price": 50.0,
+      "wins": 1,
+      "count": 1
+    },
+    {
+      "price": 51.0,
+      "wins": 1,
+      "count": 1
+    },
+    {
+      "price": 52.0,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 60.0,
+      "wins": 0,
+      "count": 2
+    },
+    {
+      "price": 65.0,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 71.0,
+      "wins": 1,
+      "count": 1
+    },
+    {
+      "price": 78.0,
+      "wins": 0,
+      "count": 2
+    },
+    {
+      "price": 88.0,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 135.0,
+      "wins": 0,
+      "count": 1
+    },
+    {
+      "price": 185.0,
+      "wins": 0,
+      "count": 1
+    }
   ]
 }

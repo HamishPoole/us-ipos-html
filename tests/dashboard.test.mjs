@@ -29,6 +29,21 @@ test("dashboard navigation, cohorts and interactive charts", async (t) => {
     .getByRole("link", { name: "Successful IPOs", exact: true })
     .click();
   await checkCount(winners.length);
+  const prices = new Set(
+    eligible.map((r) => r.of).filter((price) => price > 0),
+  );
+  assert.equal(
+    await page.locator("#offerChart circle[fill-opacity]").count(),
+    prices.size,
+  );
+  const peak = page.locator("#offerPeak");
+  const medium = await peak.innerText();
+  console.log(medium);
+  assert.match(medium, /95% interval/);
+  await page.selectOption("#smoothing", "0.10");
+  assert.notEqual(await peak.innerText(), medium);
+  await page.selectOption("#smoothing", "0.15");
+  assert.equal(await peak.innerText(), medium);
   await page.getByRole("link", { name: "Unsuccessful IPOs" }).click();
   const unsuccessful = eligible.filter((r) => r.r6 <= 0);
   await checkCount(unsuccessful.length);
