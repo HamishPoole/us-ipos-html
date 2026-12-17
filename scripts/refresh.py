@@ -1,4 +1,5 @@
 """Build the dashboard from local ibkr_db archives without running the downloader."""
+
 import argparse
 from datetime import date
 from pathlib import Path
@@ -33,8 +34,15 @@ with TemporaryDirectory() as tmp:
     pipeline.HTML2 = stage / "US_IPO_Winners_Claude.html"
     screen, bars, days, cutoff, zero_volume = pipeline.load()
     chosen, other, aliases = pipeline.select_series(screen, bars)
-    summary, paths = pipeline.summarise(screen, chosen, other, aliases, days, cutoff, zero_volume)
+    summary, paths = pipeline.summarise(
+        screen, chosen, other, aliases, days, cutoff, zero_volume
+    )
     listings = pipeline.analyse(summary)
     pipeline.build_html(listings, paths, pipeline.stats(listings, paths), cutoff)
     pipeline.build_html2(listings, paths, cutoff)
-    subprocess.run([sys.executable, project / "scripts/import-reports.py", stage], check=True)
+    from research import build
+
+    build(source, stage, listings, chosen, days, cutoff)
+    subprocess.run(
+        [sys.executable, project / "scripts/import-reports.py", stage], check=True
+    )

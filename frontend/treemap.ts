@@ -1,3 +1,21 @@
+import researchUrl from "../data/research.json?url";
+import { enrich, outcome, numeric, type Dataset } from "./research-model";
+let evidence: Dataset | undefined;
+function observation(row: Row, metric: string) {
+  if (metric === "concentration") return 1;
+  if (row.t === "ACDC") return null;
+  if (metric === "r6" && !row.u) return null;
+  if (["r1", "r3", "r6", "r12", "r36", "si"].includes(metric))
+    return row[metric as "r1" | "r3" | "r6" | "r12" | "r36" | "si"];
+  const e = evidence?.rows[row.t + "@" + row.d];
+  if (!e || !evidence) return null;
+  const item = enrich(row, e, evidence.monthly);
+  if (metric === "margin") return item.margin;
+  if (metric === "revision") return item.revision;
+  if (metric === "excess")
+    return outcome(item, 2, "First close", "Market excess");
+  return metric === "pop" ? e.pop : e.r60;
+}
 import { $, esc, median, pct } from "./charts";
 import snapshotUrl from "../data/tracker.json?url";
 
@@ -36,7 +54,7 @@ function colour(value: number | null) {
 }
 
 function describe(group: Group) {
-  return `${group.name} · ${group.rows.length} IPOs · ${group.count} with returns · Median ${pct(group.value)}`;
+  return `${group.name} · ${group.rows.length} IPOs · ${group.count} with data · ${pct(group.value)}`;
 }
 
 // Partition at the nearest half-weight along the longer side of each rectangle.
@@ -129,7 +147,16 @@ function render() {
   $("#trail").innerHTML = trail.join(" › ");
   $("#heading").textContent = headings[depth];
   const year = $("#year").value;
-  const period = $("#period").value as "si" | "r1" | "r3" | "r6" | "r12";
+  const period = $("#period").value;
+  const isReturn = !["margin", "revision", "concentration"].includes(period);
+  $("#withData").textContent = isReturn ? "With returns" : "With data";
+  $("#measure").textContent =
+    period === "concentration"
+      ? "Share of listings"
+      : isReturn
+        ? "Median return"
+        : "Median";
+
   const rows = classified.filter(
     (r) => r.gics.startsWith(prefix) && (!year || String(r.y) === year),
   );
@@ -140,12 +167,10 @@ function render() {
     bucket.push(row);
     buckets.set(code, bucket);
   }
+  const totalRows = rows.length;
   groups = Array.from(buckets, ([code, rows]) => {
     const first = rows[0];
-    const values = rows
-      .filter((r) => r.t !== "ACDC" && (period !== "r6" || r.u))
-      .map((r) => r[period])
-      .filter((v) => v !== null);
+    const values = rows.map((r) => observation(r, period)).filter(numeric);
     const name = depth === 4 ? first.t + " · " + first.c : first[levels[depth]];
     const href =
       depth === 4
@@ -159,13 +184,14 @@ function render() {
       rows,
       href,
       count: values.length,
-      value: median(values),
+      value:
+        period === "concentration" ? rows.length / totalRows : median(values),
     };
   }).sort(
     (a, b) => b.rows.length - a.rows.length || a.name.localeCompare(b.name),
   );
   $("#summary").textContent =
-    `${rows.length} IPOs · ${groups.reduce((n, g) => n + g.count, 0)} with returns · ${groups.length} ${headings[depth].toLowerCase()}`;
+    `${rows.length} IPOs · ${groups.reduce((n, g) => n + g.count, 0)} with ${isReturn ? "returns" : "data"} · ${groups.length} ${headings[depth].toLowerCase()}`;
   $("#detail").textContent = rows.length
     ? "Use the list below to open smaller tiles."
     : "No IPOs in this year. Choose another year or return to all sectors.";
@@ -179,7 +205,20 @@ $("#theme").onclick = () => {
     getComputedStyle(root).colorScheme === "dark" ? "light" : "dark";
 };
 $("#year").onchange = render;
-$("#period").onchange = render;
+$("#period").onchange = async () => {
+  if (
+    !evidence &&
+    ["r60", "pop", "revision", "margin", "excess"].includes($("#period").value)
+  ) {
+    const response = await fetch(researchUrl);
+    if (!response.ok) {
+      $("#detail").textContent = "Unable to load research data";
+      return;
+    }
+    evidence = await response.json();
+  }
+  render();
+};
 $("#search").oninput = showList;
 window.addEventListener("hashchange", render);
 new ResizeObserver(draw).observe($("#map"));

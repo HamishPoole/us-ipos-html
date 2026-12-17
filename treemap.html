@@ -20,12 +20,22 @@
           <div class="eyebrow" id="asOf"></div>
           <h1>GICS Treemap</h1>
           <p class="lede">
-            Area shows IPO count. Colour shows the median return from the
-            listing-day close. Select a tile to explore its companies.
+            Area shows IPO count. Colour shows the median selected measure.
+            Select a tile to explore its companies.
           </p>
         </div>
         <button class="theme" id="theme">Theme</button>
       </div>
+      <details id="research" class="card">
+        <summary>
+          IPO research
+          <small
+            >Factor Explorer · Pricing · Fundamentals · Market cycles</small
+          >
+        </summary>
+        <div class="research-body">Loading research…</div>
+      </details>
+      <script type="module" src="./frontend/explorer.ts"></script>
       <section class="card">
         <div class="head">
           <nav aria-label="GICS path" id="trail"></nav>
@@ -39,6 +49,13 @@
               <option value="r3">3 months</option>
               <option value="r6">6 months</option>
               <option value="r12">1 year</option>
+              <option value="r36">3 years</option>
+              <option value="r60">5 years</option>
+              <option value="pop">First-day return</option>
+              <option value="revision">Price revision</option>
+              <option value="margin">Operating margin</option>
+              <option value="excess">6M market excess</option>
+              <option value="concentration">Share of listings</option>
             </select>
           </div>
         </div>
@@ -65,8 +82,8 @@
               <tr>
                 <th>Group</th>
                 <th>IPOs</th>
-                <th>With returns</th>
-                <th>Median return</th>
+                <th id="withData">With returns</th>
+                <th id="measure">Median return</th>
               </tr>
             </thead>
             <tbody id="groups"></tbody>
