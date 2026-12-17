@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>US IPO tracker</title>
+    <link rel="stylesheet" href="./assets/base.css" />
+  </head>
+  <body>
+    <main>
+      <nav class="nav">
+        <a class="on" href="index.html">Overview</a
+        ><a href="successful.html">Successful IPOs</a
+        ><a id="unsuccessful" href="index.html?view=unsuccessful"
+          >Unsuccessful IPOs</a
+        >
+      </nav>
+      <div class="top">
+        <div>
+          <div class="eyebrow">
+            US equities · IPO research · <span id="built"></span>
+          </div>
+          <h1>US IPO tracker</h1>
+          <p class="lede" id="lede"></p>
+        </div>
+        <button
+          class="theme"
+          id="theme"
+          type="button"
+          aria-label="Toggle colour theme"
+        >
+          Theme
+        </button>
+      </div>
+
+      <section
+        class="card kpis"
+        id="kpis"
+        aria-label="Headline figures"
+      ></section>
+
+      <section class="card">
+        <div class="head">
+          <div>
+            <h2>Price path after listing</h2>
+            <p class="sub">
+              Change from the listing-day close over the first 120 trading
+              sessions. Pick an IPO to compare it with the median.
+            </p>
+          </div>
+          <input
+            id="pick"
+            list="tickers"
+            placeholder="Ticker or company"
+            aria-label="Choose an IPO"
+            autocomplete="off"
+            size="22"
+          />
+          <datalist id="tickers"></datalist>
+        </div>
+        <div class="legend" id="pathLegend"></div>
+        <div class="chart" id="path"></div>
+      </section>
+
+      <div id="overviewStats">
+        <div class="grid2">
+          <section class="card">
+            <h2>Returns by horizon</h2>
+            <p class="sub">
+              Median change from the listing-day close, with 90% interval
+            </p>
+            <div class="chart" id="hz"></div>
+          </section>
+          <section class="card">
+            <h2>Share still above the listing-day close</h2>
+            <p class="sub">
+              IPOs in the six-month comparison, by trading session
+            </p>
+            <div class="chart" id="hit"></div>
+          </section>
+        </div>
+
+        <h2 style="margin: 32px 0 0">What separated the better IPOs</h2>
+        <p class="sub">
+          Median six-month change by group. Lines show 90% bootstrap intervals;
+          overlapping lines mean the gap may be noise.
+        </p>
+        <div class="grid2" id="splits"></div>
+      </div>
+
+      <section class="card">
+        <div class="head">
+          <div>
+            <h2 id="tableTitle">All IPOs</h2>
+            <p class="sub">
+              Click a row to plot it above. Click a heading to sort.
+            </p>
+          </div>
+          <span class="count" id="count"></span>
+        </div>
+        <div class="filters">
+          <input
+            type="search"
+            id="q"
+            placeholder="Search ticker or company"
+            aria-label="Search"
+          />
+          <select id="fYear" aria-label="Year">
+            <option value="">All years</option>
+          </select>
+          <select id="fTier" aria-label="Offer price">
+            <option value="">All offer prices</option>
+          </select>
+          <select id="fSec" aria-label="Sector">
+            <option value="">All sectors</option>
+          </select>
+        </div>
+        <div class="scroll">
+          <table id="tbl">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+      <p class="note" id="foot"></p>
+    </main>
+    <script type="module" src="./frontend/tracker.ts"></script>
+  </body>
+</html>
