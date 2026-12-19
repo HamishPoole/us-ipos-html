@@ -628,6 +628,24 @@ function rank(session: number) {
 }
 const sessionName = (n: number) =>
   n ? `${n} trading sessions` : "the listing day";
+// Each button steps one place further down its end of the ranking per click,
+// wrapping round at the end; changing the session starts both over.
+const steps = { under: 0, over: 0 };
+const ordinal = (n: number) =>
+  n +
+  (n % 100 >= 11 && n % 100 <= 13
+    ? "th"
+    : (["th", "st", "nd", "rd"][n % 10] ?? "th"));
+function resetSteps() {
+  steps.under = steps.over = 0;
+  document
+    .querySelectorAll<HTMLElement>(".jump-btn small")
+    .forEach((small) => (small.textContent = small.dataset.first!));
+}
+document
+  .querySelectorAll<HTMLElement>(".jump-btn small")
+  .forEach((small) => (small.dataset.first = small.textContent!));
+$("#jumpSession").addEventListener("change", resetSteps);
 const percent = (v: number) =>
   (v < 0 ? "−" : "") +
   Math.abs(v * 100).toLocaleString("en-US", { maximumFractionDigits: 1 }) +
@@ -649,8 +667,16 @@ async function jump(direction: "under" | "over") {
     status.textContent = `Too few IPOs have operating income, a balance sheet and a market value after ${sessionName(session)}. Try a later session.`;
     return;
   }
-  const pick = direction === "under" ? ranked[0] : ranked[ranked.length - 1];
-  const n = ranked.length;
+  const n = ranked.length,
+    step = steps[direction] % n,
+    place = step + 1;
+  steps[direction] = step + 1;
+  const pick = direction === "under" ? ranked[step] : ranked[n - 1 - step];
+  const next = (place % n) + 1;
+  document.querySelector<HTMLElement>(
+    `.jump-btn.${direction} small`,
+  )!.textContent =
+    `Click again for the ${next === 1 ? "most" : ordinal(next) + " most"} ${direction}valued · ${place} of ${n}`;
   selectIPO(byT[pick.row.t]);
   status.textContent = "";
   // The explanation sits above the chart, where the jump lands.
@@ -658,7 +684,7 @@ async function jump(direction: "under" | "over") {
   note.hidden = false;
   note.scrollIntoView({ behavior: "smooth", block: "start" });
   note.innerHTML =
-    `<b>${esc(pick.row.t)}</b> is the most ${direction}valued of ${n} IPOs on Greenblatt's magic formula after ${sessionName(session)}: ` +
+    `<b>${esc(pick.row.t)}</b> is the ${place === 1 ? "" : ordinal(place) + " "}most ${direction}valued of ${n} IPOs on Greenblatt's magic formula after ${sessionName(session)}: ` +
     `earnings yield ${percent(pick.earningsYield)} (rank ${pick.yieldRank} of ${n}) and return on capital ${percent(pick.returnOnCapital)} (rank ${pick.capitalRank} of ${n}). ` +
     `<small>EBIT ${esc(pick.ebitBasis)} · ${esc(pick.balanceBasis)}.</small>`;
 }

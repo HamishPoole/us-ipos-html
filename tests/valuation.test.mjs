@@ -60,6 +60,27 @@ test("magic-formula jumps and company comparisons", async (t) => {
     /earnings yield/,
   );
 
+  // Clicking again steps to the next IPO in the ranking, separately per button.
+  const first = await page.locator("#pick").inputValue();
+  await page.locator(".jump-btn.under").click();
+  await note.filter({ hasText: "2nd most undervalued" }).waitFor();
+  assert.notEqual(await page.locator("#pick").inputValue(), first);
+  assert.match(
+    await page.locator(".jump-btn.under small").innerText(),
+    /Click again for the 3rd most undervalued · 2 of \d+/,
+  );
+  await page.locator(".jump-btn.over").click();
+  await note.filter({ hasText: "is the most overvalued" }).waitFor();
+  await page.locator(".jump-btn.over").click();
+  await note.filter({ hasText: "2nd most overvalued" }).waitFor();
+  // A new session starts both buttons from the top again.
+  await page.selectOption("#jumpSession", "60");
+  await page.locator(".jump-btn.under").click();
+  await note
+    .filter({ hasText: "is the most undervalued" })
+    .filter({ hasText: "after 60 trading" })
+    .waitFor();
+
   // Company comparisons: small toggles under Compare medians.
   await page.locator("#comparisons summary").click();
   const toggles = page.locator("#companyChoices input");
