@@ -48,11 +48,45 @@
           Theme
         </button>
       </div>
-      <section
-        class="card kpis"
-        id="kpis"
-        aria-label="Headline figures"
-      ></section>
+      <section class="card" id="jump" aria-label="Valuation against peers">
+        <div class="jump-buttons">
+          <button type="button" class="jump-btn under" data-dir="under">
+            Jump to most undervalued
+            <small>Cheapest against its GICS peers</small>
+          </button>
+          <button type="button" class="jump-btn over" data-dir="over">
+            Jump to most overvalued
+            <small>Most expensive against its GICS peers</small>
+          </button>
+        </div>
+        <div class="jump-controls">
+          <label
+            >Compare valuations after
+            <select id="jumpSession">
+              <option value="0">the listing day</option>
+              <option value="5">5 trading sessions</option>
+              <option value="20" selected>20 trading sessions</option>
+              <option value="60">60 trading sessions</option>
+              <option value="120">120 trading sessions</option>
+            </select></label
+          >
+          <details>
+            <summary>How are IPOs ranked?</summary>
+            <p class="sub">
+              Each IPO is compared with peers at the same number of trading
+              sessions after their own listings. Peers come from the narrowest
+              GICS level with at least five that have a valuation ratio. Within
+              that group the ratio with the most peer data is used:
+              price-to-sales, earnings yield (which includes loss-makers) or
+              P/E. The IPO's distance from the peer median, scaled by how widely
+              the peers vary, sets its rank. Ratios come from the dated SEC and
+              prospectus figures in the price chart's hover box. Ratios above
+              1,000× or yields beyond ±200% are treated as data errors.
+            </p>
+          </details>
+        </div>
+        <p id="jumpResult" class="sub" aria-live="polite"></p>
+      </section>
 
       <section id="recent" class="card">
         <div class="head">
@@ -86,6 +120,7 @@
           />
           <datalist id="tickers"></datalist>
         </div>
+        <p id="jumpNote" hidden></p>
         <div id="pathLegend"></div>
         <details id="comparisons">
           <summary>Compare medians <span id="activeCount"></span></summary>
@@ -217,6 +252,11 @@
         <div class="research-body">Loading research…</div>
       </details>
       <script type="module" src="./frontend/explorer.ts"></script>
+      <section
+        class="card kpis"
+        id="kpis"
+        aria-label="Headline figures"
+      ></section>
       <p class="note" id="foot"></p>
     </main>
     <script type="module" src="./frontend/tracker.ts"></script>

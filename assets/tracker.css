@@ -47,12 +47,82 @@
   color: var(--ink);
 }
 
-/* ---------- headline figures, directly under the title */
-.tracker-page .kpis {
-  padding: 14px 0;
+/* ---------- jump to the most under- or overvalued IPO */
+:root {
+  --buy: #1d7a46;
+  --sell: #c2362b;
 }
-.tracker-page .kpi .v {
-  font-size: 26px;
+.jump-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.jump-btn {
+  display: grid;
+  gap: 2px;
+  padding: 16px 20px;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+.jump-btn small {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.92;
+}
+.jump-btn.under {
+  background: var(--buy);
+}
+.jump-btn.over {
+  background: var(--sell);
+}
+.jump-btn:hover {
+  filter: brightness(1.1);
+}
+.jump-btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+.jump-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  align-items: baseline;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.jump-controls select {
+  margin-left: 4px;
+}
+.jump-controls summary {
+  cursor: pointer;
+  color: var(--pos-text);
+}
+.jump-controls details[open] {
+  flex-basis: 100%;
+}
+.jump-controls details p {
+  margin-top: 6px;
+  max-width: 860px;
+}
+#jumpNote {
+  margin: 4px 0 10px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--ink3);
+  background: var(--bg);
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+  scroll-margin-top: 16px;
+}
+#jumpResult:not(:empty) {
+  margin-top: 10px;
+  color: var(--ink);
 }
 
 /* ---------- recent IPOs: every card visible on wide screens */
@@ -151,10 +221,7 @@
     min-width: 112px;
     scroll-snap-align: start;
   }
-  .tracker-page .kpi {
-    padding: 0 14px;
-  }
-  .tracker-page .kpi .v {
-    font-size: 22px;
+  .jump-buttons {
+    grid-template-columns: 1fr;
   }
 }

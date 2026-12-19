@@ -178,6 +178,7 @@ if (!unsuccessful) {
 }
 function selectIPO(row: Row) {
   selected = row.t;
+  $("#jumpNote").hidden = true;
   $("#pick").value = row.t;
   drawPath();
   markSel();
@@ -538,6 +539,60 @@ $("#pick").addEventListener("change", (e) => {
     selectIPO(h);
   }
 });
+
+// ---------- jump to the most under- or overvalued IPO
+// Candidates are this view's IPOs; peers are every IPO with a price path.
+const valuationPool = D.rows.filter((r) => r.p);
+const rankings = new Map<number, ReturnType<typeof rank>>();
+function rank(session: number) {
+  return import("./path-valuation").then((m) =>
+    m.rankValuations(pickable, valuationPool, session),
+  );
+}
+const sessionName = (n: number) =>
+  n ? `${n} trading sessions` : "the listing day";
+async function jump(direction: "under" | "over") {
+  const session = Number($("#jumpSession").value);
+  const status = $("#jumpResult");
+  status.textContent = "Ranking valuations against peers…";
+  if (!rankings.has(session)) rankings.set(session, rank(session));
+  let ranked;
+  try {
+    ranked = await rankings.get(session)!;
+  } catch {
+    rankings.delete(session);
+    status.textContent = "The earnings archive is unavailable. Try again.";
+    return;
+  }
+  const { METRICS } = await import("./path-valuation");
+  if (!ranked.length) {
+    status.textContent = `No IPO has five or more peers with a valuation ratio after ${sessionName(session)}.`;
+    return;
+  }
+  const pick = direction === "under" ? ranked[0] : ranked[ranked.length - 1];
+  const { name, unit } = METRICS[pick.metric];
+  const show = (v: number) =>
+    (v < 0 ? "−" : "") +
+    Math.abs(v).toLocaleString("en-US", { maximumFractionDigits: 1 }) +
+    unit;
+  selectIPO(byT[pick.row.t]);
+  status.textContent = "";
+  // The explanation sits above the chart, where the jump lands.
+  const note = $("#jumpNote");
+  note.hidden = false;
+  note.scrollIntoView({ behavior: "smooth", block: "start" });
+  note.innerHTML =
+    `<b>${esc(pick.row.t)}</b> is the most ${direction}valued of ${ranked.length} IPOs ranked after ${sessionName(session)}: ` +
+    `${name} ${show(pick.value)} against a median of ${show(pick.median)} for ${pick.peers} ${esc(pick.bucket)} peers (${pick.level}).` +
+    (pick.basis ? ` Figures: ${esc(pick.basis)}.` : "");
+}
+document
+  .querySelectorAll<HTMLButtonElement>(".jump-btn")
+  .forEach((button) =>
+    button.addEventListener("click", () =>
+      jump(button.dataset.dir as "under" | "over"),
+    ),
+  );
 
 function drawHit() {
   lineChart($("#hit"), {
