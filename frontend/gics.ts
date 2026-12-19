@@ -71,6 +71,6 @@ export function sectorCell(row: Listing) {
       return `<dt>${label} <code>${esc(code)}</code></dt><dd>${esc(row[key])}</dd>`;
     })
     .join("");
-  return `<td class="l gics"><details><summary>${esc(row.sec)}${row.classification === "Inferred" ? ' <span class="chip">Inferred</span>' : ""}</summary>
+  return `<td class="l gics"><details><summary>${esc(row.sec)}${row.classification === "Inferred" ? ' <span class="chip" title="No vendor classification: sector inferred from the business description">Inferred</span>' : ""}</summary>
     <dl>${hierarchy}</dl><small>Source · ${esc(row.classification)}</small></details></td>`;
 }

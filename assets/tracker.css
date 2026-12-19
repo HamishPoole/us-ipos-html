@@ -323,3 +323,313 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================================
+   Readability pass (see docs/tracker-readability.md). Numbers refer to it.
+   ========================================================================= */
+/* 7, 9–11 */
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+a {
+  text-underline-offset: 2px;
+}
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--s1);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+/* 4–6, 8 */
+.tracker-page .note {
+  font-size: 12.5px;
+  color: var(--ink2);
+}
+.tracker-page p.sub {
+  max-width: 90ch;
+}
+.tracker-page .lede {
+  max-width: 72ch;
+}
+.tracker-page h2 {
+  font-size: 17px;
+}
+/* 12, 13 */
+.tracker-page .tip {
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.tracker-page .chart:not(#path) .tip {
+  max-width: 320px;
+  white-space: normal;
+}
+/* 14–17 */
+.tracker-page .nav a,
+.tracker-page .nav-more > summary {
+  font-size: 14px;
+  padding: 10px 6px;
+}
+.tracker-page .nav a.on {
+  border-bottom-width: 3px;
+}
+.nav-more > summary::after {
+  margin-left: 3px;
+}
+/* 20 */
+.lede strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+/* 22–24, 26 */
+.jump-btn {
+  font-size: 19px;
+}
+.jump-btn small {
+  font-size: 13px;
+}
+.jump-btn .go {
+  margin-left: 6px;
+}
+#jumpResult:not(:empty) {
+  color: var(--ink2);
+}
+/* 27–29 */
+#jumpNote {
+  padding: 10px 14px;
+  line-height: 1.55;
+  font-size: 13.5px;
+}
+#jumpNote small {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink2);
+  font-size: 12px;
+}
+/* 31–36 */
+#recentList button strong {
+  font-size: 15px;
+}
+#recentList .co {
+  overflow: hidden;
+  color: var(--ink2);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#recentList .since {
+  color: var(--ink3);
+  font-size: 11.5px;
+}
+#recentList button:focus-visible {
+  outline: 2px solid var(--s1);
+  outline-offset: 2px;
+}
+#recentList button[aria-pressed="true"] {
+  border-width: 2px;
+  padding: 9px 13px;
+}
+/* 39 */
+#path .axis-title,
+#hit .axis-title,
+#splits .axis-title {
+  fill: var(--ink2);
+  font-size: 12px;
+}
+/* 42, 43 */
+#pathLegend .legend > b {
+  font-variant-caps: all-small-caps;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ink2);
+}
+/* 44, 45 */
+#peerSummary {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+#peerHelp p {
+  max-width: 90ch;
+}
+/* 46–50 */
+#peerChoices small {
+  font-size: 12.5px;
+}
+.company-toggle {
+  font-size: 12.5px;
+}
+.tip-actions a {
+  font-size: 13px;
+}
+.tip-hint {
+  color: var(--ink2);
+}
+.fx-link {
+  text-decoration: none;
+}
+.fx-link:hover {
+  text-decoration: underline;
+}
+/* 51–56 */
+.tracker-page #tbl {
+  font-size: 13px;
+}
+.tracker-page #tbl th,
+.tracker-page #tbl td {
+  padding: 8px 7px;
+}
+/* The whole table fits a desktop width, through the Since IPO column. */
+.tracker-page #tbl td.co {
+  max-width: 170px;
+}
+.tracker-page #tbl .chip {
+  padding: 0 5px;
+  font-size: 10.5px;
+}
+.tracker-page #tbl tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--ink) 2.5%, transparent);
+}
+.tracker-page #tbl tbody tr:hover {
+  background: var(--hover);
+}
+.tracker-page #tbl thead th {
+  border-bottom: 2px solid var(--line);
+  box-shadow: 0 2px 4px -2px #0000001f;
+}
+.tracker-page #tbl tbody tr.sel {
+  background: var(--band);
+  box-shadow: inset 3px 0 0 var(--s1);
+}
+/* 57, 59, 60, 61 */
+.tracker-page #tbl td.na {
+  color: var(--ink3);
+  opacity: 0.7;
+}
+.tracker-page #tbl th[data-k="r1"],
+.tracker-page #tbl td:nth-child(7) {
+  border-left: 1px solid var(--line);
+}
+.tracker-page #tbl th[aria-sort="ascending"]::after,
+.tracker-page #tbl th[aria-sort="descending"]::after {
+  font-size: 11px;
+  color: var(--ink);
+}
+.tracker-page .count {
+  font-size: 13px;
+  color: var(--ink2);
+}
+/* 62 */
+.empty {
+  margin: 12px 0 0;
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--ink2);
+  text-align: center;
+}
+.empty button {
+  border: 0;
+  background: none;
+  color: var(--pos-text);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+/* 64 */
+.tracker-page #tbl td.gics.na,
+.tracker-page #tbl td.l.na {
+  color: var(--ink3);
+}
+/* 65: scroll shadows (background-attachment trick) */
+.tracker-page .scroll {
+  background:
+    linear-gradient(var(--surface) 30%, transparent) top / 100% 24px no-repeat
+      local,
+    linear-gradient(transparent, var(--surface) 70%) bottom / 100% 24px
+      no-repeat local,
+    radial-gradient(farthest-side at 50% 0, #00000026, transparent) top / 100%
+      10px no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, #00000026, transparent) bottom /
+      100% 10px no-repeat scroll;
+}
+/* 68 */
+.tracker-page .filters select,
+.tracker-page .filters input {
+  min-height: 36px;
+}
+/* 74 */
+.tracker-page .take {
+  margin-top: 10px;
+  line-height: 1.5;
+}
+.take b {
+  font-weight: 650;
+}
+/* 76 */
+.key i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 4px 0 8px;
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+/* 80, 81 */
+.section-title + p.sub {
+  max-width: 90ch;
+}
+#splits .card h2,
+#overviewStats .card h2 {
+  margin-bottom: 4px;
+}
+/* 82–84 */
+.tracker-page .kpi .l {
+  font-size: 13px;
+}
+.tracker-page .kpi .v {
+  font-size: 28px;
+  letter-spacing: -0.035em;
+}
+.kpis-title {
+  margin: 32px 0 0;
+}
+/* 85, 86 */
+#foot ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+#foot li {
+  margin: 3px 0;
+}
+/* 87, 88 */
+#research > summary {
+  font-size: 17px;
+}
+#research > summary:hover {
+  text-decoration: underline;
+}
+@media (max-width: 550px) {
+  /* 66: keep the ticker in view while the table scrolls sideways */
+  .tracker-page #tbl th:first-child,
+  .tracker-page #tbl td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--surface);
+  }
+  .tracker-page #tbl thead th:first-child {
+    z-index: 2;
+  }
+}
+/* The sector cell wraps its "Inferred" tag rather than widening the table. */
+.tracker-page #tbl td.gics {
+  max-width: 190px;
+  white-space: normal;
+}

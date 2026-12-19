@@ -6,7 +6,7 @@
   --grid: #ecece8;
   --ink: #0b0b0b;
   --ink2: #52514e;
-  --ink3: #7a7974;
+  --ink3: #686762;
   --s1: #2a78d6;
   --s2: #eb6834;
   --band: #2a78d61f;
@@ -27,7 +27,7 @@
     --grid: #272725;
     --ink: #f0efec;
     --ink2: #c3c2b7;
-    --ink3: #8f8e86;
+    --ink3: #a09f97;
     --s1: #3987e5;
     --s2: #d95926;
     --band: #3987e533;
@@ -48,7 +48,7 @@
   --grid: #272725;
   --ink: #f0efec;
   --ink2: #c3c2b7;
-  --ink3: #8f8e86;
+  --ink3: #a09f97;
   --s1: #3987e5;
   --s2: #d95926;
   --band: #3987e533;
@@ -225,7 +225,7 @@ button:focus-visible {
 }
 .chart text {
   fill: var(--ink3);
-  font-size: 11px;
+  font-size: 12px;
 }
 .tip {
   position: absolute;

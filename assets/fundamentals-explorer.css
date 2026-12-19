@@ -210,3 +210,72 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Readability pass (docs/tracker-readability.md, 89–100). */
+.fx-table td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.fx-table tbody tr:nth-child(even):not(.section) > * {
+  background: color-mix(in srgb, var(--ink) 2.5%, var(--surface));
+}
+.fx-table tbody th,
+.fx-table thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+}
+.fx-table thead th {
+  background: var(--surface);
+}
+.fx-table tr.ratio th,
+.fx-table tr.ratio td {
+  font-style: normal;
+  color: var(--ink2);
+}
+.fx-table thead th.later {
+  font-style: normal;
+  font-weight: 600;
+}
+.fx-table tr.section th {
+  background: var(--bg);
+}
+.fx-tabs button {
+  font-size: 13.5px;
+}
+.fx-tabs button:focus-visible {
+  outline: 2px solid var(--s1);
+  outline-offset: -2px;
+}
+.fx-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0 0 12px;
+  font-size: 12px;
+  color: var(--ink2);
+}
+.fx-key i {
+  display: inline-block;
+  width: 18px;
+  height: 11px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  border: 1px solid var(--line);
+}
+.fx-key .hatch {
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 4px,
+    var(--grid) 4px 6px
+  );
+}
+.fx-key .later {
+  border: 0;
+  width: auto;
+  height: auto;
+  color: var(--ink3);
+  font-style: normal;
+  font-weight: 600;
+}

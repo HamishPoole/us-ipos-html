@@ -51,17 +51,25 @@
       <section class="card" id="jump" aria-label="Valuation against peers">
         <div class="jump-buttons">
           <button type="button" class="jump-btn under" data-dir="under">
-            Jump to most undervalued
+            <span
+              >Jump to most undervalued<span class="go" aria-hidden="true"
+                >→</span
+              ></span
+            >
             <small>Best rank on Greenblatt's magic formula</small>
           </button>
           <button type="button" class="jump-btn over" data-dir="over">
-            Jump to most overvalued
+            <span
+              >Jump to most overvalued<span class="go" aria-hidden="true"
+                >→</span
+              ></span
+            >
             <small>Worst rank on Greenblatt's magic formula</small>
           </button>
         </div>
         <div class="jump-controls">
           <label
-            >Compare valuations after
+            >Rank after
             <select id="jumpSession">
               <option value="0">the listing day</option>
               <option value="5">5 trading sessions</option>
@@ -111,8 +119,8 @@
           <div>
             <h2>Price path after listing</h2>
             <p class="sub">
-              Session 0 is each IPO’s listing-day close. Each line tracks the
-              percentage change from that close for up to 120 trading sessions.
+              Each line is the change from that IPO’s listing-day close over its
+              first 120 trading sessions.
             </p>
           </div>
           <input
@@ -201,7 +209,7 @@
           <input
             type="search"
             id="q"
-            placeholder="Ticker, company or GICS code"
+            placeholder="Search ticker, company, sector or GICS code"
             aria-label="Search"
           />
           <select id="fYear" aria-label="Year">
@@ -223,6 +231,10 @@
             <tbody></tbody>
           </table>
         </div>
+        <p class="empty" id="empty" hidden>
+          No IPOs match these filters.
+          <button type="button" id="emptyClear">Clear filters</button>
+        </p>
       </section>
 
       <div id="overviewStats">
@@ -230,7 +242,8 @@
           <section class="card">
             <h2>Returns by horizon</h2>
             <p class="sub">
-              Median change from the listing-day close, with 90% interval
+              Median change from the listing-day close (dot) and its 90%
+              interval (line)
             </p>
             <div class="chart" id="hz"></div>
           </section>
@@ -261,6 +274,7 @@
         <div class="research-body">Loading research…</div>
       </details>
       <script type="module" src="./frontend/explorer.ts"></script>
+      <h2 class="kpis-title">Headline figures</h2>
       <section
         class="card kpis"
         id="kpis"

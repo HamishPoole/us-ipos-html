@@ -87,7 +87,7 @@ test("hover box click-through opens the fundamentals explorer", async (t) => {
   await page.locator("h1", { hasText: listing.t }).waitFor();
   assert.match(
     await page.locator("#lede").innerText(),
-    new RegExp(`session ${session} \\(\\d{4}-\\d\\d-\\d\\d\\)`),
+    new RegExp(`session ${session} \\(\\d{1,2} [A-Z][a-z]{2} \\d{4}\\)`),
   );
   const tabs = page.getByRole("tab");
   assert.deepEqual(await tabs.allInnerTexts(), [

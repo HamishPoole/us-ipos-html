@@ -39,6 +39,8 @@ interface ChartOptions {
   yhi: number;
   tipHTML: (session: number) => string | Promise<string>;
   zero?: boolean;
+  /** A title for the vertical axis. */
+  ytitle?: string;
   /** Clicking pins the hover box and adds this footer, e.g. a link onward. */
   pin?: (session: number) => string;
 }
@@ -90,10 +92,15 @@ if (navMore) {
   });
 }
 const byT = Object.fromEntries(rows.map((r) => [r.t, r]));
-$("#built").textContent = D.built;
-$("#lede").textContent = unsuccessful
-  ? `These IPOs closed at or below their listing-day close six months later. The comparison includes only IPOs with both closes available through ${D.cutoff}.`
-  : `Daily closes through ${D.cutoff} for ${fmtN(rows.length)} US IPOs since ${D.first}. Every change is measured from the listing-day close: what a buyer at the first close would have made, before dividends.`;
+$("#built").textContent = "Updated " + D.built;
+$("#lede").innerHTML = unsuccessful
+  ? `These IPOs closed at or below their listing-day close six months later. The comparison includes only IPOs with both closes available through <strong>${esc(D.cutoff)}</strong>.`
+  : `Daily closes through <strong>${esc(D.cutoff)}</strong> for <strong>${fmtN(rows.length)} US IPOs</strong> since ${esc(D.first)}. Every change is measured from the listing-day close: what a buyer at the first close would have made, before dividends.`;
+/** "2026-12-04" → "4 Dec 2026". */
+const longDate = (iso: string) => {
+  const [y, m, d] = iso.split("-");
+  return `${Number(d)} ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[Number(m) - 1]} ${y}`;
+};
 const above = used.filter((r) => r.r6 > 0).length;
 const oneYear = used.filter((r) => Number.isFinite(r.r12));
 const recovered = oneYear.filter((r) => r.r12 != null && r.r12 > 0).length;
@@ -150,8 +157,11 @@ $("#kpis").innerHTML = figures
       `<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="d">${d}</div></div>`,
   )
   .join("");
-$("#foot").textContent =
-  "Prices: IBKR regular-session daily bars. Horizon change = close on the last NYSE session on or before the anniversary ÷ listing-day close − 1. ETFs, notes, rights, warrants and spin-offs excluded; one IPO with a broken price series (ACDC) excluded. Delisted issuers often lack histories, so early and long-horizon figures are likely too favourable. A snapshot, not a live feed.";
+$("#foot").innerHTML = `<b>Notes</b><ul>
+<li>Prices are IBKR regular-session daily bars. A snapshot, not a live feed.</li>
+<li>Horizon change = close on the last NYSE session on or before the anniversary ÷ listing-day close − 1.</li>
+<li>ETFs, notes, rights, warrants and spin-offs are excluded, as is one IPO with a broken price series (ACDC).</li>
+<li>Delisted issuers often lack histories, so early and long-horizon figures are likely too favourable.</li></ul>`;
 
 // ---------- path chart
 const pickable = rows.filter((r) => r.p).sort((a, b) => b.d.localeCompare(a.d));
@@ -181,11 +191,14 @@ if (!unsuccessful) {
     );
     const sign =
       row.si == null ? "" : row.si < 0 ? "neg" : row.si > 0 ? "pos" : "";
-    button.innerHTML = `<small>${esc(row.d)}</small><strong>${esc(row.t)}</strong><span class="${sign}">${pct(row.si)}</span>`;
+    button.innerHTML = `<small>${longDate(row.d)}</small><strong>${esc(row.t)}</strong><span class="co">${esc(row.c)}</span><span class="${sign}">${pct(row.si)} <span class="since">since listing close</span></span>`;
     button.addEventListener("click", () => selectIPO(row));
     $("#recentList").append(button);
   }
 }
+if (!unsuccessful && pickable[0])
+  $("#recent > summary small").textContent =
+    `The 12 newest listings · newest ${pickable[0].t}, ${longDate(pickable[0].d)}`;
 function selectIPO(row: Row) {
   selected = row.t;
   $("#jumpNote").hidden = true;
@@ -206,11 +219,12 @@ function lineChart(
     tipHTML,
     zero = true,
     pin,
+    ytitle,
   }: ChartOptions,
 ) {
   host.innerHTML = "";
   const W = Math.max(300, host.clientWidth),
-    m = { t: 12, r: 16, b: 40, l: 50 };
+    m = { t: 12, r: 16, b: 40, l: ytitle ? 62 : 50 };
   const ticks = niceTicks(ylo, yhi, 6);
   const lo = Math.min(ylo, ticks[0]),
     hi = Math.max(yhi, ticks[ticks.length - 1]);
@@ -226,6 +240,7 @@ function lineChart(
         y1: y(t),
         y2: y(t),
         stroke: zero && t === 0 ? css("--ink3") : css("--grid"),
+        "stroke-width": zero && t === 0 ? 1.5 : 1,
       },
       svg,
     );
@@ -243,9 +258,26 @@ function lineChart(
     ).textContent = String(i);
   el(
     "text",
-    { x: m.l + (W - m.l - m.r) / 2, y: H - 2, "text-anchor": "middle" },
+    {
+      x: m.l + (W - m.l - m.r) / 2,
+      y: H - 2,
+      "text-anchor": "middle",
+      class: "axis-title",
+    },
     svg,
   ).textContent = "trading sessions since IPO";
+  if (ytitle)
+    el(
+      "text",
+      {
+        x: 0,
+        y: 0,
+        transform: `translate(12 ${m.t + (H - m.t - m.b) / 2}) rotate(-90)`,
+        "text-anchor": "middle",
+        class: "axis-title",
+      },
+      svg,
+    ).textContent = ytitle;
   if (band) {
     let d = "";
     band[1].forEach((v, i) => (d += (i ? "L" : "M") + x(i) + "," + y(v)));
@@ -282,7 +314,7 @@ function lineChart(
             } as Record<string, string>
           )[s.c] ??
           "none",
-        "stroke-width": s.width ?? 2,
+        "stroke-width": s.width ?? (s.c === "--s1" ? 2.5 : 2),
         "stroke-linejoin": "round",
       },
       svg,
@@ -561,7 +593,7 @@ async function drawPath() {
   $("#pathLegend").innerHTML =
     `<div class="legend"><span title="Listed ${sel.d}"><i style="background:var(--s1)"></i><b>${ticker}</b> · ${esc(sel.c)}</span><span><b>${pct(sp[last])}</b> · ${age(last)}</span><a class="fx-link" href="${fundamentalsHref(sel, Math.max(0, last))}">Fundamentals ›</a></div>` +
     (keys.length
-      ? `<div class="legend"><b>Medians</b> ${keys.join(" ")}${band ? ' <span title="Overall 25th–75th percentile"><i class="band"></i>Middle 50%</span>' : ""}</div>`
+      ? `<div class="legend"><b>Medians</b> ${keys.join(" ")}${band ? ' <span title="Overall 25th–75th percentile"><i class="band"></i>Middle 50% of IPOs</span>' : ""}</div>`
       : "") +
     (shown.length
       ? `<div class="legend"><b>Companies</b> ${shown
@@ -602,6 +634,7 @@ async function drawPath() {
   $("#peerSummary").textContent = summary;
   lineChart($("#path"), {
     H: 340,
+    ytitle: "Change from listing-day close",
     series,
     band,
     ylo: Math.min(-0.05, ...vals),
@@ -733,7 +766,7 @@ async function jump(direction: "under" | "over") {
   note.hidden = false;
   note.scrollIntoView({ behavior: "smooth", block: "start" });
   note.innerHTML =
-    `<b>${esc(pick.row.t)}</b> is the ${place === 1 ? "" : ordinal(place) + " "}most ${direction}valued of ${n} IPOs on Greenblatt's magic formula after ${sessionName(session)}: ` +
+    `<a href="${fundamentalsHref(byT[pick.row.t], session)}" title="Open the fundamentals explorer"><b>${esc(pick.row.t)}</b></a> is the ${place === 1 ? "" : ordinal(place) + " "}most ${direction}valued of ${n} IPOs on Greenblatt's magic formula after ${sessionName(session)}: ` +
     `earnings yield ${percent(pick.earningsYield)} (rank ${pick.yieldRank} of ${n}) and return on capital ${percent(pick.returnOnCapital)} (rank ${pick.capitalRank} of ${n}). ` +
     `<small>EBIT ${esc(pick.ebitBasis)} · ${esc(pick.balanceBasis)}.</small>`;
 }
@@ -748,7 +781,14 @@ document
 function drawHit() {
   lineChart($("#hit"), {
     H: 260,
-    series: [{ v: D.hit.map((v, i) => (i ? v : null)), c: "--s1" }],
+    series: [
+      {
+        v: D.hit.map((v, i) => (i ? v : null)),
+        c: "--s1",
+        label: share(D.hit[D.hit.length - 1] || 0),
+      },
+    ],
+    ytitle: "Share of IPOs",
     ylo: 0,
     yhi: 0.6,
     zero: false,
@@ -812,7 +852,12 @@ function dotPlot(
     );
     el(
       "text",
-      { x: x(t), y: H - 6, "text-anchor": "middle" },
+      {
+        x: x(t),
+        y: H - 6,
+        "text-anchor": "middle",
+        "font-weight": t === 0 ? 650 : 400,
+      },
       svg,
     ).textContent = pct(t, 0);
   }
@@ -824,7 +869,7 @@ function dotPlot(
       { x: m.l - 10, y: cy + 4, "text-anchor": "end" },
       svg,
     );
-    lab.style.fill = css("--ink2");
+    lab.style.fill = css("--ink");
     lab.style.fontSize = "12px";
     // Shorten labels that would run off the left edge; the tooltip has them in full.
     let text = String(label(r));
@@ -851,7 +896,7 @@ function dotPlot(
       {
         cx: x(r.med),
         cy,
-        r: 5.5,
+        r: 6,
         fill: css("--ink"),
         stroke: css("--surface"),
         "stroke-width": 2,
@@ -859,7 +904,7 @@ function dotPlot(
       svg,
     );
     const v = el("text", { x: W - m.r + 10, y: cy + 4 }, svg);
-    v.innerHTML = `<tspan font-weight="600">${pct(r.med)}</tspan><tspan dx="6">n ${r.n}</tspan>`;
+    v.innerHTML = `<tspan font-weight="600">${pct(r.med)}</tspan><tspan dx="6" fill="${css("--ink3")}">n=${r.n}</tspan>`;
     v.style.fill = css("--ink");
     v.style.fontSize = "12px";
     const h = el(
@@ -882,7 +927,7 @@ function takeaway(sp: (typeof D.splits)[number]) {
     worst = r.reduce((a, b) => (b.med < a.med ? b : a));
   const gap = Math.round((best.med - worst.med) * 100),
     sep = best.lo > worst.hi;
-  return `Best: ${best.b} (${pct(best.med)}). Worst: ${worst.b} (${pct(worst.med)}). Gap ${gap} points${sep ? ", and the intervals don't overlap." : "; the intervals overlap."}`;
+  return `Best: <b>${esc(best.b)}</b> (${pct(best.med)}). Worst: <b>${esc(worst.b)}</b> (${pct(worst.med)}). Gap ${gap} points${sep ? ", and the intervals don't overlap." : "; the intervals overlap."}`;
 }
 function drawSplits() {
   const host = $("#splits");
@@ -890,7 +935,7 @@ function drawSplits() {
   for (const sp of D.splits) {
     const c = document.createElement("section");
     c.className = "card";
-    c.innerHTML = `<h2>${esc(sp.title)}</h2><p class="sub">${esc(sp.sub)}</p><div class="chart"></div><p class="take">${esc(takeaway(sp))}</p>`;
+    c.innerHTML = `<h2>${esc(sp.title)}</h2><p class="sub">${esc(sp.sub)}</p><div class="chart"></div><p class="take">${takeaway(sp)}</p>`;
     host.appendChild(c);
     dotPlot(c.querySelector(".chart")!, sp.rows, {
       metric: sp.id === "mom" ? "month 1 to 6 change" : "six-month change",
@@ -899,7 +944,7 @@ function drawSplits() {
   // distribution as the last tile
   const c = document.createElement("section");
   c.className = "card";
-  c.innerHTML = `<h2>Distribution of six-month changes</h2><p class="sub">${used.length} IPOs in 10-point bins</p><div class="chart"></div><p class="take">Mean ${pct(used.reduce((a, r) => a + r.r6, 0) / used.length)} vs median ${pct(median(used.map((r) => r.r6)))}: a few big winners pull the mean up.</p>`;
+  c.innerHTML = `<h2>Distribution of six-month changes</h2><p class="sub key">${used.length} IPOs in 10-point bins<i style="background:var(--neg)"></i>fell<i style="background:var(--pos)"></i>rose</p><div class="chart"></div><p class="take">Mean ${pct(used.reduce((a, r) => a + r.r6, 0) / used.length)} vs median ${pct(median(used.map((r) => r.r6)))}: a few big winners pull the mean up.</p>`;
   host.appendChild(c);
   drawDist(c.querySelector(".chart")!);
 }
@@ -919,7 +964,7 @@ function drawDist(host: Element) {
   });
   const W = Math.max(300, host.clientWidth),
     H = 230,
-    m = { t: 10, r: 8, b: 30, l: 34 };
+    m = { t: 10, r: 8, b: 30, l: 46 };
   const max = Math.max(...bins.map((b) => b.n)),
     bw = (W - m.l - m.r) / bins.length,
     y = (v: number) => m.t + (H - m.t - m.b) * (1 - v / max);
@@ -936,6 +981,17 @@ function drawDist(host: Element) {
       svg,
     ).textContent = String(t);
   }
+  el(
+    "text",
+    {
+      x: 0,
+      y: 0,
+      transform: `translate(11 ${m.t + (H - m.t - m.b) / 2}) rotate(-90)`,
+      "text-anchor": "middle",
+      class: "axis-title",
+    },
+    svg,
+  ).textContent = "IPOs";
   const tip = tipFor(host);
   bins.forEach((b, i) => {
     const x0 = m.l + i * bw + 1;
@@ -1082,12 +1138,12 @@ function cellHTML(r: Row, k: keyof Row, t: string) {
   const v = r[k];
   if (t === "p")
     return typeof v !== "number"
-      ? `<td class="na">–</td>`
+      ? `<td class="na" title="Not available">–</td>`
       : `<td class="${v < 0 ? "neg" : v > 0 ? "pos" : ""}">${pct(v)}</td>`;
   if (t === "n")
     return typeof v !== "number"
-      ? `<td class="na">–</td>`
-      : `<td>${v.toFixed(2)}</td>`;
+      ? `<td class="na" title="Not available">–</td>`
+      : `<td>$${v.toFixed(2)}</td>`;
   if (k === "c") return `<td class="co" title="${esc(v)}">${esc(v)}</td>`;
   if (k === "t") return `<td><b>${esc(v)}</b></td>`;
   return `<td class="${k === "d" ? "" : "l"}">${esc(v || "")}</td>`;
@@ -1141,6 +1197,7 @@ function render() {
     list.length === rows.length
       ? `${fmtN(list.length)} IPOs`
       : `${fmtN(list.length)} of ${fmtN(rows.length)} IPOs`;
+  $("#empty").hidden = list.length > 0;
   filterStatus();
 }
 function markSel() {
@@ -1184,14 +1241,22 @@ $("#tbl tbody").addEventListener("keydown", (e) => {
   next.focus();
 });
 
+const isDark = () => {
+  const root = document.documentElement;
+  return root.dataset.theme
+    ? root.dataset.theme === "dark"
+    : matchMedia("(prefers-color-scheme: dark)").matches;
+};
+// The button names the mode it switches to.
+const themeLabel = () =>
+  ($("#theme").textContent = isDark() ? "Light mode" : "Dark mode");
+themeLabel();
 $("#theme").addEventListener("click", () => {
-  const root = document.documentElement,
-    dark = root.dataset.theme
-      ? root.dataset.theme === "dark"
-      : matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = dark ? "light" : "dark";
+  document.documentElement.dataset.theme = isDark() ? "light" : "dark";
+  themeLabel();
   drawAll();
 });
+$("#emptyClear").addEventListener("click", () => $("#clearFilters").click());
 function drawAll() {
   drawPath();
   if (unsuccessful) return;

@@ -352,18 +352,28 @@ const SHEETS: Record<string, { name: string; lines?: Line[] }> = {
 };
 
 // ---------- page furniture
-const dayText = day ? ` (${day})` : "";
+const longDate = (iso: string) => {
+  const [y, m, d] = iso.split("-");
+  return `${Number(d)} ${"Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ")[Number(m) - 1]} ${y}`;
+};
+const dayText = day ? ` (${longDate(day)})` : "";
 const sessionText = session === 0 ? "the listing day" : `session ${session}`;
 $("#title").textContent = `${row.t} · ${row.c}`;
 $("#lede").textContent =
-  `Listed ${row.d}. Opened at ${sessionText}${dayText}, the point you pinned on the price chart.`;
+  `Listed ${longDate(row.d)}. Opened at ${sessionText}${dayText}, the point you pinned on the price chart.`;
 $("#asofShort").textContent = sessionText + dayText;
 const fact = (label: string, value: string) =>
   `<div><div class="l">${label}</div><div class="v">${value}</div></div>`;
 $("#facts").innerHTML = [
-  fact("As of", `${sessionText}${day ? `<small>${day}</small>` : ""}`),
+  fact(
+    "As of",
+    `${sessionText}${day ? `<small>${longDate(day)}</small>` : ""}`,
+  ),
   fact("Close", close == null ? "–" : "$" + close.toFixed(2)),
-  fact("Est. market cap", cap == null ? "–" : "$" + money(cap) + "m"),
+  fact(
+    "Est. market cap",
+    cap == null ? "Not available" : "$" + money(cap) + "m",
+  ),
   fact(
     "GICS",
     `${esc(row.sec || "–")}<small>${esc(row.subIndustry || "")}</small>`,
@@ -407,7 +417,8 @@ function table(lines: Line[], list: Year[]) {
       return `<tr class="${style}${get ? "" : " missing"}"><th scope="row">${esc(label)}</th>${cells}</tr>`;
     })
     .join("");
-  return `<div class="fx-scroll"><table class="fx-table"><thead><tr><th scope="col">US$ millions</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+  const key = `<p class="fx-key"><span><i class="hatch"></i>Not in the SEC extract yet</span><span><i class="later">FY</i>First filed after the pinned session</span><span>– Not reported</span></p>`;
+  return `${key}<div class="fx-scroll"><table class="fx-table"><thead><tr><th scope="col">US$ millions</th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 const box = (label: string, note = "") =>
