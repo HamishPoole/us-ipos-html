@@ -105,6 +105,9 @@ test("magic-formula jumps and company comparisons", async (t) => {
   assert.equal(await page.locator("#path path").count(), lines + 1);
 
   // Choosing another IPO clears the explanation.
+  // Recent IPOs sit in a closed dropdown until opened.
+  assert.equal(await page.locator("#recentList").isVisible(), false);
+  await page.locator("#recent > summary").click();
   await page.locator("#recentList button").first().click();
   assert.equal(await note.isVisible(), false);
   assert.deepEqual(errors, []);
