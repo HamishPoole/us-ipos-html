@@ -1,10 +1,82 @@
 # US IPO tracker
 
+## Deploy to Fly.io
+
+The public dashboard runs at [us-ipos-html.fly.dev](https://us-ipos-html.fly.dev/).
+Fly CLI authentication is the only credential the deploy needs.
+
+Deploy:
+
+```bash
+npm ci
+fly auth login
+./fly-deploy.sh
+```
+
+The script validates `fly.toml`, builds the production pages, runs the Python and Chrome
+tests, deploys through Fly's remote builder and checks that the main pages and data
+archives respond over HTTPS.
+
+First deployment only, create the Fly app (the name in `fly.toml` must be free):
+
+```bash
+fly apps create us-ipos-html
+```
+
+Diagnose a running deployment from this directory:
+
+```bash
+fly status
+fly checks list
+fly logs
+```
+
+To publish new data, run the local refresh (`make refresh`, see
+[Refresh from local archives](#refresh-from-local-archives)), review the diff and run
+`./fly-deploy.sh` again. The deployment has no data refresh job or persistent volume.
+
+Local development (Node.js 22.12+, npm and Google Chrome for the browser tests):
+
+```bash
+npm ci
+make dev     # http://localhost:8081
+make check   # type-check, build and test the production output in headless Chrome
+```
+
+Vite prints the selected port if 8081 is busy. Run `npm run preview` to inspect the
+built site, and serve the entire `dist/` directory over HTTP.
+
+## Repository layout
+
+- `index.html`, `successful.html`, `treemap.html` and the other root pages define the
+  views. The unsuccessful view uses `index.html?view=unsuccessful`.
+- `frontend/` — TypeScript charts, filters, outcome logic and tables. Shared and
+  page-specific styles live in `assets/`.
+- `data/` — versioned JSON snapshots, including historical paths and precomputed
+  statistics. The app needs no brokerage credentials.
+- `scripts/` — refresh and source pipelines run through the `Makefile`.
+- `fly-deploy.sh`, `fly.toml`, `Dockerfile`, `Caddyfile` — the Fly.io deployment.
+
+The Sydney app runs one shared 256 MB Machine with a minimum of one running. Fly
+terminates HTTPS and Caddy serves the compiled site on internal port 8081. The readiness
+route serves the dashboard entry page. Fingerprinted assets are immutable. HTML and named
+data archives revalidate on each visit. The Docker context allows only deployment files
+and the production assets in `dist/`.
+
+All published pages and snapshot files are public. Browser-local notes and portfolios stay
+on their original browser and origin.
+
+---
+
 A TypeScript dashboard for exploring US IPO returns from the listing-day close. The dashboard views include dated IPO snapshots and an independent analyst archive. Successful IPOs have a positive six-month return. Unsuccessful IPOs include flat and negative returns. Both views require an eligible comparison with observed endpoints.
 
 See the [IPO research guide](RESEARCH.md) for the 50 analyses, their controls and the limits of the available evidence.
 
 ## IPO earnings comparisons
+
+The tooltip shows USD millions of revenue, net income and estimated market value. The same inputs drive **Better fundamentals only**. Full 424B4 filings from the sibling `us-ipos-html-improve/.research/prospectus_full` cache, local amendments and annual statements in results filings fill gaps. An 8-K Item 2.02 or results-related 6-K can flag a newer disclosure while figures remain unverified. Missing exhibits supply no ratios. SEC cover-page share counts can supplement balance-sheet counts for eligible stocks. Listings with uncertain split adjustments retain missing valuations.
+
+The last fallback uses EODHD annual USD statements matched by US ticker and exact IPO date. This requires a reported filing date on or after the period end. Vendor history may include subsequent revisions. The archive excludes listings without a corresponding trading path.
 
 Hover over **Price path after listing** for the selected issuer and peer medians at the same session since each listing. All available GICS levels and the overall comparison start enabled. Each cell uses only peers with that ratio available. Market value is estimated from the session close and post-offering shares from Ritter or the prospectus. Where these are missing, eligible single-class listings can use later SEC balance-sheet shares from the filing date onward. P/E uses positive net income. Earnings yield includes negative net income. Net margin can be available without a share count.
 
@@ -68,35 +140,6 @@ Deploy all of `dist/lab/` with the site. The 500 KB compressed budget counts the
 `make sources` refreshes public inputs in the local research cache, including SEC Companyfacts, Nasdaq IPO calendars and market series. It uses the parent project's SEC user agent. Failed requests can leave earlier snapshots in place. Check the source log. The yield and volatility series fall back to Yahoo Finance ^TNX and ^VIX when FRED files are unavailable. `make refresh` rebuilds the price archive from the selected local histories, then generates the issuer, financial, calendar, ownership audit and insider archives. The current snapshot covers 834 listings, 770 daily price paths, 675 SEC issuer histories, 594 issuers with usable financial or share facts and 6,557 insider transaction rows. Missing coverage can be systematic.
 
 Replay limits dated observations to the chosen cutoff. The listing universe, sector assignments, ranks and other static listing inputs can reflect later information. Historical IPO calendars are incomplete. The simulator uses closing prices, prior-session capacity, whole shares and explicit transaction assumptions. It carries unresolved holdings at their last observed price until a quote or manual payout becomes available. Performance is hypothetical and can be biased by gaps, revisions, exclusions and stale prices.
-
-## Local development
-
-Use Node.js 22.12+ and npm. Install Google Chrome for the browser tests.
-
-```sh
-npm ci
-make dev
-```
-
-Open http://localhost:8081. Vite prints the selected port if 8081 is busy.
-
-## Fly.io deployment
-
-The public dashboard runs at [us-ipos-html.fly.dev](https://us-ipos-html.fly.dev/). To publish the current snapshot, install dependencies with `npm ci`, authenticate with `fly auth login` and run `./fly-deploy.sh`. The script builds the production pages, runs the Python and Chrome tests, deploys through Fly’s remote builder and checks HTTPS responses. Use `fly status`, `fly checks list` and `fly logs` from this directory for diagnostics.
-
-The Sydney app runs one shared 256 MB Machine with a minimum of one running. Fly terminates HTTPS and Caddy serves the compiled site on internal port 8081. The readiness route serves the dashboard entry page. Fingerprinted assets are immutable. HTML and named data archives revalidate on each visit. The Docker context allows only deployment files and the production assets in `dist/`.
-
-All published pages and snapshot files are public. Browser-local notes and portfolios stay on their original browser and origin. The deployment includes no data refresh job or persistent volume. To update the data, run the local refresh procedure below and redeploy after reviewing the result.
-
-## Build and test
-
-Run `make check` to type-check the frontend, build all pages and exercise the production output in headless Chrome. Run `npm run preview` to inspect the built site. Serve the entire `dist/` directory over HTTP.
-
-## Source and data
-
-- `index.html`, `successful.html` and `treemap.html` define the views. The unsuccessful view uses `index.html?view=unsuccessful`.
-- `frontend/` contains the TypeScript charts, filters, outcome logic and tables. Shared and page-specific styles live in `assets/`.
-- `data/` contains versioned JSON snapshots, including historical paths and precomputed statistics. The app needs no brokerage credentials.
 
 ## IPO research
 

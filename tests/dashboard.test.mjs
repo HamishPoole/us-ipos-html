@@ -108,6 +108,11 @@ test("dashboard navigation, cohorts and interactive charts", async (t) => {
   assert.equal(await page.locator("#path path").count(), 1);
   await page.selectOption("#better", "");
   await page.locator("#comparisons summary").click();
+  const ref = await hoverSession("REF", 0);
+  assert.match(ref, /Revenue\s+\$507.1m/);
+  assert.match(ref, /Net income\s+\$12.64m/);
+  assert.match(ref, /Est. market cap/);
+  assert.match(ref, /000110465926088733/);
   const aglt = await hoverSession("AGLT", 27);
   assert.match(aglt, /merger proxy/);
   assert.match(aglt, /AGLT\s+N\/M\s+-[0-9.]+%/);

@@ -1,0 +1,152 @@
+repo_path,files,rows,identifier,distinct_ids,charted_symbol_overlap_unverified,observed_ranges
+finance_models/united_states/ipos/contracts.parquet,1,854,ticker,854,637,
+finance_models/united_states/ipos/coverage.parquet,1,855,ticker,854,637,ipo_date 2021-08-26 to 2026-08-25
+finance_models/united_states/ipos/head_timestamps.parquet,1,100,ticker,100,92,
+finance_models/united_states/ipos/hourly_coverage.parquet,1,855,ticker,854,637,ipo_date 2021-08-26 to 2026-08-25
+finance_models/united_states/ipos/ipo_screen.parquet,1,855,ticker,854,637,ipo_date 2021-08-26 to 2026-08-25
+finance_models/united_states/ipos/prices_5m.parquet,1,6140046,ticker,709,637,date 2021-08-26 to 2026-08-27 | bar_start 2021-08-26 to 2026-08-27
+finance_models/united_states/ipos/prices_daily.parquet,1,30234,ticker,286,259,date 2021-08-26 to 2026-08-25
+finance_models/united_states/ipos/prices_six_months.parquet,1,2824219,ticker,372,336,date 2021-08-26 to 2026-08-26 | ipo_date 2021-08-26 to 2026-08-25 | bar_start 2021-08-26 to 2026-08-26
+finance_models/united_states/ipos/requests.parquet,1,4959,ticker,714,637,
+finance_models/united_states/ipos/13f/coverage.parquet,1,20,,,,
+finance_models/united_states/ipos/13f/holdings.parquet,1,548413,ticker,515,465,filing_date 2021-08-04 to 2026-05-29 | ipo_date 2021-08-26 to 2026-03-20 | report_period 2010-03-31 to 2026-03-31
+finance_models/united_states/ipos/13f/ownership_summary.parquet,1,3698,ticker,515,465,ipo_date 2021-08-26 to 2026-03-20 | report_period 2010-03-31 to 2026-03-31
+finance_models/united_states/ipos/13f/targets.parquet,1,855,ticker,855,638,ipo_date 2021-08-26 to 2026-08-25
+finance_models/united_states/ipos/corporate_actions/corporate_actions.parquet,1,0,ticker,0,0,
+finance_models/united_states/ipos/corporate_actions/wsh_events.parquet,1,86,ticker,86,76,
+finance_models/united_states/ipos/sec_filings/corporate_filing_manifest.parquet,1,27185,ticker,793,634,filing_date 2021-08-30 to 2026-08-27 | report_date  to 2026-12-31 | ipo_date 2021-08-26 to 2026-08-25
+finance_models/united_states/ipos/sec_filings/corporate_filing_unmatched_issuers.parquet,1,60,ticker,60,4,ipo_date 2021-09-10 to 2025-12-10
+finance_models/united_states/ipos/sec_filings/filing_tape_manifest.parquet,1,5388,ticker,26,16,filing_date 2021-08-26 to 2026-08-26 | report_date  to 2026-08-25 | ipo_date 2021-08-26 to 2021-09-23
+finance_models/united_states/ipos/sec_filings/s1a_liquidity_events.parquet,1,4412,ticker,117,113,filing_date 2019-03-12 to 2026-08-12 | ipo_date 2021-08-26 to 2026-08-19
+finance_models/united_states/ipos/sec_filings/s1a_manifest.parquet,1,472,ticker,118,113,filing_date 2014-08-05 to 2026-08-12 | report_date  to 
+finance_models/united_states/ipos/tools/price_crosscheck.parquet,1,855,ticker,854,637,ipo_date 2021-08-26 to 2026-08-25
+data/valuation/corporate_actions/actions.parquet,1,0,ticker,0,0,
+data/valuation/corporate_actions/raw_wsh_events.parquet,1,162,ticker,162,15,
+data/valuation/fundamentals/canonical_mapping.parquet,1,66,,,,
+data/valuation/fundamentals/canonical_periods.parquet,1,0,ticker,0,0,
+data/valuation/fundamentals/facts.parquet,1,0,ticker,0,0,
+data/valuation/fundamentals/period_inventory.parquet,1,0,ticker,0,0,
+data/valuation/fundamentals/raw_reports.parquet,1,656,ticker,164,15,
+data/valuation/fundamentals/request_log.parquet,1,656,ticker,164,15,
+data/valuation/fundamentals/unmapped_facts.parquet,1,0,ticker,0,0,
+data/valuation/holdings/current.parquet,1,169,ticker,167,15,asof_date 2026-07-16 to 2026-07-17
+data/valuation/holdings/raw_files.parquet,1,2,,,,asof_date 2026-07-16 to 2026-07-17
+data/valuation/manifests/coverage.parquet,1,0,,,,
+data/valuation/manifests/dataset_audit.parquet,1,51,ticker,1,0,
+data/valuation/manifests/ingestion_runs.parquet,1,47,,,,
+data/valuation/monthly/company_valuation.parquet,1,0,ticker,0,0,
+data/valuation/monthly/etf_valuation.parquet,1,0,,,,
+data/valuation/prices/daily.parquet,1,218000,ticker,164,15,date 2021-01-04 to 2026-08-12
+data/valuation/prices/fx_daily.parquet,1,0,con_id,0,,
+data/valuation/prices/intraday.parquet,1,13862483,ticker,31,3,date 2021-01-04 to 2026-08-13 | bar_start 2021-01-04 to 2026-08-13
+data/valuation/prices/request_log.parquet,1,3759,ticker,164,15,
+data/valuation/reference/security_master.parquet,1,164,ticker,164,15,
+data/valuation/validation/etf_price_tracking.parquet,1,0,,,,
+data/valuation/validation/etf_reported_ratios.parquet,1,0,con_id,0,,
+data/market_fundamentals/asx/runs/20261109T074340618831Z/announcements.parquet,1,27305,symbol,99,,released_at 2024-01-02 to 2026-11-09
+data/market_fundamentals/asx/runs/20261109T074340618831Z/announcements_before.parquet,1,289823,symbol,348,,released_at 2014-01-02 to 2026-11-02
+data/market_fundamentals/asx/runs/20261109T074340618831Z/before_eps.parquet,1,2225,symbol,240,,period_end 2013-09-30 to 2026-06-30 | released_at 2014-01-06 to 2026-09-24
+data/market_fundamentals/asx/runs/20261109T074340618831Z/before_fundamentals_candidates_v2.parquet,1,23303,symbol,341,,period_end 2013-09-30 to 2026-09-30 | released_at 2014-01-06 to 2026-11-02
+data/market_fundamentals/asx/runs/20261109T074340618831Z/before_fundamentals_v2.parquet,1,7716,symbol,327,,period_end 2013-09-30 to 2026-09-30 | released_at 2014-01-06 to 2026-11-02
+data/market_fundamentals/asx/runs/20261109T074340618831Z/eps.parquet,1,663,symbol,66,,period_end 2013-09-30 to 2026-09-30 | released_at 2014-01-06 to 2026-11-09
+data/market_fundamentals/asx/runs/20261109T074340618831Z/fundamentals.parquet,1,2042,symbol,82,,period_end 2013-09-30 to 2026-09-30 | released_at 2014-01-06 to 2026-11-09
+data/market_fundamentals/asx/runs/20261109T075251292760Z/announcements.parquet,1,27305,symbol,99,,released_at 2024-01-02 to 2026-11-09
+data/market_fundamentals/asx/runs/20261109T075251292760Z/announcements_before.parquet,1,290075,symbol,348,,released_at 2014-01-02 to 2026-11-09
+data/market_fundamentals/asx/runs/20261109T075251292760Z/before_eps.parquet,1,2226,symbol,240,,period_end 2013-09-30 to 2026-09-30 | released_at 2014-01-06 to 2026-11-09
+data/market_fundamentals/asx/runs/20261109T075251292760Z/before_fundamentals_candidates_v2.parquet,1,23322,symbol,341,,period_end 2013-09-30 to 2026-09-30 | released_at 2014-01-06 to 2026-11-09
+data/market_fundamentals/asx/runs/20261109T075251292760Z/before_fundamentals_v2.parquet,1,7719,symbol,327,,period_end 2013-09-30 to 2026-09-30 | released_at 2014-01-06 to 2026-11-09
+data/market_fundamentals/asx/runs/20261109T075251292760Z/eps.parquet,1,663,symbol,66,,period_end 2013-09-30 to 2026-09-30 | released_at 2014-01-06 to 2026-11-09
+data/market_fundamentals/asx/runs/20261109T075251292760Z/fundamentals.parquet,1,2042,symbol,82,,period_end 2013-09-30 to 2026-09-30 | released_at 2014-01-06 to 2026-11-09
+data/market_fundamentals/sec/runs/20261109T075250022520Z/facts.parquet,1,75536,symbol,374,12,period_end 2024-01-01 to 2026-11-04 | filed 2024-01-17 to 2026-11-06
+data/market_fundamentals/yahoo/runs/20261109T075250338354Z/coverage.parquet,1,13,symbol,13,2,
+data/market_fundamentals/yahoo/runs/20261109T075250338354Z/earnings_dates.parquet,1,100,symbol,4,0,event_at 2020-11-18 to 2027-02-03
+data/market_fundamentals/yahoo/runs/20261109T075250338354Z/shares.parquet,1,855,symbol,4,0,date 2024-11-12 to 2026-11-09
+data/market_fundamentals/yahoo/runs/20261109T075250338354Z/snapshots.parquet,1,13,symbol,13,2,
+data/market_fundamentals/yahoo/runs/20261109T075250338354Z/statements.parquet,1,5131,symbol,8,1,period_end 2021-12-31 to 2026-09-30
+data/market_fundamentals/pit/2026-10-12/valuation_steps.parquet,1,1201,symbol,478,16,effective_date 2026-03-27 to 2026-10-12
+reference/ipo_universe_2010_2021.parquet,1,3255,ticker,3204,21,date 2010-01-06 to 2021-08-20 | filed 2010-01-22 to 2021-08-23 | offer_date 20100106 to 20210820
+data/ipo_workbook/repository_daily.parquet,1,456894,ticker,770,671,date 2021-08-26 to 2026-12-11
+data/ipo_refresh/profiles.parquet,1,5685,ticker,5685,605,
+finance_models/australia/bar_requests.parquet,1,5739,symbol,517,,
+finance_models/australia/bar_requests_1s.parquet,1,1907,ticker,26,,
+finance_models/australia/coverage.parquet,1,546,security_id,517,,
+finance_models/australia/equity_daily_raw.parquet,1,672825,con_id,517,,date 2007-05-11 to 2026-08-26
+finance_models/australia/equity_intraday.parquet,1,2565530,ticker,27,,date 2006-01-02 to 2026-08-26 | bar_start 2006-01-02 to 2026-08-26
+finance_models/australia/equity_intraday_1s.parquet,1,1717392,ticker,18,,date 2026-09-02 to 2026-09-08 | bar_start 2026-09-02 to 2026-09-08
+finance_models/australia/hourly_coverage.parquet,1,515,symbol,515,,
+finance_models/australia/ibkr_contracts.parquet,1,520,symbol,518,,
+finance_models/australia/identifiers.parquet,1,518,security_id,518,,
+finance_models/australia/listing_history.parquet,1,518,security_id,518,,
+finance_models/australia/nck_15min_momentum_grid.parquet,1,112,security_id,1,,
+finance_models/australia/nck_15min_momentum_variance_ratio.parquet,1,18,security_id,1,,
+finance_models/australia/nck_1s.parquet,1,128120,ticker,1,,bar_start 2026-08-10 to 2026-09-01
+finance_models/australia/nck_1s_requests.parquet,1,1158,,,,
+finance_models/australia/nck_30min_momentum_grid.parquet,1,112,security_id,1,,
+finance_models/australia/nck_30min_momentum_variance_ratio.parquet,1,18,security_id,1,,
+finance_models/australia/nck_5min_momentum_grid.parquet,1,112,security_id,1,,
+finance_models/australia/nck_5min_momentum_variance_ratio.parquet,1,18,security_id,1,,
+finance_models/australia/nck_price_runs_episodes.parquet,1,94102,,,,end 2020-02-18 to 2026-09-01
+finance_models/australia/nck_price_runs_summary.parquet,1,54018,,,,
+finance_models/australia/nck_price_runs_windows.parquet,1,677736,,,,end 2020-02-18 to 2026-09-01
+finance_models/australia/returns_daily.parquet,1,4201,security_id,1,,date 2007-05-14 to 2026-08-21
+finance_models/australia/security_master.parquet,1,518,security_id,518,,
+finance_models/australia/stress_scenarios.parquet,1,5,,,,
+finance_models/australia/symbol_history.parquet,1,518,symbol,518,,
+finance_models/australia/venue_mapping.parquet,1,0,security_id,0,,
+data/au_risk/corporate_actions/adjustment_factors/adjustment_factors.parquet,1,0,security_id,0,,
+data/au_risk/corporate_actions/corporate_actions/corporate_actions.parquet,1,0,security_id,0,,
+data/au_risk/corporate_actions/dividends/dividends.parquet,1,0,security_id,0,,
+data/au_risk/corporate_actions/raw_announcements/raw_announcements.parquet,1,0,symbol,0,,
+data/au_risk/cross_asset/commodities_daily/commodities_daily.parquet,1,0,,,,
+data/au_risk/cross_asset/credit_proxies_daily/credit_proxies_daily.parquet,1,0,,,,
+data/au_risk/cross_asset/fx_daily/fx_daily.parquet,1,0,con_id,0,,
+data/au_risk/cross_asset/macro_series/macro_series.parquet,1,0,,,,
+data/au_risk/cross_asset/rates_daily/rates_daily.parquet,1,0,,,,
+data/au_risk/derivatives/futures_contracts/futures_contracts.parquet,1,0,con_id,0,,
+data/au_risk/derivatives/options_contracts/options_contracts.parquet,1,0,con_id,0,,
+data/au_risk/events/company_events/company_events.parquet,1,0,security_id,0,,
+data/au_risk/events/guidance/guidance.parquet,1,0,security_id,0,,
+data/au_risk/events/market_calendar/market_calendar.parquet,1,0,,,,
+data/au_risk/fundamentals/fundamental_requests/fundamental_requests.parquet,1,6,symbol,6,,
+data/au_risk/fundamentals/metric_mapping/metric_mapping.parquet,1,0,,,,
+data/au_risk/fundamentals/pit_estimates/pit_estimates.parquet,1,0,security_id,0,,
+data/au_risk/fundamentals/pit_facts/pit_facts.parquet,1,0,security_id,0,,
+data/au_risk/fundamentals/pit_ratios/pit_ratios.parquet,1,0,security_id,0,,
+data/au_risk/fundamentals/raw_reports/raw_reports.parquet,1,0,symbol,0,,
+data/au_risk/metadata/checksums/checksums.parquet,1,0,,,,
+data/au_risk/metadata/coverage/coverage.parquet,1,1172,security_id,917,,
+data/au_risk/metadata/errors/errors.parquet,1,0,security_id,0,,
+data/au_risk/metadata/ingestion_runs/ingestion_runs.parquet,1,45,,,,
+data/au_risk/metadata/quality_reports/quality_reports.parquet,1,0,security_id,0,,
+data/au_risk/metadata/source_registry/source_registry.parquet,1,0,,,,
+data/au_risk/portfolio/cash/cash.parquet,1,0,,,,
+data/au_risk/portfolio/funding_cost/funding_cost.parquet,1,0,security_id,0,,
+data/au_risk/portfolio/margin/margin.parquet,1,0,,,,
+data/au_risk/portfolio/transactions/transactions.parquet,1,0,security_id,0,,
+data/au_risk/prices/bar_requests/bar_requests.parquet,1,6573,symbol,903,,
+data/au_risk/risk/hedge_candidates/hedge_candidates.parquet,1,0,,,,
+data/au_risk/risk/hedge_ratios/hedge_ratios.parquet,1,0,,,,
+data/au_risk/risk/stress_results/stress_results.parquet,1,0,security_id,0,,
+data/au_risk/risk/stress_scenarios/stress_scenarios.parquet,1,5,,,,
+data/au_risk/securities/delistings/delistings.parquet,1,0,symbol,0,,
+data/au_risk/securities/ibkr_contracts/ibkr_contracts.parquet,1,1095,symbol,904,,
+data/au_risk/securities/identifiers/identifiers.parquet,1,918,security_id,918,,
+data/au_risk/securities/index_membership/index_membership.parquet,1,0,,,,
+data/au_risk/securities/listing_history/listing_history.parquet,1,918,security_id,918,,
+data/au_risk/securities/security_master/security_master.parquet,1,918,security_id,918,,
+data/au_risk/securities/symbol_history/symbol_history.parquet,1,918,symbol,904,,
+data/au_risk/securities/universe_membership/universe_membership.parquet,1,506,security_id,500,,
+data/au_risk/securities/venue_mapping/venue_mapping.parquet,1,0,security_id,0,,
+data/au_risk/shorting/asic_short_positions/asic_short_positions.parquet,1,0,symbol,0,,
+data/au_risk/shorting/borrow_cost/borrow_cost.parquet,1,0,security_id,0,,
+data/au_risk/shorting/securities_lending/securities_lending.parquet,1,0,security_id,0,,
+data/au_risk/shorting/short_sales/short_sales.parquet,1,0,security_id,0,,
+data/fx/rba_f11_daily.parquet,1,17128,,,,date 2023-01-03 to 2026-11-09
+EODHD_db_codex/data/shared/active_common/balance_sheet.parquet,1,31184,ticker,7241,594,period_end 2025-12-31 to 2026-11-30 | filing_date 2024-12-31 to 2026-12-12
+EODHD_db_codex/data/shared/active_common/cash_flow.parquet,1,30394,ticker,7235,594,period_end 2025-12-31 to 2026-11-30 | filing_date 2024-12-31 to 2026-12-12
+EODHD_db_codex/data/shared/active_common/income_statement.parquet,1,30504,ticker,7239,594,period_end 2025-12-31 to 2026-11-30 | filing_date 2024-12-31 to 2026-12-12
+data/ipo_workbook/2026*/*.parquet,703,406727,ticker,703,632,date 2021-08-26 to 2026-12-14
+data/ipo_refresh/2026*/*.parquet,784,439250,ticker,784,670,date 2021-08-26 to 2026-12-15
+us-ipos-html-improve/.research/asx_prices/*.parquet,764,2409651,,,,date 2010-01-04 to 2026-12-18
+data/ibkr_hourly/bars/*/*.parquet,7505,11823434,ticker,6145,562,session_date 2004-05-05 to 2026-12-11 | bar_start 2004-05-05 to 2026-12-12
+finance_models/united_states/ipos/prices_hourly_parts/*/*.parquet,9974,1353892,ticker,189,171,date 2021-08-26 to 2026-09-09 | ipo_date 2021-08-26 to 2023-04-13 | bar_start 2021-08-27 to 2026-09-10

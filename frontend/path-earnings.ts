@@ -11,6 +11,7 @@ type Fact = {
 };
 type Input = {
   start: number;
+  releases?: [string, string, string][];
   shares: number | null;
   shareSource?: string;
   shareUpdates?: [string, number, string][];
@@ -50,6 +51,8 @@ function at(book: Book, row: Listing, i: number) {
   return {
     day,
     fact,
+    cap,
+    shares,
     shareSource: shares ? shareSource : null,
     loss: income != null && income <= 0,
     values: [
@@ -95,7 +98,23 @@ export async function earningsBox(
 ) {
   const book = await load();
   const own = at(book, row, session);
-  const observed = own.day && row.p?.[session] != null;
+  const path = book.stocks[row.t + "@" + row.d];
+  const observed =
+    own.day && row.p?.[session] != null && path.closes[session] != null;
+  const release = path?.releases?.filter(([date]) => date <= own.day).pop();
+  const million = (n?: number | null) =>
+    n == null
+      ? "–"
+      : (n < 0 ? "−" : "") +
+        "$" +
+        Math.abs(n).toLocaleString("en-US", {
+          maximumFractionDigits: Math.abs(n) < 1 ? 4 : 2,
+        }) +
+        "m";
+  const vendor = own.fact?.label.startsWith("EODHD");
+  const summary = observed
+    ? `<div class="path-amounts"><span>Revenue <strong>${million(own.fact?.sales)}</strong></span><span>Net income <strong>${million(own.fact?.income)}</strong></span><span>Est. market cap <strong>${million(own.cap)}</strong></span></div>`
+    : "";
   const rows = groups.map((g) => {
     const data = g.peers.map((p) => at(book, p, session));
     const cols = own.values.map((_, j) =>
@@ -118,6 +137,7 @@ export async function earningsBox(
       : "No dated earnings available by this session";
   return `<div class="earnings"><b>Earnings ratios relative to peers</b>
  <div>${session === 0 ? "Listing-day close" : session + " session" + (session === 1 ? "" : "s") + " since IPO"}${observed ? " · " + own.day : ""}</div>
+ ${summary}
  <table><thead><tr><th>IPO / peers</th><th>P/E</th><th>Yield</th><th>P/S</th><th>Net margin</th></tr></thead>
  <tbody><tr><th>${esc(row.t)}</th>${cells(own.values)}</tr>
  ${rows
@@ -131,7 +151,13 @@ export async function earningsBox(
    .join("")}
  </tbody></table>
  <div>${basis}</div>
- ${observed && own.fact ? `<small>SEC ${esc(own.fact.accessions?.join(", ") ?? "")}<br>${own.shareSource ? esc(own.shareSource) : "Share count unavailable · valuation ratios omitted"}</small>` : ""}
+ ${
+   observed
+     ? `<small>${vendor ? "Vendor history may include revisions" : own.fact?.accessions?.length ? "SEC " + esc(own.fact.accessions.join(", ")) : ""}
+ <div>${own.shareSource && own.shares ? own.shares.toLocaleString("en-US", { maximumFractionDigits: 3 }) + "m shares · " + esc(own.shareSource) : "Share count unavailable · valuation ratios omitted"}</div></small>`
+     : ""
+ }
+ ${release && (!own.fact || release[0] > own.fact.filed) ? `<div>Results filing · ${esc(release[1])} · ${esc(release[0])} · Figures pending verification</div>` : ""}
  ${own.loss ? "<div>N/M · No positive earnings</div>" : ""}
  <small>Peer medians (count) · Yield = earnings yield · – unavailable</small></div>`;
 }

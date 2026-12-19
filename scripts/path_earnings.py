@@ -5,6 +5,7 @@ import json
 from datetime import date
 from pathlib import Path
 from prospectuses import filings
+from path_history import history, cover_shares
 from ipo_statements import extract, quarterly_years
 from collections import defaultdict
 
@@ -137,7 +138,16 @@ def build(root):
             acc = url.split("/")[-2]
             filing_dates[acc] = day
             path = archive / "filings" / (acc + ".gz")
-            if path.exists():
+            if (
+                path.exists()
+                or form == "424B4"
+                or (
+                    root
+                    / "finance_models/united_states/ipos/sec_filings/documents"
+                    / ticker
+                    / (day + "_" + acc + ".htm")
+                ).exists()
+            ):
                 sources[ticker].append((day, form, acc, path))
     for path in (archive / "ipo-docs").glob("*_*.htm.gz"):
         ticker, day = path.name.split(".htm.gz")[0].split("_")
@@ -155,6 +165,7 @@ def build(root):
         ):
             if stamp == day and form == "424B4":
                 sources[ticker].append((day, form, number, path))
+    extra, releases, vendor, add = history(root, rows, dates)
     result = {}
     for t, row in rows.items():
         key = t + "@" + row["d"]
@@ -162,6 +173,8 @@ def build(root):
         events = reports(row, info, financials, filing_dates)
         for day, form, number, path in sources[t]:
             if number == info.get("statement") and info.get("income") is not None:
+                continue
+            if not path.exists():
                 continue
             facts = extract(path, row["y"])
             if facts:
@@ -175,6 +188,32 @@ def build(root):
                     )
                 )
         events.sort(key=lambda f: f["filed"])
+        if not asof(events, row["d"]) and t not in ("FDVS", "AGLT"):
+            for day, form, number, _ in sources[t]:
+                if form == "424B4" and number == info.get("final"):
+                    add(
+                        t,
+                        day,
+                        "Full 424B4",
+                        number,
+                        root
+                        / "us-ipos-html-improve/.research/prospectus_full"
+                        / (number + ".txt.gz"),
+                        row["y"],
+                    )
+                path = (
+                    root
+                    / "finance_models/united_states/ipos/sec_filings/documents"
+                    / t
+                    / (day + "_" + number + ".htm")
+                )
+                add(t, day, form, number, path, row["y"])
+        extra[t].sort(key=lambda f: f["filed"])
+        # Do not let a later release displace a newer financial year.
+        recovered = []
+        for event in extra[t]:
+            if not recovered or event["periodYear"] >= recovered[-1]["periodYear"]:
+                recovered.append(event)
         start = dates.index(row["d"])
         closes = {
             i - start: close
@@ -204,16 +243,21 @@ def build(root):
         changes = []
         previous = None
         for i, day in enumerate(dates[start : start + 121]):
-            record = asof(events, day)
+            record = asof(events, day) or asof(recovered, day) or asof(vendor[t], day)
             if previous != record:
                 changes.append([i, record])
                 previous = record
         result[key] = dict(
             start=start,
+            releases=releases[t],
             changes=changes,
             shares=shares,
             shareSource=share_source,
-            shareUpdates=share_updates(row, info, financials.get(t, []))
+            shareUpdates=share_updates(
+                row,
+                info,
+                financials.get(t, []) + cover_shares(archive, financials.get(t, [])),
+            )
             if not shares
             else [],
             known=known,

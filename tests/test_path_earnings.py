@@ -62,3 +62,12 @@ class DatedSources(unittest.TestCase):
         self.assertEqual(result["income"], -0.2)
         self.assertEqual(result["sales"], 3)
         self.assertIsNone(annual_summary("Pro forma " + text, 2022))
+
+    def test_full_statement_sales(self):
+        from scripts.ipo_statements import annual_summary
+
+        header = "Years ended 2025 2024 (in thousands) Statement of operations "
+        footer = " Net income $ 300 $ 200 Deferred revenue $ 123 $ 456"
+        self.assertIsNone(annual_summary(header + footer, 2026)["sales"])
+        rows = "Resource sales $ 100 $ 50 Total revenues $ 2,000 $ 1,000"
+        self.assertEqual(annual_summary(header + rows + footer, 2026)["sales"], 2)

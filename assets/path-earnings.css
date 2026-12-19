@@ -52,3 +52,19 @@
     overflow-wrap: anywhere;
   }
 }
+.earnings .path-amounts {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 5px;
+  color: var(--ink2);
+  font-variant-numeric: tabular-nums;
+}
+.path-amounts strong {
+  display: block;
+  color: var(--ink);
+}
+#path .earnings {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

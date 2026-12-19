@@ -59,7 +59,17 @@ def annual_summary(text, year):
         )
         if not income:
             continue
-        sales = amounts(body, r"(?:total )?(?:net )?(?:revenues?|sales)", len(years))
+        # Stop at net income, before cash-flow changes such as deferred revenue.
+        operations = re.split(
+            r"\bnet (?:income|loss)\s*[:$0-9(—–]", body, maxsplit=1, flags=re.I
+        )[0]
+        sales = amounts(operations, r"total (?:net )?(?:revenues?|sales)", len(years))
+        if not sales:
+            sales = amounts(
+                operations,
+                r"(?<!deferred )(?<!resource )(?<!product )(?<!service )(?:net )?(?:revenues?|sales)",
+                len(years),
+            )
         scale = 0.001 if unit[1].lower() == "thousands" else 1
         return dict(
             income=income[target] * scale,
