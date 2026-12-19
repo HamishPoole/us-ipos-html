@@ -1,11 +1,21 @@
-// Ranks IPOs by how expensive they were against their GICS peers at the same
-// trading age, for the "Jump to most undervalued / overvalued" buttons.
+// Ranks IPOs with Joel Greenblatt's magic formula for the "Jump to most
+// undervalued / overvalued" buttons, at the same trading age for every IPO.
 //
-// The ratios come from the price chart's earnings archive and follow at() in
-// path-earnings.ts, so a pick matches the chart's hover box at that session.
+//   Earnings yield    = EBIT ÷ enterprise value
+//   Return on capital = EBIT ÷ (net working capital + net fixed assets)
+//
+// Each IPO is ranked on both (1 = highest) and the two ranks are added: the
+// lowest sum is the most undervalued, the highest the most overvalued.
+//
+// Market value follows at() in path-earnings.ts (shares × the session close),
+// so it matches the price chart's hover box. EBIT is operating income: the
+// chart's dated figures first, then the latest SEC annual report filed by that
+// session. Balance-sheet items come from the latest SEC balance sheet filed by
+// then. The filings carry no net fixed assets, so capital is approximated as
+// total assets − cash − current liabilities, which also counts intangibles.
 import { json } from "./archive";
 
-type Fact = { income?: number; sales?: number; label?: string };
+type Fact = { operating?: number; label?: string };
 type Input = {
   start: number;
   shares: number | null;
@@ -15,32 +25,61 @@ type Input = {
   changes: [number, Fact | null][];
 };
 type Book = { dates: string[]; stocks: Record<string, Input> };
+type Filing = {
+  kind: string;
+  end: string;
+  filed: string;
+  form: string;
+  operating?: number;
+  assets?: number;
+  cash?: number;
+  currentLiabilities?: number;
+  debt?: number;
+  longDebt?: number;
+};
 export type Listing = {
   t: string;
   d: string;
-  p?: (number | null)[] | null;
-  gics: string;
   sec: string;
-  group: string;
-  industry: string;
-  subIndustry: string;
-};
-type Ratios = {
-  pe: number | null;
-  ey: number | null;
-  ps: number | null;
-  basis: string;
+  p?: (number | null)[] | null;
 };
 
-let archive: Promise<Book> | undefined;
+/** Greenblatt leaves out financial firms, utilities and the smallest companies. */
+export const EXCLUDED_SECTORS = ["Financials", "Utilities"];
+export const MIN_CAP = 50; // US$ millions
+
+let archives: Promise<[Book, Record<string, Filing[]>]> | undefined;
 const load = () =>
-  (archive ??= json<Book>("./lab/path-earnings.gz", true).catch((e) => {
-    archive = undefined;
+  (archives ??= Promise.all([
+    json<Book>("./lab/path-earnings.gz", true),
+    json<Record<string, Filing[]>>("./lab/financials.gz", true),
+  ]).catch((e) => {
+    archives = undefined;
     throw e;
   }));
 
-/** P/E, earnings yield (%) and P/S at session i, as in at() in path-earnings.ts. */
-function ratios(book: Book, row: Listing, i: number): Ratios | null {
+const latest = (filings: Filing[], ok: (f: Filing) => boolean) =>
+  filings
+    .filter(ok)
+    .sort(
+      (a, b) => a.end.localeCompare(b.end) || a.filed.localeCompare(b.filed),
+    )
+    .pop();
+
+type Inputs = {
+  ebit: number;
+  ev: number;
+  capital: number;
+  ebitBasis: string;
+  balanceBasis: string;
+};
+/** The formula's inputs at session i, in US$ millions, or null if any is missing. */
+function inputs(
+  book: Book,
+  filings: Filing[],
+  row: Listing,
+  i: number,
+): Inputs | null {
   const path = book.stocks[row.t + "@" + row.d];
   const day = path && book.dates[path.start + i];
   const close = path?.closes[i];
@@ -55,112 +94,81 @@ function ratios(book: Book, row: Listing, i: number): Ratios | null {
     if (filed > day) break;
     shares = count;
   }
-  const cap = shares ? shares * close : null,
-    income = fact?.income,
-    sales = fact?.sales;
-  // Values this far out are almost always unit or extraction errors.
-  const within = (v: number | null, limit: number) =>
-    v != null && Math.abs(v) <= limit ? v : null;
-  const ps = cap && sales && sales > 0 ? cap / sales : null;
+  const cap = shares ? shares * close : null;
+  if (!cap || cap < MIN_CAP) return null;
+  const annual = latest(
+    filings,
+    (f) => f.kind === "FY" && f.filed <= day && f.operating != null,
+  );
+  const ebit = fact?.operating ?? annual?.operating;
+  const balance = latest(
+    filings,
+    (f) =>
+      f.kind === "Balance" &&
+      f.filed <= day &&
+      f.assets != null &&
+      f.currentLiabilities != null,
+  );
+  if (ebit == null || !balance) return null;
+  const cash = balance.cash ?? 0;
+  const ev = cap + (balance.debt ?? 0) + (balance.longDebt ?? 0) - cash;
+  const capital = balance.assets! - cash - balance.currentLiabilities!;
+  if (ev <= 0 || capital <= 0) return null;
   return {
-    pe: within(cap && income != null && income > 0 ? cap / income : null, 1000),
-    ey: within(cap && income != null ? (100 * income) / cap : null, 200),
-    ps: ps != null && ps >= 0.01 ? within(ps, 1000) : null,
-    basis: fact?.label ?? "",
+    ebit,
+    ev,
+    capital,
+    ebitBasis:
+      fact?.operating != null
+        ? (fact.label ?? "")
+        : `${annual!.form} for ${annual!.end}`,
+    balanceBasis: `${balance.form} balance sheet at ${balance.end}, filed ${balance.filed}`,
   };
 }
 
-/**
- * Each ratio scored so that higher means more expensive. Multiples compare on
- * a log scale; earnings yield (which covers loss-makers) by its negative. The
- * floor stops a tightly clustered peer group from inflating every difference.
- */
-export const METRICS = {
-  ps: { name: "price-to-sales", unit: "×", score: Math.log, floor: 0.25 },
-  ey: {
-    name: "earnings yield",
-    unit: "%",
-    score: (v: number) => -v,
-    floor: 2.5,
-  },
-  pe: { name: "P/E", unit: "×", score: Math.log, floor: 0.25 },
-} as const;
-type Metric = keyof typeof METRICS;
-const LEVELS = [
-  [8, "subIndustry", "GICS sub-industry"],
-  [6, "industry", "GICS industry"],
-  [4, "group", "GICS industry group"],
-  [2, "sec", "GICS sector"],
-] as const;
-/** Fewest peers with the ratio at that session for a comparison to count. */
-export const MIN_PEERS = 5;
-
-export type Ranked = {
+export type Ranked = Inputs & {
   row: Listing;
-  score: number;
-  metric: Metric;
-  value: number;
-  median: number;
-  peers: number;
-  level: string;
-  bucket: string;
-  basis: string;
-};
-const middle = (v: number[]) => {
-  const s = [...v].sort((a, b) => a - b),
-    h = s.length >> 1;
-  return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2;
+  earningsYield: number;
+  returnOnCapital: number;
+  yieldRank: number;
+  capitalRank: number;
+  combined: number;
 };
 
-/**
- * Scores every candidate with a close at `session` against peers at the same
- * session. The peer bucket is the narrowest GICS level where some ratio has at
- * least MIN_PEERS peers; within it, the ratio with the most peer data is used.
- * Returned from cheapest (most undervalued) to most expensive.
- */
+/** Candidates with every input at `session`, from most undervalued to most overvalued. */
 export async function rankValuations(
   candidates: Listing[],
-  pool: Listing[],
   session: number,
-) {
-  const book = await load();
-  const at = new Map<Listing, Ratios | null>();
-  for (const row of new Set([...candidates, ...pool]))
-    at.set(row, ratios(book, row, session));
-  const out: Ranked[] = [];
+): Promise<Ranked[]> {
+  const [book, financials] = await load();
+  const scored: Ranked[] = [];
   for (const row of candidates) {
-    const own = at.get(row);
-    if (!own || !row.gics) continue;
-    for (const [digits, field, level] of LEVELS) {
-      const code = row.gics.slice(0, digits);
-      const peers = pool.filter(
-        (p) => p.t !== row.t && p.gics.startsWith(code) && at.get(p),
-      );
-      const values = (m: Metric) =>
-        peers.map((p) => at.get(p)![m]).filter((v): v is number => v != null);
-      // Most peer data first; ties go to the order of METRICS.
-      const choice = (Object.keys(METRICS) as Metric[])
-        .filter((m) => own[m] != null && values(m).length >= MIN_PEERS)
-        .sort((a, b) => values(b).length - values(a).length)[0];
-      if (!choice) continue;
-      const { score, floor } = METRICS[choice];
-      const raw = values(choice),
-        scored = raw.map(score),
-        centre = middle(scored),
-        spread = 1.4826 * middle(scored.map((v) => Math.abs(v - centre)));
-      out.push({
+    if (EXCLUDED_SECTORS.includes(row.sec)) continue;
+    const data = inputs(book, financials[row.t] ?? [], row, session);
+    if (data)
+      scored.push({
+        ...data,
         row,
-        score: (score(own[choice]!) - centre) / Math.max(spread, floor),
-        metric: choice,
-        value: own[choice]!,
-        median: middle(raw),
-        peers: raw.length,
-        level,
-        bucket: row[field],
-        basis: own.basis,
+        earningsYield: data.ebit / data.ev,
+        returnOnCapital: data.ebit / data.capital,
+        yieldRank: 0,
+        capitalRank: 0,
+        combined: 0,
       });
-      break;
-    }
   }
-  return out.sort((a, b) => a.score - b.score);
+  const rank = (key: "earningsYield" | "returnOnCapital") =>
+    new Map(
+      [...scored].sort((a, b) => b[key] - a[key]).map((x, i) => [x, i + 1]),
+    );
+  const byYield = rank("earningsYield"),
+    byCapital = rank("returnOnCapital");
+  for (const x of scored) {
+    x.yieldRank = byYield.get(x)!;
+    x.capitalRank = byCapital.get(x)!;
+    x.combined = x.yieldRank + x.capitalRank;
+  }
+  // Ties on the combined rank go to the higher earnings yield.
+  return scored.sort(
+    (a, b) => a.combined - b.combined || b.earningsYield - a.earningsYield,
+  );
 }

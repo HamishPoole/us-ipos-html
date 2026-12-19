@@ -52,11 +52,11 @@
         <div class="jump-buttons">
           <button type="button" class="jump-btn under" data-dir="under">
             Jump to most undervalued
-            <small>Cheapest against its GICS peers</small>
+            <small>Best rank on Greenblatt's magic formula</small>
           </button>
           <button type="button" class="jump-btn over" data-dir="over">
             Jump to most overvalued
-            <small>Most expensive against its GICS peers</small>
+            <small>Worst rank on Greenblatt's magic formula</small>
           </button>
         </div>
         <div class="jump-controls">
@@ -65,23 +65,28 @@
             <select id="jumpSession">
               <option value="0">the listing day</option>
               <option value="5">5 trading sessions</option>
-              <option value="20" selected>20 trading sessions</option>
+              <option value="20">20 trading sessions</option>
               <option value="60">60 trading sessions</option>
-              <option value="120">120 trading sessions</option>
+              <option value="120" selected>120 trading sessions</option>
             </select></label
           >
           <details>
             <summary>How are IPOs ranked?</summary>
             <p class="sub">
-              Each IPO is compared with peers at the same number of trading
-              sessions after their own listings. Peers come from the narrowest
-              GICS level with at least five that have a valuation ratio. Within
-              that group the ratio with the most peer data is used:
-              price-to-sales, earnings yield (which includes loss-makers) or
-              P/E. The IPO's distance from the peer median, scaled by how widely
-              the peers vary, sets its rank. Ratios come from the dated SEC and
-              prospectus figures in the price chart's hover box. Ratios above
-              1,000× or yields beyond ±200% are treated as data errors.
+              Joel Greenblatt's magic formula ranks every IPO on two measures at
+              the same number of trading sessions after its listing: earnings
+              yield (EBIT ÷ enterprise value) and return on capital (EBIT ÷ net
+              working capital plus net fixed assets). The two ranks are added;
+              the lowest total is the most undervalued and the highest the most
+              overvalued. As in the formula, financial firms, utilities and
+              companies under $50m are left out. EBIT is operating income from
+              the price chart's dated figures or the latest annual report filed
+              by then; debt and cash come from the latest SEC balance sheet
+              filed by then. Those filings report no net fixed assets, so
+              capital is approximated as total assets less cash and current
+              liabilities, which also counts intangibles. Few IPOs file a
+              balance sheet in their first weeks, so later sessions rank more of
+              them.
             </p>
           </details>
         </div>
@@ -145,6 +150,10 @@
           <fieldset id="benchmarks">
             <legend>Show median lines · overall and four GICS levels</legend>
             <div id="peerChoices"></div>
+          </fieldset>
+          <fieldset id="companies">
+            <legend>Compare with a company</legend>
+            <div id="companyChoices"></div>
           </fieldset>
         </details>
         <div class="chart" id="path"></div>

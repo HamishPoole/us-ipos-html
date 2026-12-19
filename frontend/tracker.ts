@@ -12,6 +12,7 @@ import {
   tipFor,
 } from "./charts";
 import snapshotUrl from "../data/tracker.json?url";
+import reference from "../data/reference-ipos.json";
 const response = await fetch(snapshotUrl);
 if (!response.ok) {
   $("h1").textContent = "Unable to load IPO data";
@@ -20,7 +21,14 @@ if (!response.ok) {
 const D: typeof import("../data/tracker.json") = await response.json();
 type Row = (typeof D.rows)[number];
 type Summary = (typeof D.splits)[number]["rows"][number];
-type Series = { v: (number | null)[]; c: string };
+/** `dash`, `width` and `label` override the defaults; a label is drawn at the line's end. */
+type Series = {
+  v: (number | null)[];
+  c: string;
+  dash?: string;
+  width?: number;
+  label?: string;
+};
 interface ChartOptions {
   H?: number;
   series: Series[];
@@ -261,6 +269,7 @@ function lineChart(
         fill: "none",
         stroke: css(s.c),
         "stroke-dasharray":
+          s.dash ??
           (
             {
               "--peer": "6 3",
@@ -268,12 +277,31 @@ function lineChart(
               "--group": "10 4",
               "--industry": "7 3 2 3",
             } as Record<string, string>
-          )[s.c] ?? "none",
-        "stroke-width": 2,
+          )[s.c] ??
+          "none",
+        "stroke-width": s.width ?? 2,
         "stroke-linejoin": "round",
       },
       svg,
     );
+    let end = s.v.length - 1;
+    while (end >= 0 && s.v[end] == null) end--;
+    if (s.label && end >= 0) {
+      const text = el(
+        "text",
+        {
+          x: x(end),
+          y: y(s.v[end]!) - 7,
+          "text-anchor": end > xmax / 2 ? "end" : "start",
+          stroke: css("--surface"),
+          "stroke-width": 3,
+          "paint-order": "stroke",
+        },
+        svg,
+      );
+      text.textContent = s.label;
+      text.style.fill = css("--ink2");
+    }
     dots.push(
       el(
         "circle",
@@ -462,6 +490,17 @@ async function drawPath() {
     (c) => c.available && enabled.has(c.field),
   );
   const series: Series[] = visible.map((c) => ({ v: c.v, c: c.color }));
+  const shown = COMPANIES.filter(
+    ([t]) => companiesOn.has(t) && t !== sel.t && companyPaths.has(t),
+  );
+  for (const [t, name, dash] of shown)
+    series.push({
+      v: companyPaths.get(t)!.p,
+      c: "--ink2",
+      dash,
+      width: 1.5,
+      label: name,
+    });
   series.push({ v: sp, c: "--s1" });
   const band = !choice && enabled.has("all") ? [D.q25, D.q75] : undefined;
   const vals = [...series.flatMap((s) => s.v), ...(band?.flat() ?? [])].filter(
@@ -476,6 +515,14 @@ async function drawPath() {
     `<div class="legend"><span title="Listed ${sel.d}"><i style="background:var(--s1)"></i><b>${ticker}</b> · ${esc(sel.c)}</span><span><b>${pct(sp[last])}</b> · ${age(last)}</span></div>` +
     (keys.length
       ? `<div class="legend"><b>Medians</b> ${keys.join(" ")}${band ? ' <span title="Overall 25th–75th percentile"><i class="band"></i>Middle 50%</span>' : ""}</div>`
+      : "") +
+    (shown.length
+      ? `<div class="legend"><b>Companies</b> ${shown
+          .map(
+            ([t, name]) =>
+              `<span title="Listed ${companyPaths.get(t)!.d}"><i style="background:var(--ink2)"></i>${name} · ${companyPaths.get(t)!.d.slice(0, 4)}</span>`,
+          )
+          .join(" ")}</div>`
       : "");
   $("#activeCount").textContent =
     `· ${visible.length} of 5 shown${choice ? " · " + filter : ""}`;
@@ -523,6 +570,38 @@ async function drawPath() {
       ),
   });
 }
+// ---------- company comparisons: well-known IPOs, each from its own listing day
+const COMPANIES = [
+  ["ANT", "Anthropic", "5 3"],
+  ["SPCX", "SpaceX", "1 3"],
+  ["FB", "Facebook", "9 3 2 3"],
+  ["WE", "WeWork", "3 2"],
+] as const;
+// Facebook (2012) predates the tracker and comes from data/reference-ipos.json.
+// WeWork has no price history in the available sources.
+const companyPaths = new Map<string, { d: string; p: (number | null)[] }>();
+for (const [t] of COMPANIES) {
+  const row =
+    D.rows.find((r) => r.t === t && r.p) ??
+    reference.rows.find((r) => r.t === t);
+  if (row?.p) companyPaths.set(t, { d: row.d, p: row.p });
+}
+const companiesOn = new Set<string>();
+$("#companyChoices").innerHTML = COMPANIES.map(([t, name]) => {
+  const path = companyPaths.get(t);
+  return path
+    ? `<label class="company-toggle" title="Listed ${path.d}"><input type="checkbox" data-company="${t}" />${name}</label>`
+    : `<label class="company-toggle" title="No price history in the available sources"><input type="checkbox" data-company="${t}" disabled />${name} <small>no data</small></label>`;
+}).join("");
+$("#companyChoices").addEventListener("change", (e) => {
+  const key = (e.target as HTMLInputElement).dataset.company!;
+  if (companiesOn.has(key)) companiesOn.delete(key);
+  else companiesOn.add(key);
+  drawPath();
+  document
+    .querySelector<HTMLInputElement>(`input[data-company="${key}"]`)
+    ?.focus({ preventScroll: true });
+});
 $("#peerChoices").addEventListener("change", (e) => {
   const key = (e.target as HTMLInputElement).dataset.level!;
   if (enabled.has(key)) enabled.delete(key);
@@ -540,41 +619,38 @@ $("#pick").addEventListener("change", (e) => {
   }
 });
 
-// ---------- jump to the most under- or overvalued IPO
-// Candidates are this view's IPOs; peers are every IPO with a price path.
-const valuationPool = D.rows.filter((r) => r.p);
+// ---------- jump to the most under- or overvalued IPO (magic formula)
 const rankings = new Map<number, ReturnType<typeof rank>>();
 function rank(session: number) {
   return import("./path-valuation").then((m) =>
-    m.rankValuations(pickable, valuationPool, session),
+    m.rankValuations(pickable, session),
   );
 }
 const sessionName = (n: number) =>
   n ? `${n} trading sessions` : "the listing day";
+const percent = (v: number) =>
+  (v < 0 ? "−" : "") +
+  Math.abs(v * 100).toLocaleString("en-US", { maximumFractionDigits: 1 }) +
+  "%";
 async function jump(direction: "under" | "over") {
   const session = Number($("#jumpSession").value);
   const status = $("#jumpResult");
-  status.textContent = "Ranking valuations against peers…";
+  status.textContent = "Ranking IPOs on the magic formula…";
   if (!rankings.has(session)) rankings.set(session, rank(session));
   let ranked;
   try {
     ranked = await rankings.get(session)!;
   } catch {
     rankings.delete(session);
-    status.textContent = "The earnings archive is unavailable. Try again.";
+    status.textContent = "The financial statements are unavailable. Try again.";
     return;
   }
-  const { METRICS } = await import("./path-valuation");
-  if (!ranked.length) {
-    status.textContent = `No IPO has five or more peers with a valuation ratio after ${sessionName(session)}.`;
+  if (ranked.length < 2) {
+    status.textContent = `Too few IPOs have operating income, a balance sheet and a market value after ${sessionName(session)}. Try a later session.`;
     return;
   }
   const pick = direction === "under" ? ranked[0] : ranked[ranked.length - 1];
-  const { name, unit } = METRICS[pick.metric];
-  const show = (v: number) =>
-    (v < 0 ? "−" : "") +
-    Math.abs(v).toLocaleString("en-US", { maximumFractionDigits: 1 }) +
-    unit;
+  const n = ranked.length;
   selectIPO(byT[pick.row.t]);
   status.textContent = "";
   // The explanation sits above the chart, where the jump lands.
@@ -582,9 +658,9 @@ async function jump(direction: "under" | "over") {
   note.hidden = false;
   note.scrollIntoView({ behavior: "smooth", block: "start" });
   note.innerHTML =
-    `<b>${esc(pick.row.t)}</b> is the most ${direction}valued of ${ranked.length} IPOs ranked after ${sessionName(session)}: ` +
-    `${name} ${show(pick.value)} against a median of ${show(pick.median)} for ${pick.peers} ${esc(pick.bucket)} peers (${pick.level}).` +
-    (pick.basis ? ` Figures: ${esc(pick.basis)}.` : "");
+    `<b>${esc(pick.row.t)}</b> is the most ${direction}valued of ${n} IPOs on Greenblatt's magic formula after ${sessionName(session)}: ` +
+    `earnings yield ${percent(pick.earningsYield)} (rank ${pick.yieldRank} of ${n}) and return on capital ${percent(pick.returnOnCapital)} (rank ${pick.capitalRank} of ${n}). ` +
+    `<small>EBIT ${esc(pick.ebitBasis)} · ${esc(pick.balanceBasis)}.</small>`;
 }
 document
   .querySelectorAll<HTMLButtonElement>(".jump-btn")
