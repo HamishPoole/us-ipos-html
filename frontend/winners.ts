@@ -551,6 +551,6 @@ render();
 let rz: number;
 addEventListener("resize", () => {
   clearTimeout(rz);
-  rz = setTimeout(drawAll, 120);
+  rz = window.setTimeout(drawAll, 120);
 });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);

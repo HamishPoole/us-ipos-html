@@ -1,11 +1,5 @@
 import { esc, pct } from "./charts";
-import {
-  average,
-  quantile,
-  numeric,
-  type Listing,
-  type Value,
-} from "./research-model";
+import { average, quantile, numeric, type Value } from "./research-model";
 
 export function statistic(values: number[], metric: string) {
   if (!values.length) return null;
@@ -14,10 +8,10 @@ export function statistic(values: number[], metric: string) {
     : quantile(values, 0.5);
 }
 
-export function curve(
-  rows: Listing[],
-  factor: (r: Listing) => Value,
-  outcome: (r: Listing) => Value,
+export function curve<T>(
+  rows: T[],
+  factor: (r: T) => Value,
+  outcome: (r: T) => Value,
   metric: string,
   width: number,
   confidence: number,

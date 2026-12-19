@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!Caddyfile
+!dist/
+!dist/*.html
+!dist/assets/
+!dist/assets/*.js
+!dist/assets/*.css
+!dist/assets/*.json
+!dist/ownership/
+!dist/ownership/*.gz
+!dist/lab/
+!dist/lab/*.gz

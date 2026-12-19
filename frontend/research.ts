@@ -1,3 +1,4 @@
+import {included} from "./cohort";
 import { esc, pct, median } from "./charts";
 import {
   average,
@@ -72,7 +73,7 @@ async function initialize() {
       "Research and price dates differ. Run make refresh to rebuild the paired data.";
     return;
   }
-  const all = tracker.rows.map((row) =>
+  const all = tracker.rows.filter(row=>included(row.t)).map((row) =>
     enrich(
       row,
       byKey[row.t + "@" + row.d] ?? { method: "Unknown" },
@@ -118,7 +119,19 @@ async function initialize() {
  </form>
  <p id="attrition" class="sub"></p>
  <section id="analysis" aria-live="polite"></section>
+ <section class="methods" aria-labelledby="factor-guide">
+ <h3 id="factor-guide">How the Ritter Factor Explorer works</h3>
+ <p>Choose a factor, such as offer price, company age or how far the final offer price moved from the initial range midpoint. Then select an outcome, such as six-month win rate or median return. The universe and filters control which IPOs are included. Entry and horizon set the start and end of the return window. Each comparison uses IPOs with both the factor and outcome available.</p>
+ <p>The horizontal axis shows the factor. Each point on the line estimates the outcome using IPOs with nearby factor values. Narrow smoothing uses fewer nearby IPOs and shows more local variation. Wider smoothing uses more IPOs. The shaded band shows the uncertainty around each point, and orange marks the highest estimate in the selected sample. Check the IPO count and compare the earlier and later periods before drawing conclusions from a peak.</p>
+ </section>
  <details class="methods"><summary>Definitions, sources and coverage</summary>
+ <h3>Win rate</h3>
+ <p>What percentage of IPOs made money? Divide the number with a return above zero by the number with a known return, then multiply by 100. The starting price comes from Entry and the end date from Horizon. Flat returns count in the total but do not count as wins. IPOs missing either price are excluded.</p>
+ <p>For example, if 6 of 10 IPOs rose, 3 fell and 1 finished flat, the win rate is <strong>60%</strong>. This measures how often a gain occurred. A few large losses could still leave the average return negative. The Factor Explorer curve estimates the win rate among IPOs near each factor value.</p>
+ <h3>Opening gap (%)</h3>
+ <p>How far did the first trading price move from the final IPO offer price? Calculate <strong>(opening price ÷ offer price − 1) × 100</strong>. A positive gap means trading began above the offer. A negative gap means it began below. Changing Entry or Horizon changes the return being studied, while the opening gap stays fixed.</p>
+ <p>For example, an IPO offered at $20 that opens at $25 has a <strong>+25% opening gap</strong>. If it closes at $22, the offer-to-close return is +10% and the open-to-close return is −12%. An investor buying at the open paid $25 and missed the initial jump.</p>
+ <h3>Coverage and methodology</h3>
  <p>Controls apply to this explorer. Six-month cohorts use the original first-close outcome. Use all listings for predictive comparisons. Returns exclude dividends and the broken ACDC series. Missing observations are omitted per calculation. Volatility uses the standard deviation of at least ten daily close-to-close log returns, annualised over 252 sessions. Max drawdown measures peak-to-trough declines from the first close using available sessions.</p>
  <p>The Ritter screen approximates the operating-company sample with a matched CRSP identifier, $5 minimum and known exclusions for ADRs, units, shells, direct listings, funds, banks, REITs, limited partnerships and best-efforts offerings. Historical coverage varies. Age uses the listing year less the founding year. Multiple classes can have equal voting rights. Unequal votes require explicit one-vote and higher-vote terms on the prospectus cover. Other multiple-class cases remain unknown.</p>
  <p>Prospectus values are automated estimates from available SEC covers and summary statements. The first observed range may be a revision. Lead is the first recognised syndicate name. Buyout coverage is partial. Sales use trailing twelve months where available or the latest identified fiscal year. Real amounts use December 2024 dollars at listing. Capitalisation uses Ritter post-issue shares or the SEC prospectus total for single-class issues, before optional overallotments. Uncertain split histories and extreme close-to-offer ratios are omitted from offer comparisons.</p>

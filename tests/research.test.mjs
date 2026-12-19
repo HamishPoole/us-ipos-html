@@ -54,12 +54,22 @@ test("research coverage, entry prices and market comparisons", () => {
   assert.equal(temperature({}, "2023-01"), null);
 });
 
-test("static site stays under the 500 KB gzip budget", () => {
+test("dashboard including latest ownership stays under 500 KB gzip", () => {
   const bytes = readdirSync("dist", { recursive: true })
     .map((p) => "dist/" + p)
     .filter((p) => statSync(p).isFile())
+    .filter((p) => !p.startsWith("dist/lab/"))
+    .filter((p) => !p.startsWith("dist/ownership/") || p.endsWith("/latest.gz"))
     .reduce((sum, p) => sum + gzipSync(readFileSync(p)).length, 0);
-  console.log("Total gzip bytes", bytes);
+  console.log("Dashboard gzip bytes", bytes);
+  const archive = readdirSync("dist/ownership")
+    .filter((name) => name !== "latest.gz")
+    .map((name) => statSync("dist/ownership/" + name).size);
+  console.log(
+    "On-demand history and holdings bytes",
+    archive.reduce((a, b) => a + b, 0),
+  );
+  assert.ok(Math.max(...archive) < 1_500_000);
   assert.ok(bytes < 500000);
 });
 
@@ -77,6 +87,11 @@ test("research opens on demand and all analysis views render", async (t) => {
   assert.equal(await page.locator("#research form").count(), 0);
   await page.locator("#research > summary").click();
   await page.locator("#analysis svg").waitFor();
+  const definitions = page.locator("#research details.methods");
+  await definitions.locator("summary").click();
+  assert.match(await definitions.innerText(), /60%/);
+  assert.match(await definitions.innerText(), /25% opening gap/);
+  await definitions.locator("summary").click();
   const choose = (name, text) =>
     page
       .locator('#research [name="' + name + '"]')

@@ -1,0 +1,54 @@
+#path .tip:has(.earnings) {
+  width: min(100%, 490px);
+  padding: 9px;
+  box-sizing: border-box;
+}
+.earnings {
+  font-size: 12px;
+  line-height: 1.45;
+}
+.earnings b {
+  color: var(--pos-text);
+  font-size: 14px;
+}
+.earnings table {
+  margin: 5px 0;
+  white-space: normal;
+  font-size: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.earnings :is(td, th) {
+  padding: 3px 2px;
+  position: static;
+  cursor: default;
+  text-align: right;
+}
+.earnings th:first-child {
+  text-align: left;
+  text-transform: capitalize;
+}
+.earnings tbody tr:first-child > * {
+  font-weight: 700;
+  background: var(--band);
+  color: var(--ink);
+}
+.earnings small {
+  color: var(--ink2);
+  font-size: 11px;
+}
+@media (max-width: 560px) {
+  .earnings {
+    font-size: 10px;
+  }
+  .earnings td small {
+    display: block;
+    font-size: 9px;
+  }
+  .earnings b {
+    font-size: 12px;
+  }
+  .earnings table {
+    table-layout: fixed;
+    overflow-wrap: anywhere;
+  }
+}

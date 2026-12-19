@@ -15,11 +15,19 @@
           >Unsuccessful IPOs</a
         >
         <a href="treemap.html">GICS Treemap</a>
+        <a href="ownership.html">Ownership</a>
+        <a href="company.html">Company Research</a>
+        <a href="strategy.html">Strategy Lab</a>
+        <a href="backtesting.html">Backtesting</a>
+        <a href="data.html">Data</a>
+        <a href="analysts.html">Analyst changes</a>
+        <a href="buybacks.html">Buybacks</a>
+        <a href="screener.html">Screeners</a>
       </nav>
       <div class="top">
         <div>
           <div class="eyebrow">
-            US equities · IPO research · <span id="built"></span>
+            US equities · IPO tracker · <span id="built"></span>
           </div>
           <h1>US IPO tracker</h1>
           <p class="lede" id="lede"></p>
@@ -34,22 +42,6 @@
         </button>
       </div>
 
-      <section
-        class="card kpis"
-        id="kpis"
-        aria-label="Headline figures"
-      ></section>
-
-      <details id="research" class="card">
-        <summary>
-          IPO research
-          <small
-            >Factor Explorer · Pricing · Fundamentals · Market cycles</small
-          >
-        </summary>
-        <div class="research-body">Loading research…</div>
-      </details>
-      <script type="module" src="./frontend/explorer.ts"></script>
       <section id="recent" class="card">
         <div class="head">
           <div>
@@ -59,7 +51,7 @@
               available history.
             </p>
           </div>
-          <a href="#tableTitle">Browse all IPOs</a>
+          <a href="#tableTitle">Open IPO browser ↓</a>
         </div>
         <div id="recentList"></div>
       </section>
@@ -68,8 +60,8 @@
           <div>
             <h2>Price path after listing</h2>
             <p class="sub">
-              Change from the listing-day close over the first 120 trading
-              sessions. Pick an IPO to compare it with the median.
+              Session 0 is each IPO’s listing-day close. Each line tracks the
+              percentage change from that close for up to 120 trading sessions.
             </p>
           </div>
           <input
@@ -82,42 +74,69 @@
           />
           <datalist id="tickers"></datalist>
         </div>
-        <div class="legend" id="pathLegend"></div>
+        <div id="pathLegend"></div>
+        <details id="comparisons">
+          <summary>Compare medians <span id="activeCount"></span></summary>
+          <p>
+            <label
+              >Better fundamentals only
+              <select id="better">
+                <option value="">Off · All peers</option>
+                <option value="1">Higher earnings yield</option>
+                <option value="3">Higher net margin</option>
+                <option value="0">Lower positive P/E</option>
+                <option value="2">Lower price-to-sales</option>
+                <option value="all">Better on all four</option>
+              </select></label
+            >
+          </p>
+          <p class="sub">
+            Peers must strictly beat the selected IPO at the same session. Ties
+            and missing values are excluded. The peer set can change each
+            session.
+          </p>
+          <fieldset id="benchmarks">
+            <legend>Show median lines · overall and four GICS levels</legend>
+            <div id="peerChoices"></div>
+          </fieldset>
+        </details>
         <div class="chart" id="path"></div>
+        <p id="peerSummary" aria-live="polite"></p>
+        <details id="peerHelp">
+          <summary>How are these IPOs compared?</summary>
+          <p class="sub">
+            GICS groups companies by business activity, from broad sector to
+            specific sub-industry. Each box shows where the selected IPO fits.
+            Some levels share a name or contain the same IPOs, so their lines
+            can overlap.
+          </p>
+          <p class="sub">
+            The overall line and shaded middle 50% use the six-month comparison
+            sample. Each GICS line excludes the selected IPO and shows the
+            middle return among peers with a closing price at the same session
+            after their own listings. Counts can change by session. Browser
+            filters only change the table.
+          </p>
+          <p class="sub">
+            Hover to compare earnings at the same trading age. The box uses
+            annual SEC or prospectus figures filed by each session date.
+            Estimated market value uses the session close and post-listing share
+            count. P/E divides that value by positive net income, earnings yield
+            reverses the ratio and includes losses, P/S divides by revenue, and
+            net margin divides income by revenue. Counts exclude the selected
+            issuer. Unknown share bases and missing filings reduce coverage.
+            Trading starts can include mergers or ticker changes.
+          </p>
+        </details>
       </section>
-
-      <div id="overviewStats">
-        <div class="grid2">
-          <section class="card">
-            <h2>Returns by horizon</h2>
-            <p class="sub">
-              Median change from the listing-day close, with 90% interval
-            </p>
-            <div class="chart" id="hz"></div>
-          </section>
-          <section class="card">
-            <h2>Share still above the listing-day close</h2>
-            <p class="sub">
-              IPOs in the six-month comparison, by trading session
-            </p>
-            <div class="chart" id="hit"></div>
-          </section>
-        </div>
-
-        <h2 style="margin: 32px 0 0">What separated the better IPOs</h2>
-        <p class="sub">
-          Median six-month change by group. Lines show 90% bootstrap intervals;
-          overlapping lines mean the gap may be noise.
-        </p>
-        <div class="grid2" id="splits"></div>
-      </div>
 
       <section class="card">
         <div class="head">
           <div>
-            <h2 id="tableTitle">All IPOs</h2>
+            <h2 id="tableTitle">IPO browser</h2>
             <p class="sub">
-              Click a row to plot it above. Click a heading to sort.
+              Select a listing to plot its history above. Sort by any column
+              heading.
             </p>
           </div>
           <span class="count" id="count"></span>
@@ -147,6 +166,48 @@
           </table>
         </div>
       </section>
+      <section
+        class="card kpis"
+        id="kpis"
+        aria-label="Headline figures"
+      ></section>
+
+      <div id="overviewStats">
+        <div class="grid2">
+          <section class="card">
+            <h2>Returns by horizon</h2>
+            <p class="sub">
+              Median change from the listing-day close, with 90% interval
+            </p>
+            <div class="chart" id="hz"></div>
+          </section>
+          <section class="card">
+            <h2>Share still above the listing-day close</h2>
+            <p class="sub">
+              IPOs in the six-month comparison, by trading session
+            </p>
+            <div class="chart" id="hit"></div>
+          </section>
+        </div>
+
+        <h2 style="margin: 32px 0 0">What separated the better IPOs</h2>
+        <p class="sub">
+          Median six-month change by group. Lines show 90% bootstrap intervals;
+          overlapping lines mean the gap may be noise.
+        </p>
+        <div class="grid2" id="splits"></div>
+      </div>
+
+      <details id="research" class="card">
+        <summary>
+          IPO research
+          <small
+            >Factor Explorer · Pricing · Fundamentals · Market cycles</small
+          >
+        </summary>
+        <div class="research-body">Loading research…</div>
+      </details>
+      <script type="module" src="./frontend/explorer.ts"></script>
       <p class="note" id="foot"></p>
     </main>
     <script type="module" src="./frontend/tracker.ts"></script>

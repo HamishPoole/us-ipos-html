@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>US IPO tracker · Ownership</title>
+    <link rel="stylesheet" href="./assets/base.css" />
+    <link rel="stylesheet" href="./assets/ownership.css" />
+  </head>
+  <body>
+    <main>
+      <nav class="nav">
+        <a href="index.html">Overview</a>
+        <a href="successful.html">Successful IPOs</a>
+        <a href="index.html?view=unsuccessful">Unsuccessful IPOs</a>
+        <a href="treemap.html">GICS Treemap</a>
+        <a class="on" aria-current="page" href="ownership.html">Ownership</a>
+        <a href="company.html">Company Research</a>
+        <a href="strategy.html">Strategy Lab</a>
+        <a href="backtesting.html">Backtesting</a>
+        <a href="data.html">Data</a>
+        <a href="analysts.html">Analyst changes</a>
+        <a href="buybacks.html">Buybacks</a>
+        <a href="screener.html">Screeners</a>
+      </nav>
+      <div class="top">
+        <div>
+          <div class="eyebrow" id="stamp">SEC Form 13F</div>
+          <h1>Institutional ownership</h1>
+          <p class="lede">
+            Compare institutional managers, their ownership stakes and changes in reported positions.
+          </p>
+        </div>
+        <button class="theme" id="theme">Theme</button>
+      </div>
+      <div id="controls" class="filters"></div>
+      <section id="stats" class="card kpis"></section>
+      <div id="content" aria-live="polite">Loading quarterly holdings…</div>
+      <details class="card sub">
+        <summary>Methods, coverage and limitations</summary>
+        <p id="coverage"></p>
+        <p>
+          Quarterly snapshots include public 13F stock positions filed by the
+          end of the second month after quarter end. Restatements replace
+          earlier filings and additions supplement them. Options and principal
+          amounts are excluded. Values before 3 January 2023 are converted from
+          thousands to dollars. Shared discretion and reporting exemptions can
+          distort totals.
+        </p>
+        <p>
+          Ownership divides reported shares by historical quarterly shares
+          outstanding from SEC filings or EODHD, where available. Known ADRs and
+          share counts followed by a recorded split are excluded from this
+          ratio. Multiple classes, overlapping reports and changes to share
+          counts can produce ratios above 100%. Top five and HHI use each
+          manager’s share of reported holdings. Effective holders equals 1 /
+          HHI.
+        </p>
+        <p>
+          Demand measures the change in reported shares after recorded splits.
+          It can reflect coverage changes. New and exited positions compare
+          consecutive observed quarters. Exits require a current filing by the
+          previous manager. Retention excludes missing filers. A gap resets
+          observed tenure and the accumulation streak. Manager weight divides
+          the position value by total reported 13F portfolio value.
+        </p>
+        <p>
+          The manager leaderboard defaults to the close of the next session
+          after each manager’s last included filing. For common-cutoff
+          comparisons, six-month price returns start at the first trading close
+          after the common disclosure cutoff. Excess subtracts the S&amp;P 500
+          price return over matching dates. Drawdown uses available closing
+          prices. Missing endpoints are excluded. Portfolio changes describe
+          reported positions. Actual trade dates are unknown.
+        </p>
+        <p>
+          Manager history uses completed six-month outcomes from initial and new
+          positions available at each cutoff, with at least five observations.
+          Consensus counts managers with a historical win rate above 50%. Later
+          periods are a descriptive holdout. Historical classifications and
+          fundamentals may include revisions.
+        </p>
+        <a
+          href="https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets"
+          >SEC filing archives</a
+        >
+      </details>
+    </main>
+    <script type="module" src="./frontend/ownership.ts"></script>
+  </body>
+</html>

@@ -9,7 +9,6 @@ import time
 import gzip
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-import requests
 
 
 def plain(raw):
@@ -51,6 +50,7 @@ def filings(root, rows):
 
 
 def download(task):
+    import requests
     path, url, ua = task
     try:
         with requests.get(

@@ -10,7 +10,6 @@ import {
   el,
   niceTicks,
   tipFor,
-  sw,
 } from "./charts";
 import snapshotUrl from "../data/tracker.json?url";
 const response = await fetch(snapshotUrl);
@@ -30,7 +29,7 @@ interface ChartOptions {
   yfmt?: (v: number) => string;
   ylo: number;
   yhi: number;
-  tipHTML: (session: number) => string;
+  tipHTML: (session: number) => string | Promise<string>;
   zero?: boolean;
 }
 const unsuccessful =
@@ -145,6 +144,10 @@ if (!unsuccessful) {
     const button = document.createElement("button");
     button.dataset.t = row.t;
     button.title = row.c;
+    button.setAttribute(
+      "aria-label",
+      row.t + " · " + row.c + " · " + pct(row.si),
+    );
     button.innerHTML = `<small>${esc(row.d)}</small><strong>${esc(row.t)}</strong><span>${pct(row.si)}</span>`;
     button.addEventListener("click", () => selectIPO(row));
     $("#recentList").append(button);
@@ -204,7 +207,7 @@ function lineChart(
       svg,
     ).textContent = String(i);
   el("text", { x: W - m.r, y: H - 2, "text-anchor": "end" }, svg).textContent =
-    "trading sessions since listing";
+    "trading sessions since IPO";
   if (band) {
     let d = "";
     band[1].forEach((v, i) => (d += (i ? "L" : "M") + x(i) + "," + y(v)));
@@ -230,6 +233,15 @@ function lineChart(
         d: p,
         fill: "none",
         stroke: css(s.c),
+        "stroke-dasharray":
+          (
+            {
+              "--peer": "6 3",
+              "--sector": "2 3",
+              "--group": "10 4",
+              "--industry": "7 3 2 3",
+            } as Record<string, string>
+          )[s.c] ?? "none",
         "stroke-width": 2,
         "stroke-linejoin": "round",
       },
@@ -262,6 +274,7 @@ function lineChart(
     { x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: "transparent" },
     svg,
   );
+  let active = -1;
   hit.addEventListener("pointermove", (ev) => {
     const b = svg.getBoundingClientRect(),
       i = Math.max(
@@ -287,20 +300,55 @@ function lineChart(
       dots[k].setAttribute("cy", String(y(v)));
       dots[k].setAttribute("opacity", String(1));
     });
-    tip.innerHTML = tipHTML(i);
-    const left = (x(i) * b.width) / W;
-    tip.style.left =
-      (left > b.width * 0.6 ? left - tip.offsetWidth - 14 : left + 14) + "px";
-    tip.style.top = "8px";
-    tip.style.opacity = "1";
+    if (i === active) return;
+    active = i;
+    function show(html: string) {
+      if (active !== i || !tip.isConnected) return;
+      tip.innerHTML = html;
+      const left = (x(i) * b.width) / W;
+      tip.style.left =
+        Math.max(
+          0,
+          left + tip.offsetWidth + 14 > b.width
+            ? left - tip.offsetWidth - 14
+            : left + 14,
+        ) + "px";
+      tip.style.top = "8px";
+      tip.style.opacity = "1";
+    }
+    const content = tipHTML(i);
+    if (typeof content === "string") show(content);
+    else {
+      if (!tip.innerHTML) show("Loading earnings…");
+      content.then(show).catch(() => {
+        show("Earnings archive unavailable");
+        active = -1;
+      });
+    }
   });
   hit.addEventListener("pointerleave", () => {
+    active = -1;
     tip.style.opacity = "0";
     cross.setAttribute("opacity", String(0));
     dots.forEach((d) => d.setAttribute("opacity", String(0)));
   });
 }
-function drawPath() {
+const levels = [
+  ["all", "Overall", 0, "--s2"],
+  ["sec", "GICS sector", 2, "--sector"],
+  ["group", "GICS industry group", 4, "--group"],
+  ["industry", "GICS industry", 6, "--industry"],
+  ["subIndustry", "GICS sub-industry", 8, "--peer"],
+] as const;
+const enabled = new Set<string>(levels.map(([key]) => key));
+let revision = 0;
+const age = (i: number) =>
+  i === 0
+    ? "Listing-day close"
+    : i + " session" + (i === 1 ? "" : "s") + " since IPO";
+$("#better").onchange = () => void drawPath();
+async function drawPath() {
+  const rev = ++revision;
   document
     .querySelectorAll<HTMLElement>("#recentList button")
     .forEach((button) =>
@@ -310,26 +358,153 @@ function drawPath() {
       ),
     );
   const sel = byT[selected],
-    sp = sel && sel.p ? sel.p : [];
-  const vals = [...D.q25, ...D.q75, ...sp].filter((v) => v != null);
-  const series: Series[] = [{ v: D.med, c: "--s2" }];
-  if (sp.length) series.push({ v: sp, c: "--s1" });
+    sp = sel.p ?? [];
+  let last = Math.min(sp.length, D.med.length) - 1;
+  while (last >= 0 && sp[last] == null) last--;
+  const pool = used.filter(
+    (r) =>
+      r !== sel &&
+      r.p &&
+      !(["CCHH", "FDVS"].includes(sel.t) && ["CCHH", "FDVS"].includes(r.t)),
+  );
+  const choice = $("#better").value;
+  const filter = ($("#better") as unknown as HTMLSelectElement)
+    .selectedOptions[0].text;
+  let matches: (Set<unknown> | null)[] | undefined;
+  if (choice) {
+    $("#path").textContent = "Checking peer earnings…";
+    $("#peerSummary").textContent = "";
+    try {
+      matches = await (
+        await import("./path-earnings")
+      ).betterPeers(sel, pool, choice);
+    } catch {
+      if (rev === revision)
+        $("#path").textContent =
+          "Earnings unavailable. Turn off the filter to see all peers.";
+      return;
+    }
+    if (rev !== revision) return;
+  }
+  const comparisons = levels.map(([field, title, digits, color]) => {
+    const code = sel.gics.slice(0, digits);
+    const peers = !digits
+      ? pool
+      : code
+        ? pool.filter((r) => r.gics.startsWith(code))
+        : [];
+    const samples = D.med.map((_, i) =>
+      peers
+        .map((r) => (!matches || matches[i]?.has(r) ? r.p?.[i] : null))
+        .filter((v) => v != null),
+    );
+    return {
+      peers,
+      field,
+      title,
+      color,
+      code,
+      name:
+        field !== "all"
+          ? sel[field]
+          : unsuccessful
+            ? "Unsuccessful IPOs"
+            : "All eligible IPOs",
+      v: digits || choice ? samples.map(median) : D.med,
+      counts: digits || choice ? samples.map((s) => s.length) : D.cnt,
+      available: samples.some((s) => s.length),
+    };
+  });
+  const choices = $("#peerChoices");
+  choices.innerHTML = comparisons
+    .map(({ field, title, color, code, name, v, counts, available }, index) => {
+      const n = counts[last];
+      const status = available
+        ? n
+          ? `${pct(v[last])} · ${n} ${index ? (n === 1 ? "peer" : "peers") : "IPOs"}`
+          : "No shared close"
+        : choice
+          ? "No matches"
+          : code
+            ? "No eligible peers"
+            : "Unclassified";
+      return `<label style="--lineColor:var(${color})"><span><input type="checkbox" data-level="${field}" ${enabled.has(field) && available ? "checked" : ""} ${available ? "" : "disabled"} />${title}</span><strong>${esc(name || "Unavailable")}</strong><small>${status}</small></label>`;
+    })
+    .join("");
+  const visible = comparisons.filter(
+    (c) => c.available && enabled.has(c.field),
+  );
+  const series: Series[] = visible.map((c) => ({ v: c.v, c: c.color }));
+  series.push({ v: sp, c: "--s1" });
+  const band = !choice && enabled.has("all") ? [D.q25, D.q75] : undefined;
+  const vals = [...series.flatMap((s) => s.v), ...(band?.flat() ?? [])].filter(
+    (v) => v != null,
+  );
+  const ticker = esc(selected);
+  const keys = visible.map(
+    ({ color, title, name }) =>
+      `<span title="${esc(title)} median · ${esc(name)}"><i style="background:var(${color})"></i>${title.replace("GICS ", "").replace(/^./, (c) => c.toUpperCase())}</span>`,
+  );
+  $("#pathLegend").innerHTML =
+    `<div class="legend"><span title="Listed ${sel.d}"><i style="background:var(--s1)"></i><b>${ticker}</b> · ${esc(sel.c)}</span><span><b>${pct(sp[last])}</b> · ${age(last)}</span></div>` +
+    (keys.length
+      ? `<div class="legend"><b>Medians</b> ${keys.join(" ")}${band ? ' <span title="Overall 25th–75th percentile"><i class="band"></i>Middle 50%</span>' : ""}</div>`
+      : "");
+  $("#activeCount").textContent =
+    `· ${visible.length} of 5 shown${choice ? " · " + filter : ""}`;
+  const primary = visible
+    .slice()
+    .reverse()
+    .find((c) => c.v[last] != null);
+  const ret = sp[last];
+  let summary =
+    last < 0
+      ? "No closing prices available."
+      : last === 0
+        ? `${selected} is at the listing-day close.`
+        : `After ${last} trading session${last === 1 ? "" : "s"}, ${selected} returned ${pct(ret)}.`;
+  if (primary && ret != null) {
+    const m = primary.v[last]!,
+      n = primary.counts[last];
+    const gap = Math.abs((ret - m) * 100);
+    const group =
+      primary.field === "all"
+        ? primary.name
+        : `${primary.name} (${selected}’s ${primary.title})`;
+    summary += ` The median for ${group} was ${pct(m)} across ${n} ${n === 1 ? "IPO" : "IPOs"}. ${selected} ${gap < 0.05 ? "matched that median to one decimal place" : (ret > m ? "led" : "trailed") + " by " + gap.toFixed(1) + " percentage points"}.`;
+  }
+  if (choice && !primary)
+    summary += matches?.[last]
+      ? " No matching peers in the selected groups."
+      : " Required fundamentals unavailable at this session.";
+  if (!sel.gics) summary += " GICS classification unavailable.";
+  $("#peerSummary").textContent = summary;
   lineChart($("#path"), {
     H: 340,
     series,
-    band: [D.q25, D.q75],
-    ylo: Math.min(-0.8, ...vals),
-    yhi: Math.max(0.2, ...vals),
-    tipHTML: (i) =>
-      `<b>Session ${i}</b><br>` +
-      (sp.length
-        ? `${sw("--s1")}<span class="k">${esc(selected)}</span> ${sp[i] == null ? "no close" : pct(sp[i])}<br>`
-        : "") +
-      `${sw("--s2")}<span class="k">Median</span> ${pct(D.med[i])}<br><span class="k">Middle half</span> ${pct(D.q25[i])} to ${pct(D.q75[i])}<br><span class="k">IPOs with a close</span> ${D.cnt[i]}`,
+    band,
+    ylo: Math.min(-0.05, ...vals),
+    yhi: Math.max(0.05, ...vals),
+    tipHTML: async (i) =>
+      (await import("./path-earnings")).earningsBox(
+        sel,
+        i,
+        visible.map((c) => ({
+          ...c,
+          peers: matches ? c.peers.filter((p) => matches[i]?.has(p)) : c.peers,
+        })),
+      ),
   });
-  $("#pathLegend").innerHTML =
-    `<span><i style="background:${css("--s1")}"></i>${esc(selected)} · ${esc(sel.c)} · ${sel.d} · ${sel.r6 == null ? "Since IPO " + pct(sel.si) : "6M " + pct(sel.r6)}</span><span><i style="background:${css("--s2")}"></i>Median</span><span><i class="band"></i>Middle half (25th–75th percentile)</span>`;
 }
+$("#peerChoices").addEventListener("change", (e) => {
+  const key = (e.target as HTMLInputElement).dataset.level!;
+  if (enabled.has(key)) enabled.delete(key);
+  else enabled.add(key);
+  drawPath();
+  document
+    .querySelector<HTMLInputElement>(`input[data-level="${key}"]`)
+    ?.focus({ preventScroll: true });
+});
 $("#pick").addEventListener("change", (e) => {
   const v = $("#pick").value.trim().toUpperCase();
   const h = byT[v] || pickable.find((r) => r.c.toUpperCase().includes(v));
@@ -347,7 +522,7 @@ function drawHit() {
     zero: false,
     yfmt: (v) => share(v),
     tipHTML: (i) =>
-      `<b>Session ${i}</b><br>${share(D.hit[i] || 0)} above the listing-day close<br><span class="k">IPOs with a close</span> ${D.cnt[i]}`,
+      `<b>${age(i)}</b><br>${share(D.hit[i] || 0)} above the listing-day close<br><span class="k">IPOs with a close</span> ${D.cnt[i]}`,
   });
 }
 
@@ -687,7 +862,7 @@ $("#tbl tbody").addEventListener("click", (e) => {
   const r = byT[(tr as HTMLElement).dataset.t!];
   if (r && r.p) {
     selectIPO(r);
-    $("#path").scrollIntoView({ behavior: "smooth", block: "center" });
+    $("#pathLegend").scrollIntoView({ behavior: "smooth", block: "center" });
   }
 });
 
@@ -715,6 +890,6 @@ render();
 let rz: number;
 addEventListener("resize", () => {
   clearTimeout(rz);
-  rz = setTimeout(drawAll, 120);
+  rz = window.setTimeout(drawAll, 120);
 });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);

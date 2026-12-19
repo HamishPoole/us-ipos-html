@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>US IPO tracker · Strategy Lab</title>
+    <link rel="stylesheet" href="./assets/base.css" />
+    <link rel="stylesheet" href="./assets/lab.css" />
+  </head>
+  <body>
+    <main>
+      <nav class="nav">
+        <a href="index.html">Overview</a>
+        <a href="successful.html">Successful IPOs</a>
+        <a href="index.html?view=unsuccessful">Unsuccessful IPOs</a>
+        <a href="treemap.html">GICS Treemap</a>
+        <a href="ownership.html">Ownership</a>
+        <a href="company.html">Company Research</a>
+        <a class="on" aria-current="page" href="strategy.html">Strategy Lab</a>
+        <a href="backtesting.html">Backtesting</a>
+        <a href="data.html">Data</a>
+        <a href="analysts.html">Analyst changes</a>
+        <a href="buybacks.html">Buybacks</a>
+        <a href="screener.html">Screeners</a>
+      </nav>
+      <div class="top">
+        <div>
+          <div class="eyebrow" id="stamp">US IPOs</div>
+          <h1>Strategy Lab</h1>
+        </div>
+        <button id="theme" class="theme">Theme</button>
+      </div>
+      <div id="settings"></div>
+      <div id="lab" aria-live="polite">Loading research…</div>
+      <script type="module" src="./frontend/lab.ts"></script>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,137 @@
+[hidden],
+.filters label[hidden] {
+  display: none;
+}
+#monitor {
+  padding: 13px 18px;
+}
+#monitor .filters {
+  align-items: center;
+  margin: 6px 0;
+}
+#monitor h2 {
+  margin: 0;
+}
+#draft {
+  color: var(--pos-text);
+  font-weight: 600;
+}
+#chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+#chips span {
+  background: var(--band);
+  display: flex;
+  border-radius: 7px;
+}
+#chips button,
+#modes button,
+#rows button {
+  background: transparent;
+  border: 0;
+  color: var(--pos-text);
+  font-weight: 600;
+}
+#chips button {
+  padding: 6px;
+}
+#modes {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  margin: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+#modes button {
+  color: var(--ink2);
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+}
+#modes button[aria-pressed="true"],
+#modes button:hover {
+  border-color: var(--s1);
+  color: var(--ink);
+}
+#watchOnly[aria-pressed="true"] {
+  background: var(--band);
+}
+#emailPanel {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+}
+#preview {
+  background: var(--chip);
+  font: 13px/1.6 system-ui;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 15px;
+  border-radius: 7px;
+}
+#rows .scroll {
+  max-height: 68vh;
+}
+#rows td,
+#rows th {
+  padding: 9px 8px;
+}
+#rows td:nth-child(-n + 7),
+#rows th:nth-child(-n + 7) {
+  text-align: left;
+}
+#rows td:first-child {
+  padding: 0;
+}
+#rows td small {
+  display: block;
+  color: var(--ink2);
+  max-width: 155px;
+  white-space: normal;
+}
+#rows .ticker {
+  padding: 0;
+}
+#rows [data-pin] {
+  font-size: 19px;
+  color: var(--ink3);
+}
+#rows [data-pin][aria-pressed="true"] {
+  color: var(--s2);
+}
+#rows tr,
+#rows th {
+  cursor: default;
+}
+.fall {
+  color: var(--neg-text);
+}
+.rise {
+  color: var(--pos-text);
+}
+.sources {
+  font-size: 13px;
+  color: var(--ink2);
+}
+#heading {
+  margin: 0;
+}
+#settings a {
+  color: var(--pos-text);
+  margin-bottom: 10px;
+}
+@media (max-width: 600px) {
+  #rows td:nth-child(3) {
+    min-width: 115px;
+  }
+  #modes button {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .head {
+    flex-wrap: wrap;
+  }
+  #monitor {
+    padding: 10px;
+  }
+}

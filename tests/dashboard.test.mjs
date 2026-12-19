@@ -71,6 +71,113 @@ test("dashboard navigation, cohorts and interactive charts", async (t) => {
   const winners = eligible.filter((r) => r.r6 > 0);
   await checkCount(snapshot.rows.length);
   await page.locator("#path svg").waitFor();
+  assert.equal(await page.locator("#peerChoices :checked").count(), 5);
+  async function hoverSession(ticker, session) {
+    await page.fill("#pick", ticker);
+    await page.locator("#pick").press("Tab");
+    const rect = page.locator("#path svg rect").last();
+    const bounds = await rect.boundingBox();
+    await rect.hover({
+      position: { x: Math.max(1, (bounds.width * session) / 120), y: 120 },
+    });
+    const tip = page.locator("#path .earnings");
+    await tip.waitFor({ timeout: 5000 });
+    return tip.innerText();
+  }
+  const fdvs = await hoverSession("FDVS", 5);
+  assert.match(fdvs, /5 sessions since IPO/);
+  assert.match(fdvs, /FDVS\s+N\/M/);
+  assert.match(fdvs, /Net margin/);
+  assert.doesNotMatch(fdvs, /Middle 50%|percentage points/);
+  await page.locator("#comparisons summary").click();
+  await page.selectOption("#better", "3");
+  await page.waitForFunction(() =>
+    document
+      .querySelector("#activeCount")
+      .textContent.includes("Higher net margin"),
+  );
+  assert.equal(await page.locator("#pathLegend .band").count(), 0);
+  const filtered = await hoverSession("FDVS", 5);
+  assert.match(filtered, /Net margin/);
+  await page.selectOption("#better", "0");
+  await page.waitForFunction(() =>
+    document
+      .querySelector("#peerSummary")
+      .textContent.includes("Required fundamentals unavailable"),
+  );
+  assert.equal(await page.locator("#path path").count(), 1);
+  await page.selectOption("#better", "");
+  await page.locator("#comparisons summary").click();
+  const aglt = await hoverSession("AGLT", 27);
+  assert.match(aglt, /merger proxy/);
+  assert.match(aglt, /AGLT\s+N\/M\s+-[0-9.]+%/);
+  assert.doesNotMatch(await hoverSession("ACT", 34), /SEC shares/);
+  assert.match(await hoverSession("ACT", 35), /SEC shares · 2021-11-04/);
+  const initial = await hoverSession("GENK", 0);
+  assert.match(initial, /S-1\/A.*2023-06-14/);
+  assert.match(initial, /000119312523166568/);
+  assert.match(initial, /Ritter IPO shares/);
+  assert.match(await hoverSession("GENK", 5), /Prospectus LTM/);
+  const chosen = eligible.find(
+    (r) => r.gics === "35201010" && r.p?.[120] != null,
+  );
+  await page.fill("#pick", chosen.t);
+  await page.locator("#pick").press("Tab");
+  const close = eligible
+    .filter((r) => r !== chosen && r.gics === chosen.gics)
+    .map((r) => r.p?.[120])
+    .filter((v) => v != null)
+    .sort((a, b) => a - b);
+  const m =
+    (close[Math.floor((close.length - 1) / 2)] +
+      close[Math.floor(close.length / 2)]) /
+    2;
+  const note = await page.innerText("#peerSummary");
+  assert.ok(note.includes((Math.abs(m) * 100).toFixed(1) + "%"), note);
+  assert.ok(note.includes(close.length + " IPOs"), note);
+  assert.match(note, /Biotechnology .*GICS sub-industry/);
+  assert.equal(await page.locator("#peerChoices").isVisible(), false);
+  await page.locator("#comparisons summary").click();
+  const boxes = page.locator("#peerChoices input");
+  assert.equal(await boxes.count(), 5);
+  assert.equal(
+    await page.locator('#path path[stroke-dasharray="6 3"]').count(),
+    1,
+  );
+  for (const field of ["sec", "group", "industry"])
+    await page.check('[data-level="' + field + '"]');
+  assert.equal(await page.locator("#path path[stroke]").count(), 6);
+  await page.locator("#comparisons summary").click();
+  const legend = page.locator("#pathLegend .legend");
+  assert.equal(await legend.count(), 2);
+  assert.match(
+    await legend.last().innerText(),
+    /Medians.*Sector.*Sub-industry/s,
+  );
+  assert.doesNotMatch(
+    await legend.last().innerText(),
+    /Health Care|Biotechnology/,
+  );
+  assert.equal(
+    await legend.locator('[title="GICS sector median · Health Care"]').count(),
+    1,
+  );
+  assert.equal(await page.locator("#peerChoices").isVisible(), false);
+  await page.locator("#comparisons summary").click();
+  for (let i = 0; i < 5; i++) await boxes.nth(i).uncheck();
+  assert.equal(await page.locator("#path path").count(), 1);
+  await boxes.last().check();
+  await page.locator("#comparisons summary").click();
+  assert.ok(
+    await page.evaluate(() =>
+      ["recent", "path", "tableTitle", "overviewStats", "research"].every(
+        (id, i, a) =>
+          i === 0 ||
+          document.getElementById(a[i - 1]).getBoundingClientRect().top <
+            document.getElementById(id).getBoundingClientRect().top,
+      ),
+    ),
+  );
   await checkHierarchy();
   await page
     .getByLabel("GICS sector", { exact: true })

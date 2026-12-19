@@ -1,0 +1,168 @@
+.filters,
+.measures,
+.legend {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filters {
+  margin: 12px 0;
+}
+label {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 3px 5px 4px 0;
+  color: var(--ink2);
+  font-size: 12px;
+  max-width: 100%;
+}
+button,
+select,
+input {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  max-width: 100%;
+  padding: 8px 10px;
+  border-radius: 7px;
+}
+input[type="number"] {
+  width: 110px;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button:hover,
+select:hover {
+  background: var(--hover);
+}
+#form button,
+.apply {
+  background: var(--s1);
+  color: white;
+  margin-bottom: 4px;
+}
+#lab a,
+.tools a,
+summary {
+  color: var(--pos-text);
+}
+.tools,
+summary,
+#alerts,
+.card {
+  font-size: 14px;
+  line-height: 1.55;
+}
+#alerts:not(:empty) {
+  border-left: 3px solid var(--s2);
+  padding: 8px 14px;
+}
+.measures div {
+  flex: 1 0 110px;
+}
+.measures small {
+  color: var(--ink2);
+}
+.measures strong {
+  display: block;
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+}
+.tone {
+  display: inline-block;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+.plot {
+  overflow: auto;
+}
+.plot svg {
+  display: block;
+  width: 100%;
+  min-width: 580px;
+  fill: var(--ink2);
+  font-size: 12px;
+}
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.bin {
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) 1fr;
+  align-items: center;
+  gap: 8px;
+  margin: 3px 0;
+}
+.bin i {
+  background: var(--s1);
+  height: 16px;
+  border-radius: 0 3px 3px 0;
+}
+td {
+  font-variant-numeric: tabular-nums;
+}
+td:last-child {
+  max-width: 55ch;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+th:first-child,
+td:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+}
+th:first-child {
+  z-index: 3;
+}
+details p {
+  max-width: 85ch;
+  overflow-wrap: anywhere;
+}
+#selection {
+  max-height: 200px;
+  overflow: auto;
+}
+@media (max-width: 600px) {
+  .filters {
+    gap: 5px;
+  }
+  .nav a {
+    padding: 6px 8px;
+  }
+  .measures strong {
+    font-size: 18px;
+  }
+  td:last-child {
+    min-width: 90px;
+  }
+}
+
+#brush {
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+#brush .bin {
+  height: 40px;
+  margin: 0;
+}
+#brush .bin:hover {
+  background: var(--band);
+}
+.apply {
+  display: block;
+  margin-top: 12px;
+}

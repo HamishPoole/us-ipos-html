@@ -1,0 +1,368 @@
+#controls label {
+  display: grid;
+  gap: 4px;
+}
+#controls select {
+  max-width: 100%;
+}
+#controls label:first-child select {
+  color: var(--pos-text);
+  font-weight: 600;
+}
+#content h2 {
+  margin: 0 0 6px;
+}
+#content .scroll {
+  margin-top: 12px;
+  max-height: 450px;
+}
+#content th {
+  cursor: default;
+}
+#content th[data-sort] {
+  cursor: pointer;
+}
+#content .curve {
+  display: block;
+  width: 100%;
+  fill: var(--ink2);
+  font-size: 14px;
+}
+#content .plot {
+  overflow-x: auto;
+}
+#content .plot svg {
+  min-width: 630px;
+}
+#content circle[data-t],
+#content button,
+summary {
+  cursor: pointer;
+}
+#content button {
+  color: var(--pos-text);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+}
+#content button:hover {
+  text-decoration: underline;
+}
+#content .scroll :is(td, th):first-child {
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+}
+#content th:first-child {
+  z-index: 2;
+}
+#content .cell {
+  padding: 4px 8px;
+  display: block;
+  border-radius: 3px;
+  text-align: right;
+}
+#content .trend {
+  display: flex;
+  gap: 4px;
+  height: 100px;
+  align-items: end;
+  margin: 18px 0 6px;
+}
+#content .trend button {
+  flex: 1;
+  background: var(--band);
+  border-top: 3px solid var(--s1);
+  min-height: 4px;
+}
+#content .trend button:hover,
+#content .trend button[aria-pressed="true"] {
+  background: var(--s1);
+}
+#content .ends {
+  display: flex;
+  justify-content: space-between;
+}
+#content .filters input {
+  min-width: 140px;
+}
+#content .sub {
+  margin: 5px 0 10px;
+}
+#content .positive {
+  color: var(--pos-text);
+}
+#content .negative {
+  color: var(--neg-text);
+}
+#stats .v {
+  font-size: 24px;
+}
+details a {
+  color: var(--pos-text);
+}
+@media (max-width: 700px) {
+  #controls label {
+    max-width: 100%;
+  }
+  #stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  #stats .v {
+    font-size: 20px;
+  }
+  .kpi {
+    padding: 0 12px;
+  }
+  #content .card {
+    padding: 14px;
+  }
+}
+
+.filters label[hidden] {
+  display: none;
+}
+#content a {
+  color: var(--pos-text);
+}
+.bin {
+  display: grid;
+  grid-template-columns: 72px 1fr 42px;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  margin: 7px 0;
+}
+.bin strong {
+  text-align: right;
+}
+.bin div {
+  background: var(--grid);
+}
+.bin i {
+  display: block;
+  height: 11px;
+  background: var(--s1);
+}
+
+#stats[hidden],
+#loadTrend[hidden] {
+  display: none;
+}
+#issuerBar label {
+  min-width: 0;
+  max-width: 100%;
+}
+#issuerBar select {
+  max-width: min(440px, 65vw);
+  font-weight: 600;
+}
+.issuer-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+#results > .issuer-title {
+  margin-top: 20px;
+  border-top: 2px solid var(--ink);
+  padding-top: 15px;
+}
+#results > .issuer-title h2 {
+  font-size: 23px;
+}
+#results > .issuer-title small {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink2);
+}
+.issuer-title a,
+.issuer-title button,
+#issuerBar button {
+  font-size: 13px !important;
+}
+#results .kpi .v {
+  font-size: clamp(19px, 2.15vw, 26px);
+  margin: 5px 0;
+  font-variant-numeric: tabular-nums;
+}
+#ownedTrend,
+.mini-bars {
+  display: flex;
+  align-items: end;
+  gap: 3px;
+}
+#ownedTrend {
+  overflow: auto;
+  margin-top: 14px;
+}
+#ownedTrend button {
+  flex: 1;
+  font-size: 11px;
+  font-weight: 500;
+  min-width: 47px;
+  color: var(--ink2);
+}
+#ownedTrend i,
+.mini-bars i {
+  display: block;
+  background: var(--s1);
+  opacity: 0.65;
+  border-radius: 2px 2px 0 0;
+}
+#ownedTrend i {
+  margin: 5px auto;
+  width: 65%;
+}
+#ownedTrend button:last-child i,
+#ownedTrend button:hover i {
+  opacity: 1;
+}
+#ownedTrend small {
+  font-size: 11px;
+}
+.mini-bars {
+  height: 28px;
+  gap: 2px;
+}
+.mini-bars i {
+  width: 7px;
+}
+#content .activity {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+#content .activity button {
+  background: var(--chip);
+  padding: 7px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink2);
+  border-radius: 6px;
+}
+#content .activity strong {
+  display: block;
+  font-size: 17px;
+  color: var(--ink);
+}
+#content .activity button[aria-pressed="true"] {
+  background: var(--band);
+}
+.owner-tabs {
+  display: flex;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  overflow: auto;
+  margin: 5px 0 17px;
+}
+#content .owner-tabs button {
+  color: var(--ink2);
+  padding: 10px 0;
+  font-weight: 500;
+  font-size: 14px;
+  border-bottom: 2px solid transparent;
+}
+#content .owner-tabs button[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 650;
+  border-color: var(--s1);
+}
+#institutionRows .scroll {
+  max-height: 650px;
+}
+#institutionRows td:first-child {
+  white-space: normal;
+  min-width: 170px;
+  max-width: 245px;
+  text-align: left;
+}
+#institutionRows th:first-child {
+  text-align: left;
+}
+#institutionRows tr:last-child td {
+  font-weight: 650;
+  background: var(--chip);
+}
+#institutionRows td {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  #results .grid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #results .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #issuerBar input {
+    max-width: 60vw;
+  }
+  #results .kpi {
+    padding: 0 10px;
+  }
+  .owner-tabs {
+    gap: 14px;
+  }
+  #institutionRows td:first-child {
+    min-width: 130px;
+    max-width: 145px;
+  }
+}
+
+#controls label[hidden],
+#controls[hidden] {
+  display: none;
+}
+#controls #issuerBar {
+  display: contents;
+}
+#controls #issuerBar select {
+  width: clamp(220px, 26vw, 360px);
+  max-width: 100%;
+}
+#controls #issuerBar input {
+  min-width: 155px;
+  width: 185px;
+}
+#controls {
+  align-items: end;
+}
+#controls #overview {
+  margin: 0 8px 9px;
+}
+#content #results > .issuer-title {
+  margin-top: 12px;
+  padding-top: 12px;
+}
+#content .kpis {
+  margin-top: 10px;
+  padding: 14px 0;
+}
+#content .grid2 .card,
+#content .owners {
+  padding: 14px 18px;
+  margin-top: 10px;
+}
+#content .owners .filters {
+  margin-bottom: 6px;
+}
+#content .owners .scroll {
+  margin-top: 6px;
+}
+#content .owners th:nth-child(2),
+#content .owners td:nth-child(2) {
+  text-align: right;
+}
+#results .owners #institutionRows tr {
+  cursor: default;
+}
+#results .owners .scroll th:first-child {
+  position: sticky;
+  z-index: 3;
+}

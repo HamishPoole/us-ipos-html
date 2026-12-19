@@ -423,7 +423,7 @@ td.co {
   border-bottom: 1px solid var(--line);
 }
 .nav a {
-  padding: 8px 14px;
+  padding: 8px 5px;
   color: var(--ink2);
   text-decoration: none;
   font-size: 13px;
@@ -535,4 +535,124 @@ td.co {
   .kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+:root {
+  --peer: #008477;
+}
+:root[data-theme="dark"] {
+  --peer: #45d6b8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --peer: #45d6b8;
+  }
+}
+#comparisons {
+  margin: 12px 0 6px;
+  font-size: 13px;
+}
+#comparisons summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--pos-text);
+  padding: 6px 10px;
+  background: var(--bg);
+  border-radius: 6px;
+}
+#activeCount {
+  color: var(--ink2);
+}
+:root {
+  --sector: #9461ce;
+  --group: #ce4672;
+  --industry: #a68112;
+}
+#benchmarks {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  margin: 15px 0 6px;
+}
+#benchmarks legend,
+#peerHelp,
+#peerSummary {
+  font-size: 13px;
+}
+#benchmarks legend {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+#peerChoices {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+#peerChoices label {
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--line);
+  padding: 9px;
+  border-radius: 7px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+#peerChoices label:has(:checked) {
+  border-top-color: var(--lineColor);
+  background: color-mix(in srgb, var(--lineColor) 7%, var(--surface));
+}
+#peerChoices label:has(:disabled) {
+  cursor: default;
+  color: var(--ink3);
+}
+#peerChoices span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink2);
+}
+#peerChoices input {
+  margin: 0;
+  accent-color: var(--lineColor);
+}
+#peerChoices strong {
+  font-size: 13px;
+  margin-bottom: auto;
+}
+#peerChoices small {
+  font-size: 12px;
+  color: var(--ink2);
+  font-variant-numeric: tabular-nums;
+}
+#peerHelp summary {
+  color: var(--pos-text);
+  cursor: pointer;
+}
+#path .tip {
+  max-width: 100%;
+  white-space: normal;
+}
+@media (max-width: 850px) {
+  #peerChoices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #peerChoices label:first-child {
+    grid-column: span 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+#pathLegend .legend {
+  gap: 5px 14px;
+  align-items: center;
+}
+#pathLegend .legend:first-child {
+  color: var(--ink);
+  font-size: 14px;
+  margin-bottom: 6px;
 }

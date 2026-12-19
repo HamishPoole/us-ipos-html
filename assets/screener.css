@@ -1,0 +1,92 @@
+#rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 450px), 1fr));
+  gap: 6px 24px;
+  grid-auto-flow: row;
+}
+.rule {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 5px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.rule select,
+.rule input,
+.rule button {
+  padding: 5px;
+  font-size: 12px;
+}
+.rule select.metric {
+  flex: 1;
+  min-width: 130px;
+}
+.rule input[type="number"] {
+  width: 86px;
+}
+.rule small {
+  color: var(--ink2);
+  min-width: 18px;
+}
+.rule:has(input:not(:checked)[type="checkbox"]) {
+  opacity: 0.64;
+}
+.rule label {
+  flex-direction: row;
+  align-items: center;
+}
+#settings summary {
+  cursor: pointer;
+}
+#settings .card {
+  padding: 12px 16px;
+}
+#lab td span {
+  display: block;
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+.pass {
+  background: color-mix(in srgb, var(--pos) 14%, transparent);
+}
+.fail {
+  background: color-mix(in srgb, var(--neg) 11%, transparent);
+}
+#lab th,
+#lab td {
+  white-space: nowrap;
+}
+#lab button {
+  padding: 5px 9px;
+}
+#lab [data-stock] {
+  font-weight: bold;
+  color: var(--pos-text);
+}
+#note {
+  font-size: 13px;
+}
+.sqlBox {
+  margin: 12px 0;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.sqlBox textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 10px;
+  font: 14px/1.5 monospace;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.sqlBox p,
+#sqlStatus {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}

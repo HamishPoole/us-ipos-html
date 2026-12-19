@@ -1,0 +1,91 @@
+#datasets {
+  gap: 4px;
+  padding: 4px;
+  background: var(--chip);
+  border-radius: 10px;
+  width: fit-content;
+  max-width: 100%;
+}
+#datasets button {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink2);
+  font-weight: 550;
+}
+#datasets [aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--pos-text);
+  border-color: var(--line);
+  box-shadow: 0 1px 3px #0001;
+}
+#lab h2 {
+  margin: 0 auto 0 0;
+  align-self: center;
+}
+#settings a,
+#lab a {
+  color: var(--pos-text);
+  font-size: 13px;
+  align-self: center;
+}
+#table {
+  max-height: 65vh;
+}
+#table th {
+  padding: 0;
+  position: sticky;
+  top: 0;
+  background: var(--chip);
+}
+#table th button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-weight: 600;
+  width: 100%;
+  text-align: inherit;
+}
+#table th button:hover,
+#table th[aria-sort="ascending"],
+#table th[aria-sort="descending"] {
+  background: var(--band);
+}
+#table td:nth-child(2) {
+  white-space: normal;
+  min-width: 165px;
+  max-width: 220px;
+  text-align: left;
+  line-height: 1.3;
+}
+#table td:first-child {
+  z-index: 1;
+}
+#table th {
+  z-index: 2;
+}
+#table th:first-child {
+  z-index: 3;
+}
+#table tbody tr:hover td {
+  background: var(--hover);
+}
+#lab button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#download {
+  background: var(--band);
+  color: var(--pos-text);
+}
+#q {
+  width: 230px;
+}
+@media (max-width: 600px) {
+  #datasets button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  #lab h2 {
+    width: 100%;
+  }
+}

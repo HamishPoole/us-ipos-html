@@ -1,3 +1,4 @@
+import {included} from "./cohort";
 import { esc } from "./charts";
 
 const levels = [
@@ -46,6 +47,7 @@ export function listingFilter(rows: Listing[], render: () => void) {
   }
   update();
   return (row: Listing, q: string) => {
+    if(!included(row.t))return false;
     for (const [key, select] of controls) {
       if (select.value && row[key] !== select.value) return false;
     }

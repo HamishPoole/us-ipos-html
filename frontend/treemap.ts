@@ -1,3 +1,4 @@
+import {included} from "./cohort";
 import researchUrl from "../data/research.json?url";
 import { enrich, outcome, numeric, type Dataset } from "./research-model";
 let evidence: Dataset | undefined;
@@ -39,7 +40,7 @@ const headings = [
   "Sub-industries",
   "Companies",
 ];
-const classified = data.rows.filter((r) => r.gics);
+const classified = data.rows.filter((r) => r.gics && included(r.t));
 $("#asOf").textContent = "US equities · Prices through " + data.cutoff;
 for (const year of [...new Set(classified.map((r) => r.y))].sort().reverse()) {
   $("#year").append(new Option(String(year), String(year)));
