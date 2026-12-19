@@ -67,11 +67,23 @@ if (unsuccessful) {
   });
 }
 $(".nav .on").setAttribute("aria-current", String("page"));
+// The "More pages" menu closes on Escape or a click anywhere else.
+const navMore = document.querySelector<HTMLDetailsElement>(".nav-more");
+if (navMore) {
+  document.addEventListener("click", (e) => {
+    if (!navMore.contains(e.target as Node)) navMore.open = false;
+  });
+  navMore.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !navMore.open) return;
+    navMore.open = false;
+    navMore.querySelector("summary")!.focus();
+  });
+}
 const byT = Object.fromEntries(rows.map((r) => [r.t, r]));
 $("#built").textContent = D.built;
 $("#lede").textContent = unsuccessful
   ? `These IPOs closed at or below their listing-day close six months later. The comparison includes only IPOs with both closes available through ${D.cutoff}.`
-  : `Daily closes through ${D.cutoff} for ${fmtN(rows.length)} US listings listed since ${D.first}. Every change is measured from the listing-day close, so it shows what a buyer at the first close would have made. Dividends excluded.`;
+  : `Daily closes through ${D.cutoff} for ${fmtN(rows.length)} US IPOs since ${D.first}. Every change is measured from the listing-day close: what a buyer at the first close would have made, before dividends.`;
 const above = used.filter((r) => r.r6 > 0).length;
 const oneYear = used.filter((r) => Number.isFinite(r.r12));
 const recovered = oneYear.filter((r) => r.r12 != null && r.r12 > 0).length;
@@ -118,7 +130,7 @@ const figures = unsuccessful
       ],
       [
         share(above / used.length),
-        "Above day-1 close at 6M",
+        "Above listing-day close at 6M",
         `${above} of ${used.length}`,
       ],
     ];
@@ -137,7 +149,16 @@ $("#tickers").innerHTML = pickable
   .map((r) => `<option value="${esc(r.t)}">${esc(r.c)}</option>`)
   .join("");
 const requested = new URLSearchParams(location.search).get("ticker");
-let selected = pickable.find((r) => r.t === requested)?.t ?? pickable[0].t;
+// Open on the newest IPO with a month of trading, so the first chart has a
+// path to compare; the Recent IPOs strip still starts with the newest listing.
+const sessions = (r: Row) => {
+  let i = (r.p ?? []).length - 1;
+  while (i >= 0 && r.p![i] == null) i--;
+  return i;
+};
+let selected =
+  pickable.find((r) => r.t === requested)?.t ??
+  (pickable.find((r) => sessions(r) >= 20) ?? pickable[0]).t;
 $("#recent").hidden = unsuccessful;
 if (!unsuccessful) {
   for (const row of pickable.slice(0, 12)) {
@@ -148,7 +169,9 @@ if (!unsuccessful) {
       "aria-label",
       row.t + " · " + row.c + " · " + pct(row.si),
     );
-    button.innerHTML = `<small>${esc(row.d)}</small><strong>${esc(row.t)}</strong><span>${pct(row.si)}</span>`;
+    const sign =
+      row.si == null ? "" : row.si < 0 ? "neg" : row.si > 0 ? "pos" : "";
+    button.innerHTML = `<small>${esc(row.d)}</small><strong>${esc(row.t)}</strong><span class="${sign}">${pct(row.si)}</span>`;
     button.addEventListener("click", () => selectIPO(row));
     $("#recentList").append(button);
   }
@@ -175,7 +198,7 @@ function lineChart(
 ) {
   host.innerHTML = "";
   const W = Math.max(300, host.clientWidth),
-    m = { t: 12, r: 16, b: 34, l: 50 };
+    m = { t: 12, r: 16, b: 40, l: 50 };
   const ticks = niceTicks(ylo, yhi, 6);
   const lo = Math.min(ylo, ticks[0]),
     hi = Math.max(yhi, ticks[ticks.length - 1]);
@@ -203,11 +226,14 @@ function lineChart(
   for (let i = 0; i <= xmax; i += 20)
     el(
       "text",
-      { x: x(i), y: H - m.b + 18, "text-anchor": "middle" },
+      { x: x(i), y: H - m.b + 16, "text-anchor": "middle" },
       svg,
     ).textContent = String(i);
-  el("text", { x: W - m.r, y: H - 2, "text-anchor": "end" }, svg).textContent =
-    "trading sessions since IPO";
+  el(
+    "text",
+    { x: m.l + (W - m.l - m.r) / 2, y: H - 2, "text-anchor": "middle" },
+    svg,
+  ).textContent = "trading sessions since IPO";
   if (band) {
     let d = "";
     band[1].forEach((v, i) => (d += (i ? "L" : "M") + x(i) + "," + y(v)));
@@ -530,31 +556,42 @@ function drawHit() {
 function dotPlot(
   host: Element,
   items: Summary[],
-  { label = (r: Summary) => r.b, metric = "six-month change" } = {},
+  {
+    label = (r: Summary) => r.b,
+    metric = "six-month change",
+    minHeight = 0,
+  } = {},
 ) {
   host.innerHTML = "";
   const W = Math.max(300, host.clientWidth),
-    rowH = 30,
-    m = {
-      t: 4,
-      r: 128,
-      b: 26,
-      l: Math.min(
-        170,
-        Math.max(
-          70,
-          7 * Math.max(...items.map((r) => String(label(r)).length)),
-        ),
-      ),
-    };
+    narrow = W < 480,
+    m = { t: 4, r: narrow ? 96 : 128, b: 26, l: 70 };
+  // Rows stretch to minHeight so a short list can sit level with a taller chart.
+  const rowH = Math.max(30, Math.floor((minHeight - m.t - m.b) / items.length));
   const H = m.t + m.b + rowH * items.length;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, host);
+  // Fit the label column to the longest label, up to 30% of a phone screen.
+  const probe = el("text", {}, svg);
+  probe.style.fontSize = "12px";
+  const widths = items.map((r) => {
+    probe.textContent = String(label(r));
+    return probe.getComputedTextLength();
+  });
+  probe.remove();
+  m.l = Math.round(
+    Math.min(narrow ? W * 0.3 : 200, Math.max(70, Math.max(...widths) + 16)),
+  );
   let lo = Math.min(...items.map((r) => r.lo)),
     hi = Math.max(0, ...items.map((r) => r.hi));
-  const ticks = niceTicks(lo, hi, 4);
+  // About one tick per 56px, so labels never run together on a phone.
+  const ticks = niceTicks(
+    lo,
+    hi,
+    Math.max(2, Math.min(4, Math.floor((W - m.l - m.r) / 56))),
+  );
   lo = Math.min(lo, ticks[0]);
   hi = Math.max(hi, ticks[ticks.length - 1]);
   const x = (v: number) => m.l + ((W - m.l - m.r) * (v - lo)) / (hi - lo);
-  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, host);
   for (const t of ticks) {
     el(
       "line",
@@ -581,9 +618,15 @@ function dotPlot(
       { x: m.l - 10, y: cy + 4, "text-anchor": "end" },
       svg,
     );
-    lab.textContent = label(r);
     lab.style.fill = css("--ink2");
     lab.style.fontSize = "12px";
+    // Shorten labels that would run off the left edge; the tooltip has them in full.
+    let text = String(label(r));
+    lab.textContent = text;
+    while (text.length > 3 && lab.getComputedTextLength() > m.l - 14) {
+      text = text.slice(0, -1);
+      lab.textContent = text.trimEnd() + "…";
+    }
     el(
       "line",
       {
@@ -603,7 +646,7 @@ function dotPlot(
         cx: x(r.med),
         cy,
         r: 5.5,
-        fill: css(r.med < 0 ? "--neg" : "--pos"),
+        fill: css("--ink"),
         stroke: css("--surface"),
         "stroke-width": 2,
       },
@@ -742,19 +785,27 @@ function drawDist(host: Element) {
 }
 
 // ---------- table
-const cols: [keyof Row, string, string][] = [
-  ["t", "Ticker", "s"],
-  ["c", "Company", "s"],
-  ["sec", "GICS sector", "s"],
-  ["d", "IPO date", "s"],
-  ["of", "Offer", "n"],
-  ["d1", "Day-1 move", "p"],
-  ["r1", "1M", "p"],
-  ["r3", "3M", "p"],
-  ["r6", "6M", "p"],
-  ["r12", "1Y", "p"],
-  ["r36", "3Y", "p"],
-  ["si", "Since IPO", "p"],
+const after = (span: string) =>
+  `Change from the listing-day close to the close ${span} after listing`;
+// [field, heading, type, explanation shown on hover]
+const cols: [keyof Row, string, string, string][] = [
+  ["t", "Ticker", "s", ""],
+  ["c", "Company", "s", ""],
+  ["sec", "GICS sector", "s", "Expand a sector to see its four GICS levels"],
+  ["d", "IPO date", "s", "First day of trading"],
+  ["of", "Offer", "n", "Final IPO offer price, US$"],
+  [
+    "d1",
+    "Open→close",
+    "p",
+    "Listing day: change from the first trade to the close",
+  ],
+  ["r1", "1M", "p", after("one month")],
+  ["r3", "3M", "p", after("three months")],
+  ["r6", "6M", "p", after("six months")],
+  ["r12", "1Y", "p", after("one year")],
+  ["r36", "3Y", "p", after("three years")],
+  ["si", "Since IPO", "p", `Change from the listing-day close to ${D.cutoff}`],
 ];
 let sortKey: keyof Row = unsuccessful ? "r6" : "d",
   sortDir = unsuccessful ? 1 : -1;
@@ -762,8 +813,8 @@ $("#tbl thead").innerHTML =
   "<tr>" +
   cols
     .map(
-      ([k, l, t]) =>
-        `<th data-k="${k}" class="${t === "s" && k !== "d" ? "l" : ""}" scope="col">${l}</th>`,
+      ([k, l, t, help]) =>
+        `<th data-k="${k}" class="${t === "s" && k !== "d" ? "l" : ""}" scope="col" tabindex="0"${help ? ` title="${esc(help)}"` : ""}>${l}</th>`,
     )
     .join("") +
   "</tr>";
@@ -780,6 +831,12 @@ document.querySelectorAll<HTMLElement>("#tbl th").forEach((th) =>
     render();
   }),
 );
+$("#tbl thead").addEventListener("keydown", (e) => {
+  const th = (e.target as Element).closest<HTMLElement>("th");
+  if (!th || (e.key !== "Enter" && e.key !== " ")) return;
+  e.preventDefault();
+  th.click();
+});
 [...new Set(rows.map((r) => r.y))]
   .sort()
   .forEach((y) =>
@@ -792,6 +849,28 @@ const matchesListing = listingFilter(rows, render);
 ["#q", "#fYear", "#fTier"].forEach((s) =>
   $(s).addEventListener("input", render),
 );
+const filterMenus = () => [
+  ...document.querySelectorAll<HTMLSelectElement>(".filters select"),
+];
+/** Shows how many hidden filters are set, and offers to clear them all. */
+function filterStatus() {
+  const hidden = filterMenus().filter(
+    (s) => s.value && s.closest(".more-filters"),
+  ).length;
+  $("#moreCount").textContent = hidden ? `· ${hidden} active` : "";
+  $("#clearFilters").hidden =
+    !$("#q").value.trim() && !filterMenus().some((s) => s.value);
+}
+$("#clearFilters").addEventListener("click", () => {
+  $("#q").value = "";
+  for (const s of filterMenus()) s.value = "";
+  // The GICS menus narrow each other's choices, so let them rebuild.
+  filterMenus()
+    .find((s) => s.getAttribute("aria-label") === "GICS sector")
+    ?.dispatchEvent(new Event("change"));
+  render();
+  $("#q").focus();
+});
 function cellHTML(r: Row, k: keyof Row, t: string) {
   if (k === "sec") return sectorCell(r);
   const v = r[k];
@@ -838,15 +917,25 @@ function render() {
         ),
       ),
     );
+  // Rows with a price path can be plotted. One of them is in the tab order and
+  // the arrow keys move between them (see the keydown handler below).
   $("#tbl tbody").innerHTML = list
     .map(
       (r) =>
-        `<tr data-t="${esc(r.t)}" class="${r.t === selected ? "sel" : ""}">` +
+        `<tr data-t="${esc(r.t)}" class="${r.t === selected ? "sel" : ""}${r.p ? "" : " nopath"}" ${r.p ? 'tabindex="-1"' : 'title="No price history to plot"'}>` +
         cols.map(([k, , t]) => cellHTML(r, k, t)).join("") +
         "</tr>",
     )
     .join("");
-  $("#count").textContent = `${fmtN(list.length)} IPOs`;
+  (
+    document.querySelector<HTMLElement>("#tbl tbody tr.sel[tabindex]") ??
+    document.querySelector<HTMLElement>("#tbl tbody tr[tabindex]")
+  )?.setAttribute("tabindex", "0");
+  $("#count").textContent =
+    list.length === rows.length
+      ? `${fmtN(list.length)} IPOs`
+      : `${fmtN(list.length)} of ${fmtN(rows.length)} IPOs`;
+  filterStatus();
 }
 function markSel() {
   document
@@ -865,6 +954,29 @@ $("#tbl tbody").addEventListener("click", (e) => {
     $("#pathLegend").scrollIntoView({ behavior: "smooth", block: "center" });
   }
 });
+$("#tbl tbody").addEventListener("keydown", (e) => {
+  const tr = e.target as HTMLElement;
+  if (tr.tagName !== "TR") return; // keys inside the sector details
+  const all = [
+    ...document.querySelectorAll<HTMLElement>("#tbl tbody tr[tabindex]"),
+  ];
+  let i = all.indexOf(tr);
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    tr.click();
+    return;
+  }
+  if (e.key === "ArrowDown") i++;
+  else if (e.key === "ArrowUp") i--;
+  else if (e.key === "Home") i = 0;
+  else if (e.key === "End") i = all.length - 1;
+  else return;
+  e.preventDefault();
+  const next = all[Math.max(0, Math.min(all.length - 1, i))];
+  tr.tabIndex = -1;
+  next.tabIndex = 0;
+  next.focus();
+});
 
 $("#theme").addEventListener("click", () => {
   const root = document.documentElement,
@@ -878,7 +990,11 @@ function drawAll() {
   drawPath();
   if (unsuccessful) return;
   drawHit();
-  dotPlot($("#hz"), D.horizons, { metric: "change" });
+  dotPlot($("#hz"), D.horizons, {
+    metric: "change",
+    // Level with the chart beside it while the two sit side by side.
+    minHeight: matchMedia("(min-width: 901px)").matches ? 260 : 0,
+  });
   drawSplits();
 }
 if (requested && byT[requested]) {

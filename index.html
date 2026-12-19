@@ -4,9 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>US IPO tracker</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./assets/base.css" />
+    <link rel="stylesheet" href="./assets/tracker.css" />
   </head>
-  <body>
+  <body class="tracker-page">
     <main>
       <nav class="nav">
         <a class="on" href="index.html">Overview</a
@@ -15,14 +17,19 @@
           >Unsuccessful IPOs</a
         >
         <a href="treemap.html">GICS Treemap</a>
-        <a href="ownership.html">Ownership</a>
-        <a href="company.html">Company Research</a>
-        <a href="strategy.html">Strategy Lab</a>
-        <a href="backtesting.html">Backtesting</a>
-        <a href="data.html">Data</a>
-        <a href="analysts.html">Analyst changes</a>
-        <a href="buybacks.html">Buybacks</a>
-        <a href="screener.html">Screeners</a>
+        <details class="nav-more">
+          <summary>More pages</summary>
+          <div class="menu">
+            <a href="ownership.html">Ownership</a>
+            <a href="company.html">Company Research</a>
+            <a href="strategy.html">Strategy Lab</a>
+            <a href="backtesting.html">Backtesting</a>
+            <a href="data.html">Data</a>
+            <a href="analysts.html">Analyst changes</a>
+            <a href="buybacks.html">Buybacks</a>
+            <a href="screener.html">Screeners</a>
+          </div>
+        </details>
       </nav>
       <div class="top">
         <div>
@@ -41,6 +48,11 @@
           Theme
         </button>
       </div>
+      <section
+        class="card kpis"
+        id="kpis"
+        aria-label="Headline figures"
+      ></section>
 
       <section id="recent" class="card">
         <div class="head">
@@ -135,29 +147,31 @@
           <div>
             <h2 id="tableTitle">IPO browser</h2>
             <p class="sub">
-              Select a listing to plot its history above. Sort by any column
-              heading.
+              Select a row to plot it above, or sort by any heading. Expand a
+              sector to see its four GICS levels.
             </p>
           </div>
-          <span class="count" id="count"></span>
+          <span class="count" id="count" aria-live="polite"></span>
         </div>
-        <p class="sub">
-          Expand a GICS sector to see all four levels, codes and source. Shell
-          companies are ineligible.
-        </p>
         <div class="filters">
           <input
             type="search"
             id="q"
-            placeholder="Ticker, company or GICS"
+            placeholder="Ticker, company or GICS code"
             aria-label="Search"
           />
           <select id="fYear" aria-label="Year">
             <option value="">All years</option>
           </select>
-          <select id="fTier" aria-label="Offer price">
-            <option value="">All offer prices</option>
-          </select>
+          <details class="filter-more">
+            <summary>More filters <span id="moreCount"></span></summary>
+            <div class="more-filters">
+              <select id="fTier" aria-label="Offer price">
+                <option value="">All offer prices</option>
+              </select>
+            </div>
+          </details>
+          <button type="button" id="clearFilters" hidden>Clear filters</button>
         </div>
         <div class="scroll">
           <table id="tbl">
@@ -166,11 +180,6 @@
           </table>
         </div>
       </section>
-      <section
-        class="card kpis"
-        id="kpis"
-        aria-label="Headline figures"
-      ></section>
 
       <div id="overviewStats">
         <div class="grid2">
@@ -190,7 +199,7 @@
           </section>
         </div>
 
-        <h2 style="margin: 32px 0 0">What separated the better IPOs</h2>
+        <h2 class="section-title">What separated the better IPOs</h2>
         <p class="sub">
           Median six-month change by group. Lines show 90% bootstrap intervals;
           overlapping lines mean the gap may be noise.

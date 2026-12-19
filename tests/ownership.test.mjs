@@ -59,6 +59,8 @@ test("ownership navigation, deferred archives, manager and issuer drilldowns", a
   });
   page.setDefaultTimeout(12000);
   await page.goto(server.resolvedUrls.local[0]);
+  // The overview lists pages beyond the tracker under "More pages".
+  await page.locator(".nav-more summary").click();
   await page.getByRole("link", { name: "Ownership", exact: true }).click();
   await page.locator("#institutionRows table").waitFor();
   const current = load("latest").periods[0];

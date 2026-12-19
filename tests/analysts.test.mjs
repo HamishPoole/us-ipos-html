@@ -57,6 +57,8 @@ test("Analyst changes browser and local-only email draft", async (t) => {
   p.on("pageerror", (e) => errors.push(e.message));
   p.on("request", (r) => requests.push(r.url()));
   await p.goto(server.resolvedUrls.local[0]);
+  // The overview lists pages beyond the tracker under "More pages".
+  await p.locator(".nav-more summary").click();
   await p.getByRole("link", { name: "Analyst changes" }).click();
   await p.locator("#rows tbody tr").first().waitFor();
   assert.match(

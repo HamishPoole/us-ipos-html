@@ -43,7 +43,10 @@ export function listingFilter(rows: Listing[], render: () => void) {
       update();
       render();
     });
-    filters.appendChild(control);
+    // A page with a "More filters" panel keeps only the sector in the main row.
+    const more = filters.querySelector(".more-filters");
+    if (more && key !== "sec") more.appendChild(control);
+    else filters.insertBefore(control, more?.closest("details") ?? null);
   }
   update();
   return (row: Listing, q: string) => {

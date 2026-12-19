@@ -34,6 +34,8 @@ test("Build, save, reopen and export a custom screen", async (t) => {
   const page = await browser.newPage();
   page.setDefaultTimeout(10000);
   await page.goto(server.resolvedUrls.local[0]);
+  // The overview lists pages beyond the tracker under "More pages".
+  await page.locator(".nav-more summary").click();
   await page.getByRole("link", { name: "Screeners" }).click();
   await page.locator("#rules").waitFor();
   assert.equal(await page.locator(".rule").count(), 10);

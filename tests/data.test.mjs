@@ -45,6 +45,8 @@ test("Data navigation, filters, sources, CSV and replay", async (t) => {
   page.on("request", (r) => resources.push(r.url()));
   const base = server.resolvedUrls.local[0];
   await page.goto(base);
+  // The overview lists pages beyond the tracker under "More pages".
+  await page.locator(".nav-more summary").click();
   await page.click('.nav [href="data.html"]');
   const first = page.locator("#table tbody tr").first();
   await first.waitFor();

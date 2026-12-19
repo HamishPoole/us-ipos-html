@@ -1,0 +1,160 @@
+/* Layout for the IPO tracker page (index.html) only; shared styles live in base.css. */
+
+/* ---------- navigation: tracker views, then a menu for everything else */
+.nav-more {
+  position: relative;
+}
+.nav-more > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 5px;
+  color: var(--ink2);
+  font-size: 13px;
+}
+.nav-more > summary::-webkit-details-marker {
+  display: none;
+}
+.nav-more > summary::after {
+  content: " ▾";
+  font-size: 10px;
+}
+.nav-more[open] > summary {
+  color: var(--ink);
+}
+.nav-more .menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  display: grid;
+  min-width: 190px;
+  max-width: calc(100vw - 24px);
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px #0000001f;
+}
+.nav .nav-more .menu a {
+  margin: 0;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: 6px;
+}
+.nav .nav-more .menu a:hover,
+.nav .nav-more .menu a:focus-visible {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+/* ---------- headline figures, directly under the title */
+.tracker-page .kpis {
+  padding: 14px 0;
+}
+.tracker-page .kpi .v {
+  font-size: 26px;
+}
+
+/* ---------- recent IPOs: every card visible on wide screens */
+.tracker-page #recentList {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  overflow: visible;
+}
+.tracker-page #recentList button {
+  min-width: 0;
+}
+#recentList span.neg {
+  color: var(--neg-text);
+}
+#recentList span.pos {
+  color: var(--pos-text);
+}
+
+/* ---------- IPO browser */
+.filter-more {
+  font-size: 13px;
+}
+.filter-more > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink2);
+}
+.filter-more > summary::-webkit-details-marker {
+  display: none;
+}
+.filter-more > summary::after {
+  content: " ▾";
+  font-size: 10px;
+}
+.filter-more[open] {
+  order: 1;
+  flex-basis: 100%;
+}
+.filter-more[open] > summary {
+  width: fit-content;
+  color: var(--ink);
+}
+.more-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+#moreCount {
+  color: var(--pos-text);
+}
+#clearFilters {
+  border: 0;
+  background: none;
+  color: var(--pos-text);
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 4px;
+  cursor: pointer;
+}
+.tracker-page th[title] {
+  text-decoration: underline dotted var(--ink3);
+  text-underline-offset: 3px;
+}
+.tracker-page th:focus-visible,
+.tracker-page tbody tr:focus-visible {
+  outline: 2px solid var(--s1);
+  outline-offset: -2px;
+}
+.tracker-page tbody tr.nopath {
+  cursor: default;
+}
+
+/* ---------- summary charts */
+.section-title {
+  margin: 32px 0 0;
+}
+
+@media (max-width: 900px) {
+  .tracker-page #recentList {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 550px) {
+  /* One swipeable row of cards rather than three rows of them. */
+  .tracker-page #recentList {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .tracker-page #recentList button {
+    min-width: 112px;
+    scroll-snap-align: start;
+  }
+  .tracker-page .kpi {
+    padding: 0 14px;
+  }
+  .tracker-page .kpi .v {
+    font-size: 22px;
+  }
+}

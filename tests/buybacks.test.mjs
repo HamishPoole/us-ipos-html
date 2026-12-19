@@ -10,6 +10,8 @@ test("Buybacks separates board actions and completed purchases", async (t) => {
   t.after(() => browser.close());
   const page = await browser.newPage();
   await page.goto(server.resolvedUrls.local[0]);
+  // The overview lists pages beyond the tracker under "More pages".
+  await page.locator(".nav-more summary").click();
   await page.getByRole("link", { name: "Buybacks" }).click();
   await page.fill("#query", "$MU");
   await page.selectOption("#kind", "Large purchases");
