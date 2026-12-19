@@ -1,0 +1,212 @@
+/* Fundamentals explorer (wireframe): spreadsheet-style sheets per IPO. */
+.fx-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border: 1px dashed var(--ink3);
+  border-radius: 5px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+.fx-facts {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.fx-facts .l {
+  font-size: 12px;
+  color: var(--ink2);
+}
+.fx-facts .v {
+  font-size: 18px;
+  font-weight: 650;
+}
+.fx-facts small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink3);
+}
+.fx-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 18px;
+}
+.fx-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.fx-tabs button {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: var(--bg);
+  color: var(--ink2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.fx-tabs button[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 3px 0 var(--s1);
+}
+.fx-asof {
+  font-size: 13px;
+  color: var(--ink2);
+}
+.fx-sheet {
+  margin-top: 0;
+  border-top-left-radius: 0;
+}
+.fx-sheet h2 {
+  margin-bottom: 10px;
+}
+.fx-sheet h3 {
+  margin: 18px 0 8px;
+  font-size: 14px;
+}
+.fx-sheet h3 small {
+  font-weight: 400;
+  color: var(--ink3);
+}
+.fx-wire {
+  margin-bottom: 12px;
+  padding: 6px 10px;
+  border: 1px dashed var(--ink3);
+  border-radius: 6px;
+  color: var(--ink2);
+  font-size: 12px;
+}
+.fx-scroll {
+  overflow-x: auto;
+}
+.fx-table {
+  width: auto;
+  min-width: 100%;
+  font-size: 12.5px;
+}
+.fx-table th,
+.fx-table td {
+  padding: 5px 12px;
+  cursor: default;
+  position: static;
+}
+.fx-table thead th {
+  text-align: right;
+  vertical-align: bottom;
+}
+.fx-table thead th:first-child,
+.fx-table tbody th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--ink);
+  background: none;
+}
+.fx-table thead small {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--ink3);
+}
+.fx-table thead th.later {
+  color: var(--ink3);
+  font-style: italic;
+}
+.fx-table th.est {
+  font-style: italic;
+}
+.fx-table tr.section th {
+  padding-top: 12px;
+  font-weight: 650;
+  color: var(--ink2);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.fx-table tr.total th,
+.fx-table tr.total td {
+  font-weight: 650;
+}
+.fx-table tr.ratio th,
+.fx-table tr.ratio td {
+  color: var(--ink2);
+  font-style: italic;
+}
+.fx-table tr.missing th {
+  color: var(--ink3);
+}
+.fx-table tr.past th,
+.fx-table tr.past td {
+  color: var(--ink3);
+}
+.fx-table td.todo {
+  min-width: 70px;
+  background: repeating-linear-gradient(
+    135deg,
+    transparent 0 5px,
+    var(--grid) 5px 7px
+  );
+}
+.fx-table td.l {
+  text-align: left;
+}
+.fx-table td.src {
+  text-align: left;
+  color: var(--ink3);
+}
+.fx-table tbody tr:hover {
+  background: var(--hover);
+}
+.fx-narrow {
+  min-width: 0;
+}
+.fx-dcf {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+}
+.fx-dcf label {
+  display: grid;
+  gap: 2px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--ink2);
+}
+.fx-dcf input {
+  border-style: dashed;
+}
+.fx-outputs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.fx-placeholder {
+  display: grid;
+  gap: 4px;
+  min-height: 72px;
+  padding: 10px 12px;
+  border: 1.5px dashed var(--ink3);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.fx-placeholder small {
+  font-weight: 400;
+  color: var(--ink3);
+}
+@media (max-width: 900px) {
+  .fx-facts,
+  .fx-outputs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .fx-dcf {
+    grid-template-columns: 1fr;
+  }
+}

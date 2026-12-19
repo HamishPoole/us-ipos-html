@@ -167,6 +167,44 @@
   margin: 0;
 }
 
+/* ---------- price chart hover box: pin it and open the fundamentals */
+.tip-hint {
+  margin-top: 6px;
+  color: var(--ink3);
+  font-size: 11px;
+}
+#path .tip.pinned {
+  pointer-events: auto;
+  border-color: var(--s1);
+  box-shadow: 0 8px 28px #00000029;
+}
+.tip-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.tip-actions a {
+  color: var(--pos-text);
+  font-weight: 600;
+}
+.tip-actions .unpin {
+  border: 0;
+  background: none;
+  color: var(--ink2);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.fx-link {
+  margin-left: auto;
+  color: var(--pos-text);
+  font-size: 13px;
+}
+
 /* ---------- recent IPOs: every card visible on wide screens */
 .tracker-page #recentList {
   display: grid;

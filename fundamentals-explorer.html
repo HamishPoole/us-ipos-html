@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Fundamentals explorer · US IPO tracker</title>
+    <link rel="stylesheet" href="./assets/base.css" />
+    <link rel="stylesheet" href="./assets/tracker.css" />
+    <link rel="stylesheet" href="./assets/fundamentals-explorer.css" />
+  </head>
+  <body class="tracker-page">
+    <main>
+      <nav class="nav">
+        <a href="index.html">Overview</a
+        ><a href="successful.html">Successful IPOs</a
+        ><a href="index.html?view=unsuccessful">Unsuccessful IPOs</a>
+        <a href="treemap.html">GICS Treemap</a>
+        <details class="nav-more">
+          <summary>More pages</summary>
+          <div class="menu">
+            <a href="ownership.html">Ownership</a>
+            <a href="company.html">Company Research</a>
+            <a href="strategy.html">Strategy Lab</a>
+            <a href="backtesting.html">Backtesting</a>
+            <a href="data.html">Data</a>
+            <a href="analysts.html">Analyst changes</a>
+            <a href="buybacks.html">Buybacks</a>
+            <a href="screener.html">Screeners</a>
+          </div>
+        </details>
+      </nav>
+      <div class="top">
+        <div>
+          <div class="eyebrow">
+            Fundamentals explorer <span class="fx-badge">Wireframe</span>
+          </div>
+          <h1 id="title">Loading…</h1>
+          <p class="lede" id="lede"></p>
+        </div>
+        <a class="theme" id="back" href="index.html">← Back to price chart</a>
+      </div>
+
+      <section
+        class="card fx-facts"
+        id="facts"
+        aria-label="Key facts"
+      ></section>
+
+      <div class="fx-bar">
+        <div class="fx-tabs" role="tablist" aria-label="Sheets"></div>
+        <label class="fx-asof"
+          ><input type="checkbox" id="pointInTime" /> Only filings made by
+          <span id="asofShort">this session</span></label
+        >
+      </div>
+      <section class="card fx-sheet" id="sheet" role="tabpanel"></section>
+      <p class="note" id="foot">
+        Wireframe of the explorer, laid out like the Light &amp; Wonder
+        workbook: one tab per sheet. Statement figures are SEC filings in US$
+        millions; the latest filing for each fiscal year wins. Hatched cells are
+        line items the SEC extract does not carry yet; dashed boxes are
+        placeholders for the model to be built.
+      </p>
+    </main>
+    <script type="module" src="./frontend/fundamentals-explorer.ts"></script>
+  </body>
+</html>

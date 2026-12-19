@@ -58,6 +58,7 @@ export default {
         "screener.html",
         "strategy.html",
         "backtesting.html",
+        "fundamentals-explorer.html",
       ],
     },
   },

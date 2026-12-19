@@ -39,6 +39,8 @@ interface ChartOptions {
   yhi: number;
   tipHTML: (session: number) => string | Promise<string>;
   zero?: boolean;
+  /** Clicking pins the hover box and adds this footer, e.g. a link onward. */
+  pin?: (session: number) => string;
 }
 const unsuccessful =
   new URLSearchParams(location.search).get("view") === "unsuccessful";
@@ -203,6 +205,7 @@ function lineChart(
     yhi,
     tipHTML,
     zero = true,
+    pin,
   }: ChartOptions,
 ) {
   host.innerHTML = "";
@@ -329,19 +332,30 @@ function lineChart(
     { x: m.l, y: 0, width: W - m.l - m.r, height: H, fill: "transparent" },
     svg,
   );
-  let active = -1;
-  hit.addEventListener("pointermove", (ev) => {
-    const b = svg.getBoundingClientRect(),
-      i = Math.max(
-        0,
-        Math.min(
-          xmax,
-          Math.round(
-            ((((ev.clientX - b.left) * W) / b.width - m.l) / (W - m.l - m.r)) *
-              xmax,
-          ),
+  let active = -1,
+    pinned = false;
+  const sessionAt = (clientX: number) => {
+    const b = svg.getBoundingClientRect();
+    return Math.max(
+      0,
+      Math.min(
+        xmax,
+        Math.round(
+          ((((clientX - b.left) * W) / b.width - m.l) / (W - m.l - m.r)) * xmax,
         ),
-      );
+      ),
+    );
+  };
+  function hide() {
+    active = -1;
+    pinned = false;
+    tip.classList.remove("pinned");
+    tip.style.opacity = "0";
+    cross.setAttribute("opacity", String(0));
+    dots.forEach((d) => d.setAttribute("opacity", String(0)));
+  }
+  function focus(i: number) {
+    const b = svg.getBoundingClientRect();
     cross.setAttribute("x1", String(x(i)));
     cross.setAttribute("x2", String(x(i)));
     cross.setAttribute("opacity", String(0.6));
@@ -359,7 +373,13 @@ function lineChart(
     active = i;
     function show(html: string) {
       if (active !== i || !tip.isConnected) return;
-      tip.innerHTML = html;
+      tip.innerHTML =
+        html +
+        (!pin
+          ? ""
+          : pinned
+            ? pin(i)
+            : '<div class="tip-hint">Click to pin this session and open its fundamentals</div>');
       const left = (x(i) * b.width) / W;
       tip.style.left =
         Math.max(
@@ -380,14 +400,38 @@ function lineChart(
         active = -1;
       });
     }
+  }
+  hit.addEventListener("pointermove", (ev) => {
+    if (!pinned) focus(sessionAt(ev.clientX));
   });
   hit.addEventListener("pointerleave", () => {
-    active = -1;
-    tip.style.opacity = "0";
-    cross.setAttribute("opacity", String(0));
-    dots.forEach((d) => d.setAttribute("opacity", String(0)));
+    if (!pinned) hide();
   });
+  if (pin) {
+    // A click pins the box so its link can be reached; clicking the same
+    // session again, the close button, Escape or anywhere else unpins it.
+    hit.addEventListener("click", (ev) => {
+      const i = sessionAt(ev.clientX);
+      if (pinned && i === active) return hide();
+      pinned = true;
+      active = -1;
+      tip.classList.add("pinned");
+      focus(i);
+    });
+    tip.addEventListener("click", (e) => {
+      if ((e.target as Element).closest(".unpin")) hide();
+    });
+    unpinPath = hide;
+  }
 }
+/** Unpins the price chart's hover box; replaced each time the chart redraws. */
+let unpinPath: (() => void) | undefined;
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") unpinPath?.();
+});
+document.addEventListener("click", (e) => {
+  if (!(e.target as Element).closest("#path")) unpinPath?.();
+});
 const levels = [
   ["all", "Overall", 0, "--s2"],
   ["sec", "GICS sector", 2, "--sector"],
@@ -402,6 +446,9 @@ const age = (i: number) =>
     ? "Listing-day close"
     : i + " session" + (i === 1 ? "" : "s") + " since IPO";
 $("#better").onchange = () => void drawPath();
+/** The fundamentals explorer for a listing, as of a session after its IPO. */
+const fundamentalsHref = (row: Row, session: number) =>
+  `fundamentals-explorer.html?t=${encodeURIComponent(row.t)}&d=${row.d}&s=${session}`;
 async function drawPath() {
   const rev = ++revision;
   document
@@ -512,7 +559,7 @@ async function drawPath() {
       `<span title="${esc(title)} median · ${esc(name)}"><i style="background:var(${color})"></i>${title.replace("GICS ", "").replace(/^./, (c) => c.toUpperCase())}</span>`,
   );
   $("#pathLegend").innerHTML =
-    `<div class="legend"><span title="Listed ${sel.d}"><i style="background:var(--s1)"></i><b>${ticker}</b> · ${esc(sel.c)}</span><span><b>${pct(sp[last])}</b> · ${age(last)}</span></div>` +
+    `<div class="legend"><span title="Listed ${sel.d}"><i style="background:var(--s1)"></i><b>${ticker}</b> · ${esc(sel.c)}</span><span><b>${pct(sp[last])}</b> · ${age(last)}</span><a class="fx-link" href="${fundamentalsHref(sel, Math.max(0, last))}">Fundamentals ›</a></div>` +
     (keys.length
       ? `<div class="legend"><b>Medians</b> ${keys.join(" ")}${band ? ' <span title="Overall 25th–75th percentile"><i class="band"></i>Middle 50%</span>' : ""}</div>`
       : "") +
@@ -568,6 +615,8 @@ async function drawPath() {
           peers: matches ? c.peers.filter((p) => matches[i]?.has(p)) : c.peers,
         })),
       ),
+    pin: (i) =>
+      `<div class="tip-actions"><a class="open-fundamentals" href="${fundamentalsHref(sel, i)}">Open fundamentals explorer →</a><button type="button" class="unpin" aria-label="Unpin the hover box">×</button></div>`,
   });
 }
 // ---------- company comparisons: well-known IPOs, each from its own listing day
