@@ -84,24 +84,24 @@ test("magic-formula jumps and company comparisons", async (t) => {
   // Company comparisons: small toggles under Compare medians.
   await page.locator("#comparisons summary").click();
   const toggles = page.locator("#companyChoices input");
-  assert.equal(await toggles.count(), 4);
+  assert.equal(await toggles.count(), 6);
   assert.equal(
     await page.locator('input[data-company="WE"]').isDisabled(),
     true,
   );
   const lines = await page.locator("#path path").count();
-  await page.check('input[data-company="FB"]');
+  await page.check('input[data-company="ABNB"]');
   await page.check('input[data-company="SPCX"]');
   assert.equal(await page.locator("#path path").count(), lines + 2);
   assert.equal(
-    await page.locator("#path text", { hasText: "Facebook" }).count(),
+    await page.locator("#path text", { hasText: "Airbnb" }).count(),
     1,
   );
   assert.match(
     await page.locator("#pathLegend").innerText(),
-    /Companies.*SpaceX · 2026.*Facebook · 2012/s,
+    /Companies.*SpaceX · 2026.*Airbnb · 2020/s,
   );
-  await page.uncheck('input[data-company="FB"]');
+  await page.uncheck('input[data-company="ABNB"]');
   assert.equal(await page.locator("#path path").count(), lines + 1);
 
   // Choosing another IPO clears the explanation.

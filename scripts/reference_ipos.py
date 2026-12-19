@@ -16,7 +16,8 @@ import yfinance as yf
 SESSIONS = 120
 LISTINGS = [
     # ticker shown, Yahoo symbol, name, listing date
-    ("FB", "META", "Facebook (now Meta Platforms)", "2012-05-18"),
+    ("ABNB", "ABNB", "Airbnb, Inc.", "2020-12-10"),
+    ("DASH", "DASH", "DoorDash, Inc.", "2020-12-09"),
 ]
 
 

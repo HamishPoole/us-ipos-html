@@ -656,10 +656,13 @@ async function drawPath() {
 const COMPANIES = [
   ["ANT", "Anthropic", "5 3"],
   ["SPCX", "SpaceX", "1 3"],
-  ["FB", "Facebook", "9 3 2 3"],
+  ["ARM", "Arm", "9 3 2 3"],
+  ["ABNB", "Airbnb", "8 2"],
+  ["DASH", "DoorDash", "2 2 6 2"],
   ["WE", "WeWork", "3 2"],
 ] as const;
-// Facebook (2012) predates the tracker and comes from data/reference-ipos.json.
+// Airbnb and DoorDash (December 2020) predate the tracker and come from
+// data/reference-ipos.json.
 // WeWork has no price history in the available sources.
 const companyPaths = new Map<string, { d: string; p: (number | null)[] }>();
 for (const [t] of COMPANIES) {
